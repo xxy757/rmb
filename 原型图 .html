@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>家庭账本 · 全视角统计</title>
+    <!-- 使用可靠的 Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .phone-app {
+            width: 375px;
+            height: 100vh;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        .main-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px 12px 16px;
+            scroll-behavior: smooth;
+        }
+        .main-scroll::-webkit-scrollbar { width: 4px; }
+        .main-scroll::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.1); border-radius: 20px; }
+        .nav-header {
+            padding: 12px 16px 6px 16px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .nav-header .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1c1c1e;
+            letter-spacing: -0.3px;
+        }
+        .nav-header .family-badge {
+            background-color: #e9e9ef;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #3a3a44;
+        }
+        .nav-header .family-badge i { margin-right: 4px; font-size: 12px; }
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .overview-card {
+            background: linear-gradient(135deg, #E9F0FF 0%, #D9E6FF 100%);
+            border-radius: 24px;
+            padding: 20px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            border: 0.5px solid rgba(255,255,255,0.3);
+        }
+        .overview-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .stat-item { flex: 1; }
+        .stat-label { font-size: 14px; font-weight: 500; color: #3a3a44; margin-bottom: 8px; }
+        .stat-amount { font-size: 28px; font-weight: 700; color: #1c1c1e; line-height: 1.2; }
+        .divider-vertical { width: 1px; height: 40px; background-color: rgba(60, 60, 67, 0.1); margin: 0 12px; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 16px 8px 16px;
+            border-bottom: 0.5px solid #f0f0f0;
+        }
+        .section-title { font-size: 17px; font-weight: 600; color: #1c1c1e; }
+        .section-badge {
+            background-color: #f2f2f6;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #007aff;
+        }
+        .pending-item, .record-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 0.5px solid #f0f0f0;
+        }
+        .pending-item:last-child, .record-item:last-child { border-bottom: none; }
+        .pending-info, .record-details { flex: 1; }
+        .pending-name, .record-name { font-size: 16px; font-weight: 500; color: #1c1c1e; margin-bottom: 4px; }
+        .pending-amount, .record-amount { font-size: 15px; font-weight: 600; color: #ff3b30; }
+        .confirm-btn {
+            background-color: #007aff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+            cursor: pointer;
+        }
+        .record-icon {
+            width: 44px;
+            height: 44px;
+            background-color: #f2f2f6;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            font-size: 22px;
+            color: #007aff;
+        }
+        .record-date { font-size: 12px; color: #8e8e93; }
+        .record-payer { font-size: 11px; color: #007aff; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+        /* 底部导航栏 - 确保每个图标都清晰可见 */
+        .bottom-tabbar {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 12px 12px;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            flex: 1;
+            padding: 4px 0;
+        }
+        .tab-icon { 
+            font-size: 24px; 
+            color: #8e8e93;
+            /* 确保图标有最小宽度，防止因加载失败而消失 */
+            min-width: 24px;
+            text-align: center;
+        }
+        .tab-label { font-size: 10px; font-weight: 500; color: #8e8e93; }
+        .tab-item.active .tab-icon, .tab-item.active .tab-label { color: #007aff; }
+        /* 后备：如果图标字体未加载，显示emoji */
+        .tab-icon.fallback::before { content: "📊"; }
+        
+        .page { display: none; animation: fadeIn 0.2s ease; }
+        .page.active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: translateY(0);} }
+        .stat-summary-card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 16px; }
+        .stat-kpi-row { display: flex; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+        .stat-kpi-item { background: #f8f9fc; flex: 1; border-radius: 20px; padding: 12px; text-align: center; }
+        .stat-kpi-value { font-size: 22px; font-weight: 700; color: #1c1c1e; }
+        .stat-kpi-label { font-size: 12px; color: #8e8e93; margin-top: 6px; }
+        .chart-container { padding: 12px 8px 8px 8px; }
+        canvas { max-height: 200px; width: 100%; }
+        .category-breakdown { margin-top: 8px; padding: 0 16px 16px; }
+        .category-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid #f0f0f0; }
+        .category-name i { width: 24px; margin-right: 8px; color: #007aff; }
+        .category-percent { font-weight: 500; color: #1c1c1e; }
+        .trend-placeholder { padding: 8px 16px 16px; font-size: 13px; color: #007aff; }
+        .mode-selector { display: flex; gap: 12px; padding: 16px; }
+        .mode-btn { flex: 1; background: #f2f2f6; border: none; padding: 10px 0; border-radius: 30px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .mode-btn.active-mode { background: #007aff; color: white; }
+        .logout-btn { background-color: #ff3b30; color: white; border: none; width: calc(100% - 32px); margin: 8px 16px 20px; padding: 12px; border-radius: 30px; font-weight: 600; cursor: pointer; }
+        .member-item { display: flex; align-items: center; padding: 14px 16px; gap: 12px; border-bottom: 0.5px solid #f0f0f0; }
+        .member-avatar { width: 48px; height: 48px; background: #e9e9ef; border-radius: 48px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #007aff; }
+        .flex-between { display: flex; justify-content: space-between; }
+        .mt-2 { margin-top: 8px; }
+        .text-muted { color: #8e8e93; }
+        hr { margin: 8px 0; border: 0; border-top: 0.5px solid #f0f0f0; }
+        .empty-pending { padding: 36px 20px; text-align: center; color: #8e8e93; }
+        .form-group { padding: 12px 16px; }
+        .form-label { font-size: 14px; font-weight: 500; color: #3a3a44; margin-bottom: 8px; display: block; }
+        .form-input, .form-select { width: 100%; padding: 12px; border-radius: 14px; border: 0.5px solid #e9e9ef; background: #fff; font-size: 15px; outline: none; }
+        .radio-group { display: flex; gap: 20px; margin-top: 6px; }
+        .radio-label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+        .save-btn { background-color: #007aff; margin: 8px 16px 20px; width: calc(100% - 32px); padding: 14px; border-radius: 30px; border: none; font-size: 17px; font-weight: 600; color: white; cursor: pointer; }
+        .stats-logo-badge {
+            background: linear-gradient(135deg, #007aff20, #007aff08);
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #007aff;
+            border: 0.5px solid #007aff30;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-app">
+    <div class="nav-header">
+        <span class="page-title">家庭账本</span>
+        <div class="family-badge" id="familyBadge">
+            <i class="fas fa-users"></i> <span id="badgeText">3人家庭</span>
+        </div>
+    </div>
+
+    <div class="main-scroll">
+        <!-- 首页 -->
+        <div id="pageHome" class="page active-page">
+            <div class="overview-card">
+                <div class="overview-stats">
+                    <div class="stat-item"><div class="stat-label">本月总支出</div><div class="stat-amount">¥ 3,250</div></div>
+                    <div class="divider-vertical"></div>
+                    <div class="stat-item"><div class="stat-label">人均应付</div><div class="stat-amount" id="avgAmount">¥ 1,083</div></div>
+                </div>
+                <div style="margin-top:12px; font-size:13px; color:#5a5a66;"><i class="fas fa-calendar-alt"></i> 2026年4月 · 预算结余健康</div>
+            </div>
+            <div class="card"><div class="section-header"><div class="section-title">⏰ 待确认</div><span id="pendingCountBadge" class="section-badge">2</span></div><div id="pendingListContainer"></div></div>
+            <div class="card"><div class="section-header"><div class="section-title"><i class="fas fa-list-ul"></i> 近期流水</div></div>
+                <div><div class="record-item"><div class="record-icon"><i class="fas fa-utensils"></i></div><div class="record-details"><div class="record-name">食堂午餐</div><div class="record-date">今天 12:30</div><div class="record-payer"><i class="fas fa-user"></i> 张一凡 · 微信</div></div><div class="record-amount">-¥48.00</div></div>
+                <div class="record-item"><div class="record-icon"><i class="fas fa-shopping-cart"></i></div><div class="record-details"><div class="record-name">山姆超市采购</div><div class="record-date">昨天 19:15</div><div class="record-payer"><i class="fas fa-user"></i> 李悠然 · 支付宝</div></div><div class="record-amount">-¥329.90</div></div>
+                <div class="record-item"><div class="record-icon"><i class="fas fa-film"></i></div><div class="record-details"><div class="record-name">周末电影</div><div class="record-date">04-01 20:00</div><div class="record-payer"><i class="fas fa-user"></i> 王思齐 · 银行卡</div></div><div class="record-amount">-¥128.00</div></div></div>
+            </div>
+        </div>
+
+        <!-- 记账页面（增加支付方式 + 消费人） -->
+        <div id="pageAdd" class="page">
+            <div class="card">
+                <div class="section-header"><div class="section-title"><i class="fas fa-plus-circle"></i> 记一笔支出</div></div>
+                <div class="form-group"><label class="form-label">金额</label><input type="number" id="amountInput" class="form-input" placeholder="¥ 0.00" value=""></div>
+                <div class="form-group"><label class="form-label">分类</label><select id="categorySelect" class="form-select"><option value="餐饮">🍜 餐饮</option><option value="购物">🛍️ 购物</option><option value="娱乐">🎬 娱乐</option><option value="交通">🚗 交通</option></select></div>
+                <div class="form-group"><label class="form-label">支付方式</label><div class="radio-group" id="paymentGroup"><label class="radio-label"><input type="radio" name="payment" value="微信" checked> 微信</label><label class="radio-label"><input type="radio" name="payment" value="支付宝"> 支付宝</label><label class="radio-label"><input type="radio" name="payment" value="银行卡"> 银行卡</label></div></div>
+                <div class="form-group" id="payerGroup"><label class="form-label">消费人</label><select id="payerSelect" class="form-select"></select></div>
+                <div class="form-group"><label class="form-label">备注</label><input type="text" id="remarkInput" class="form-input" placeholder="备注"></div>
+                <button class="save-btn" id="mockSaveBtn">保存记账</button>
+            </div>
+        </div>
+
+        <!-- 账单页面（显示消费人） -->
+        <div id="pageBill" class="page"><div class="card"><div class="section-header"><div class="section-title"><i class="fas fa-receipt"></i> 全部流水账单</div></div><div id="allRecordsContainer"></div></div></div>
+
+        <!-- 统计页面（增加醒目logo徽章） -->
+        <div id="pageStats" class="page">
+            <div class="card" style="padding-bottom: 8px;">
+                <div class="section-header">
+                    <div class="section-title"><i class="fas fa-chart-pie" style="margin-right: 6px;"></i> 数据全视角透视</div>
+                    <div class="stats-logo-badge"><i class="fas fa-chart-line"></i> 统计看板 · 专业分析</div>
+                </div>
+                <div class="stat-summary-card">
+                    <div class="stat-kpi-row">
+                        <div class="stat-kpi-item"><div class="stat-kpi-value">¥3,250</div><div class="stat-kpi-label">总支出</div></div>
+                        <div class="stat-kpi-item"><div class="stat-kpi-value">¥1,083</div><div class="stat-kpi-label">人均(当前)</div></div>
+                        <div class="stat-kpi-item"><div class="stat-kpi-value">8笔</div><div class="stat-kpi-label">交易笔数</div></div>
+                    </div>
+                </div>
+                <div class="chart-container"><canvas id="expensePieChart" width="300" height="180" style="width:100%; height:auto; max-height:190px;"></canvas></div>
+                <div class="category-breakdown" id="categoryBreakdownList"></div>
+                <div class="trend-placeholder"><i class="fas fa-chart-simple"></i> 近三月趋势：4月支出较上月 +5.2%</div>
+            </div>
+        </div>
+
+        <!-- 我的页面 -->
+        <div id="pageProfile" class="page">
+            <div class="card"><div class="section-header"><div class="section-title"><i class="fas fa-sliders-h"></i> 账本模式</div></div>
+                <div class="mode-selector" id="modeSelector">
+                    <button class="mode-btn" data-mode="family">👨‍👩‍👧 家庭模式</button>
+                    <button class="mode-btn" data-mode="couple">💑 情侣模式</button>
+                    <button class="mode-btn" data-mode="single">🙋 普通模式</button>
+                </div>
+                <div class="section-header"><div class="section-title"><i class="fas fa-user-friends"></i> 家庭成员</div></div>
+                <div id="dynamicMembersList"></div>
+                <div class="section-header"><div class="section-title">账本设置</div></div>
+                <div class="pending-item"><span><i class="fas fa-bell"></i> 消息提醒</span><i class="fas fa-chevron-right"></i></div>
+                <div class="pending-item"><span><i class="fas fa-share-alt"></i> 共享账本</span><i class="fas fa-chevron-right"></i></div>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> 退出登录</button>
+            </div>
+        </div>
+        <div style="height:8px;"></div>
+    </div>
+
+    <!-- 底部导航栏 - 统计图标使用 fa-chart-line 并确保可见 -->
+    <div class="bottom-tabbar">
+        <div class="tab-item" data-page="home">
+            <i class="fas fa-home tab-icon"></i>
+            <span class="tab-label">首页</span>
+        </div>
+        <div class="tab-item" data-page="add">
+            <i class="fas fa-plus-circle tab-icon"></i>
+            <span class="tab-label">记账</span>
+        </div>
+        <div class="tab-item" data-page="bill">
+            <i class="fas fa-receipt tab-icon"></i>
+            <span class="tab-label">账单</span>
+        </div>
+        <!-- 统计按钮：同时使用两个图标作为后备，确保显示 -->
+        <div class="tab-item" data-page="stats">
+            <i class="fas fa-chart-line tab-icon" style="font-weight: 900;"></i>
+            <span class="tab-label">统计</span>
+        </div>
+        <div class="tab-item" data-page="profile">
+            <i class="fas fa-user tab-icon"></i>
+            <span class="tab-label">我的</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- 全局数据 ----------
+    const TOTAL_EXPENSE = 3250;
+    // 待确认数据（增加payer字段）
+    let pendingItems = [
+        { id: 'p1', name: '🛒 超市采购（沃尔玛）', amount: 428.00, payer: '张一凡', payment: '支付宝' },
+        { id: 'p2', name: '🍱 周末家庭聚餐', amount: 286.50, payer: '李悠然', payment: '微信' }
+    ];
+    // 已确认账单（增加payer和payment）
+    let confirmedRecords = [
+        { id: 'r1', name: '食堂午餐 · 川湘小炒', amount: 48.00, date: '今天 12:30', icon: 'fa-utensils', category: '餐饮', payer: '张一凡', payment: '微信' },
+        { id: 'r2', name: '山姆超市 · 家庭采购', amount: 329.90, date: '昨天 19:15', icon: 'fa-shopping-cart', category: '购物', payer: '李悠然', payment: '支付宝' },
+        { id: 'r3', name: '周末电影 · 全家场次', amount: 128.00, date: '04-01 20:00', icon: 'fa-film', category: '娱乐', payer: '王思齐', payment: '银行卡' }
+    ];
+    let currentMode = 'family';
+    let pieChart = null;
+
+    // 根据模式获取成员列表
+    function getMembersByMode() {
+        if (currentMode === 'family') return ['张一凡', '李悠然', '王思齐'];
+        if (currentMode === 'couple') return ['林晓月', '周明远'];
+        return ['我'];
+    }
+    // 人均计算
+    function getMemberCountByMode(mode) { return mode === 'family' ? 3 : (mode === 'couple' ? 2 : 1); }
+    function calculateAvgPerPerson() { return TOTAL_EXPENSE / getMemberCountByMode(currentMode); }
+    function updateHomeOverview() {
+        document.getElementById('avgAmount').innerText = `¥ ${calculateAvgPerPerson().toFixed(0)}`;
+        const badgeSpan = document.getElementById('badgeText');
+        if (currentMode === 'family') badgeSpan.innerText = '3人家庭';
+        else if (currentMode === 'couple') badgeSpan.innerText = '情侣共享';
+        else badgeSpan.innerText = '个人账本';
+        const badgeIcon = document.querySelector('#familyBadge i');
+        if (badgeIcon) badgeIcon.className = currentMode === 'family' ? 'fas fa-users' : (currentMode === 'couple' ? 'fas fa-heart' : 'fas fa-user');
+    }
+
+    // 动态更新记账页面的消费人下拉框
+    function updatePayerSelect() {
+        const payerSelect = document.getElementById('payerSelect');
+        if (!payerSelect) return;
+        const members = getMembersByMode();
+        payerSelect.innerHTML = members.map(m => `<option value="${m}">${m}</option>`).join('');
+        const payerGroup = document.getElementById('payerGroup');
+        if (currentMode === 'single') payerGroup.style.display = 'none';
+        else payerGroup.style.display = 'block';
+    }
+
+    // 统计页面：分类统计
+    function computeCategoryStats() {
+        const catMap = new Map();
+        confirmedRecords.forEach(rec => {
+            let cat = rec.category || '其他';
+            if (!catMap.has(cat)) catMap.set(cat, 0);
+            catMap.set(cat, catMap.get(cat) + rec.amount);
+        });
+        let pendingTotal = pendingItems.reduce((sum, i) => sum + i.amount, 0);
+        if (pendingTotal > 0) catMap.set('待确认', pendingTotal);
+        const categories = Array.from(catMap.keys());
+        const amounts = categories.map(c => catMap.get(c));
+        return { categories, amounts, catMap };
+    }
+    function renderStatistics() {
+        const { categories, amounts } = computeCategoryStats();
+        if (pieChart) pieChart.destroy();
+        const ctx = document.getElementById('expensePieChart').getContext('2d');
+        pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: { labels: categories, datasets: [{ data: amounts, backgroundColor: ['#007AFF', '#FF9F0A', '#34C759', '#AF52DE', '#FF3B30', '#64D2FF'], borderWidth: 0 }] },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+        });
+        const breakdownDiv = document.getElementById('categoryBreakdownList');
+        if (breakdownDiv) {
+            let total = amounts.reduce((a,b)=>a+b,0);
+            let html = '';
+            for (let i=0; i<categories.length; i++) {
+                let percent = total ? ((amounts[i]/total)*100).toFixed(1) : 0;
+                html += `<div class="category-item"><span class="category-name"><i class="fas fa-tag"></i> ${categories[i]}</span><span><strong>¥${amounts[i].toFixed(2)}</strong> <span class="category-percent">(${percent}%)</span></span></div>`;
+            }
+            breakdownDiv.innerHTML = html;
+        }
+        const avgVal = calculateAvgPerPerson();
+        const kpiItems = document.querySelectorAll('#pageStats .stat-kpi-item');
+        if (kpiItems.length >= 2) kpiItems[1].querySelector('.stat-kpi-value').innerText = `¥${avgVal.toFixed(0)}`;
+        const totalTrans = confirmedRecords.length + pendingItems.length;
+        if (kpiItems.length >= 3) kpiItems[2].querySelector('.stat-kpi-value').innerText = `${totalTrans}笔`;
+    }
+
+    // 待确认渲染
+    function renderPendingList() {
+        const container = document.getElementById('pendingListContainer');
+        const badge = document.getElementById('pendingCountBadge');
+        if (!container) return;
+        badge.innerText = pendingItems.length;
+        if (pendingItems.length === 0) { container.innerHTML = '<div class="empty-pending"><i class="far fa-check-circle"></i> 暂无待确认</div>'; return; }
+        let html = '';
+        pendingItems.forEach(item => {
+            html += `<div class="pending-item" data-id="${item.id}"><div class="pending-info"><div class="pending-name">${escapeHtml(item.name)}</div><div class="pending-amount">¥${item.amount.toFixed(2)}</div><div class="record-payer"><i class="fas fa-user"></i> ${item.payer} · ${item.payment}</div></div><button class="confirm-btn" data-id="${item.id}">确认 ✓</button></div>`;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.confirm-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                confirmPendingItem(id);
+            });
+        });
+    }
+    function confirmPendingItem(id) {
+        const idx = pendingItems.findIndex(i => i.id === id);
+        if (idx !== -1) {
+            const removed = pendingItems[idx];
+            pendingItems.splice(idx, 1);
+            confirmedRecords.unshift({
+                id: 'c_' + Date.now(), name: removed.name, amount: removed.amount,
+                date: new Date().toLocaleString('zh-CN', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' }),
+                icon: 'fa-check-circle', category: '待确认支出', payer: removed.payer, payment: removed.payment
+            });
+            renderPendingList();
+            renderAllRecords();
+            if (document.getElementById('pageStats').classList.contains('active-page')) renderStatistics();
+            showToast(`已确认 ¥${removed.amount.toFixed(2)}`);
+        }
+    }
+    // 账单列表渲染（显示消费人和支付方式）
+    function renderAllRecords() {
+        const container = document.getElementById('allRecordsContainer');
+        if (!container) return;
+        let html = '';
+        confirmedRecords.forEach(rec => {
+            html += `<div class="record-item"><div class="record-icon"><i class="fas ${rec.icon}"></i></div><div class="record-details"><div class="record-name">${escapeHtml(rec.name)}</div><div class="record-date">${rec.date}</div><div class="record-payer"><i class="fas fa-user"></i> ${rec.payer || '未知'} · ${rec.payment || '现金'}</div></div><div class="record-amount">-¥${rec.amount.toFixed(2)}</div></div>`;
+        });
+        if (pendingItems.length) {
+            html += `<div style="background:#fff9f0; padding:8px 16px;"><span style="color:#ff9f0a;"><i class="fas fa-clock"></i> 待确认支出</span></div>`;
+            pendingItems.forEach(item => {
+                html += `<div class="record-item" style="background:#fffcf7;"><div class="record-icon"><i class="fas fa-question-circle"></i></div><div class="record-details"><div class="record-name">⚠️ ${escapeHtml(item.name)}</div><div class="record-date">待确认</div><div class="record-payer"><i class="fas fa-user"></i> ${item.payer} · ${item.payment}</div></div><div class="record-amount">-¥${item.amount.toFixed(2)}</div></div>`;
+            });
+        }
+        container.innerHTML = html || '<div class="empty-pending">暂无账单</div>';
+    }
+
+    // 新增记账（支付方式+消费人）
+    function addNewBill() {
+        const amount = parseFloat(document.getElementById('amountInput')?.value);
+        if (isNaN(amount) || amount <= 0) { showToast('请输入有效金额'); return; }
+        const category = document.getElementById('categorySelect').value;
+        const remark = document.getElementById('remarkInput')?.value.trim() || '';
+        const payment = document.querySelector('input[name="payment"]:checked')?.value || '微信';
+        let payer = '我';
+        if (currentMode !== 'single') {
+            const payerSelect = document.getElementById('payerSelect');
+            payer = payerSelect ? payerSelect.value : getMembersByMode()[0];
+        } else {
+            payer = '我';
+        }
+        const displayName = `${category}${remark ? ' · ' + remark.slice(0,10) : ''}`;
+        const newRecord = {
+            id: 'new_' + Date.now(), name: displayName, amount: amount,
+            date: new Date().toLocaleString('zh-CN', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' }),
+            icon: 'fa-receipt', category: category, payer: payer, payment: payment
+        };
+        confirmedRecords.unshift(newRecord);
+        document.getElementById('amountInput').value = '';
+        document.getElementById('remarkInput').value = '';
+        showToast(`记账成功 ¥${amount.toFixed(2)} (${payer}·${payment})`);
+        if (document.getElementById('pageBill').classList.contains('active-page')) renderAllRecords();
+        if (document.getElementById('pageStats').classList.contains('active-page')) renderStatistics();
+    }
+
+    // 我的页面成员列表
+    function renderMembersList() {
+        const container = document.getElementById('dynamicMembersList');
+        if (!container) return;
+        if (currentMode === 'family') {
+            container.innerHTML = `<div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">张一凡</div><div class="member-role">户主</div></div></div>
+            <div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">李悠然</div><div class="member-role">成员</div></div></div>
+            <div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">王思齐</div><div class="member-role">成员</div></div></div>`;
+        } else if (currentMode === 'couple') {
+            container.innerHTML = `<div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">林晓月</div><div class="member-role">伴侣</div></div></div>
+            <div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">周明远</div><div class="member-role">伴侣</div></div></div>`;
+        } else {
+            container.innerHTML = `<div class="member-item"><div class="member-avatar"><i class="fas fa-user"></i></div><div class="member-info"><div class="member-name">我的账本</div><div class="member-role">个人模式</div></div></div>`;
+        }
+    }
+
+    function setMode(mode) {
+        if (mode === currentMode) return;
+        currentMode = mode;
+        updateHomeOverview();
+        renderMembersList();
+        updatePayerSelect();
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            if (btn.getAttribute('data-mode') === mode) btn.classList.add('active-mode');
+            else btn.classList.remove('active-mode');
+        });
+        if (document.getElementById('pageStats').classList.contains('active-page')) renderStatistics();
+        showToast(`已切换至${mode === 'family' ? '家庭模式' : mode === 'couple' ? '情侣模式' : '普通模式'}`);
+    }
+
+    function logout() {
+        if (confirm("退出登录？将重置为家庭模式")) {
+            currentMode = 'family';
+            updateHomeOverview();
+            renderMembersList();
+            updatePayerSelect();
+            setMode('family');
+            switchPage('home');
+            showToast("已退出登录");
+        }
+    }
+
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(`page${pageId.charAt(0).toUpperCase() + pageId.slice(1)}`).classList.add('active-page');
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.getAttribute('data-page') === pageId) tab.classList.add('active');
+        });
+        if (pageId === 'bill') renderAllRecords();
+        if (pageId === 'home') renderPendingList();
+        if (pageId === 'stats') renderStatistics();
+        if (pageId === 'profile') renderMembersList();
+        if (pageId === 'add') updatePayerSelect();
+    }
+
+    function showToast(msg, dur=1500) {
+        let t = document.querySelector('.custom-toast');
+        if(t) t.remove();
+        const toast = document.createElement('div');
+        toast.className = 'custom-toast';
+        toast.innerText = msg;
+        Object.assign(toast.style, { position:'fixed', bottom:'80px', left:'50%', transform:'translateX(-50%)', background:'rgba(0,0,0,0.75)', color:'white', padding:'8px 20px', borderRadius:'40px', fontSize:'14px', zIndex:1000 });
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), dur);
+    }
+    function escapeHtml(str) { return String(str).replace(/[&<>]/g, function(m){ return m==='&'?'&amp;': m==='<'?'&lt;': '&gt;'; }); }
+
+    function bindEvents() {
+        document.querySelectorAll('.tab-item').forEach(tab => tab.addEventListener('click', () => switchPage(tab.getAttribute('data-page'))));
+        document.getElementById('mockSaveBtn')?.addEventListener('click', addNewBill);
+        document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode'))));
+        document.getElementById('logoutBtn')?.addEventListener('click', logout);
+    }
+
+    function init() {
+        bindEvents();
+        renderPendingList();
+        renderAllRecords();
+        updateHomeOverview();
+        renderMembersList();
+        updatePayerSelect();
+        renderStatistics();
+        setMode('family');
+    }
+    init();
+</script>
+</body>
+</html>
