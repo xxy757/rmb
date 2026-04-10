@@ -1,0 +1,81 @@
+<view class="category-stats-page">
+  <view class="type-tabs">
+    <text class="type-tab {{activeType === 'expense' ? 'type-active' : ''}}" bindtap="switchType" data-type="expense">支出排行</text>
+    <text class="type-tab {{activeType === 'income' ? 'type-active' : ''}}" bindtap="switchType" data-type="income">收入排行</text>
+  </view>
+
+  <view class="month-selector">
+    <view class="selector-arrow" bindtap="prevMonth">‹</view>
+    <text class="selector-text">{{displayMonth}}</text>
+    <view class="selector-arrow" bindtap="nextMonth">›</view>
+  </view>
+
+  <view class="total-summary card">
+    <text class="total-label">本月{{activeType === 'expense' ? '总支出' : '总收入'}}</text>
+    <text class="total-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{totalAmount}}</text>
+    <text class="total-count">共{{totalCount}}笔</text>
+  </view>
+
+  <view class="chart-section card">
+    <text class="section-title">分类占比</text>
+    <view wx:if="{{categoryList.length === 0}}" class="empty-chart">
+      <text class="empty-text">暂无数据</text>
+    </view>
+    <block wx:else>
+      <canvas type="2d" id="categoryChart" class="category-canvas"></canvas>
+      <view class="chart-legend">
+        <view class="legend-item" wx:for="{{categoryList}}" wx:key="categoryId" wx:if="{{index < 8}}">
+          <view class="legend-dot" style="background: {{colors[index]}}"></view>
+          <text class="legend-name">{{item.categoryName}}</text>
+          <text class="legend-percent">{{item.percentage}}%</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="rank-section card">
+    <text class="section-title">{{activeType === 'expense' ? '消费' : '收入'}}TOP排行</text>
+    <view wx:if="{{categoryList.length === 0}}" class="empty-chart">
+      <text class="empty-text">暂无数据</text>
+    </view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{categoryList}}" wx:key="categoryId">
+        <view class="rank-left">
+          <view class="rank-badge {{index < 3 ? 'rank-top' : ''}}">{{index + 1}}</view>
+          <view class="rank-icon">{{item.categoryIcon || '📋'}}</view>
+          <view class="rank-info">
+            <text class="rank-name">{{item.categoryName}}</text>
+            <text class="rank-count">{{item.count}}笔</text>
+          </view>
+        </view>
+        <view class="rank-right">
+          <text class="rank-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{item.amount}}</text>
+          <view class="rank-bar-bg">
+            <view class="rank-bar-fill" style="width: {{item.percentBar}}%; background: {{colors[index % colors.length]}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="avg-section card">
+    <text class="section-title">分类日均</text>
+    <view class="avg-list">
+      <view class="avg-item" wx:for="{{categoryList}}" wx:key="categoryId" wx:if="{{index < 5}}">
+        <view class="avg-name-row">
+          <text class="avg-icon">{{item.categoryIcon || '📋'}}</text>
+          <text class="avg-name">{{item.categoryName}}</text>
+        </view>
+        <view class="avg-values">
+          <text class="avg-daily">日均 ¥{{item.dailyAvg}}</text>
+          <text class="avg-total">总计 ¥{{item.amount}}</text>
+        </view>
+        <view class="avg-bar-bg">
+          <view class="avg-bar-fill" style="width: {{item.dailyPercent}}%; background: {{colors[index % colors.length]}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<loading visible="{{loading}}"></loading>

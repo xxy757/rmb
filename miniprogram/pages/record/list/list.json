@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "record-card": "/components/record-card/record-card",
+    "empty-state": "/components/empty-state/empty-state",
+    "loading": "/components/loading/loading"
+  },
+  "navigationBarTitleText": "收支明细",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

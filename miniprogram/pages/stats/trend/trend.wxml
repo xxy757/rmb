@@ -1,0 +1,69 @@
+<view class="trend-page">
+  <view class="type-tabs">
+    <text class="type-tab {{activeType === 'expense' ? 'type-active' : ''}}" bindtap="switchType" data-type="expense">支出</text>
+    <text class="type-tab {{activeType === 'income' ? 'type-active' : ''}}" bindtap="switchType" data-type="income">收入</text>
+  </view>
+
+  <view class="dimension-tabs">
+    <text class="dim-tab {{dimension === 'day' ? 'dim-active' : ''}}" bindtap="switchDimension" data-dim="day">日</text>
+    <text class="dim-tab {{dimension === 'week' ? 'dim-active' : ''}}" bindtap="switchDimension" data-dim="week">周</text>
+    <text class="dim-tab {{dimension === 'month' ? 'dim-active' : ''}}" bindtap="switchDimension" data-dim="month">月</text>
+    <text class="dim-tab {{dimension === 'year' ? 'dim-active' : ''}}" bindtap="switchDimension" data-dim="year">年</text>
+  </view>
+
+  <view class="period-selector">
+    <view class="selector-arrow" bindtap="prevPeriod">‹</view>
+    <text class="selector-text">{{periodLabel}}</text>
+    <view class="selector-arrow" bindtap="nextPeriod">›</view>
+  </view>
+
+  <view class="summary-row card">
+    <view class="summary-block">
+      <text class="summary-label">{{activeType === 'expense' ? '总支出' : '总收入'}}</text>
+      <text class="summary-value {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{totalAmount}}</text>
+    </view>
+    <view class="summary-block">
+      <text class="summary-label">日均</text>
+      <text class="summary-value">¥{{dailyAvg}}</text>
+    </view>
+    <view class="summary-block">
+      <text class="summary-label">{{periodChangeLabel}}</text>
+      <text class="summary-value {{periodChangePositive ? 'text-income' : 'text-expense'}}">{{periodChange}}</text>
+    </view>
+  </view>
+
+  <view class="chart-section card">
+    <text class="chart-title">趋势图</text>
+    <canvas type="2d" id="trendCanvas" class="trend-canvas" bindtouchstart="onChartTouch"></canvas>
+    <view class="chart-legend">
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #4A90D9"></view>
+        <text class="legend-text">{{activeType === 'expense' ? '支出' : '收入'}}</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot-line" style="background: #FF4D4F"></view>
+        <text class="legend-text">均线</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-section card">
+    <text class="detail-title">明细数据</text>
+    <view class="detail-header">
+      <text class="detail-col">时段</text>
+      <text class="detail-col detail-col-amount">金额</text>
+      <text class="detail-col detail-col-bar">占比</text>
+    </view>
+    <view class="detail-row" wx:for="{{detailList}}" wx:key="label">
+      <text class="detail-col">{{item.label}}</text>
+      <text class="detail-col detail-col-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{item.amount}}</text>
+      <view class="detail-col detail-col-bar">
+        <view class="bar-bg">
+          <view class="bar-fill" style="width: {{item.percent}}%; background: {{activeType === 'expense' ? '#FF4D4F' : '#52C41A'}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<loading visible="{{loading}}"></loading>

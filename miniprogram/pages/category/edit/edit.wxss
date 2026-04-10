@@ -1,0 +1,117 @@
+.category-edit {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding-bottom: 240rpx;
+}
+
+.form-section {
+  padding: 0 var(--spacing-md);
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.form-value {
+  flex: 1;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.form-input {
+  flex: 1;
+  font-size: var(--font-size-md);
+  text-align: right;
+}
+
+.form-arrow {
+  font-size: var(--font-size-sm);
+  color: var(--primary-color);
+}
+
+.icon-picker {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.icon-preview {
+  font-size: 48rpx;
+  margin-right: var(--spacing-sm);
+}
+
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--spacing-md);
+  margin: var(--spacing-md);
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+}
+
+.icon-item {
+  width: calc(20% - 16rpx);
+  margin: 8rpx;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-medium);
+}
+
+.icon-selected {
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.icon-emoji {
+  font-size: 48rpx;
+}
+
+.submit-area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-card);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.btn-delete-action {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: transparent;
+  color: var(--danger-color);
+  font-size: var(--font-size-md);
+  border: none;
+}
+
+.btn-delete-action::after {
+  border: none;
+}

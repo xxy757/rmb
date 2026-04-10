@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["miniprogram/*"],
+      "@services/*": ["miniprogram/services/*"],
+      "@utils/*": ["miniprogram/utils/*"],
+      "@dao/*": ["miniprogram/dao/*"],
+      "@types/*": ["miniprogram/types/*"],
+      "@constants/*": ["miniprogram/constants/*"]
+    },
+    "types": ["miniprogram-api-typings", "jest", "node"]
+  },
+  "include": [
+    "miniprogram/**/*.ts",
+    "cloudfunctions/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

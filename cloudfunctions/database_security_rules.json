@@ -1,0 +1,38 @@
+{
+  "personal_records": {
+    "read": "auth.openid == doc.userId",
+    "write": "auth.openid == doc.userId"
+  },
+  "categories": {
+    "read": "doc.userId == 'system' || auth.openid == doc.userId",
+    "write": "auth.openid == doc.userId"
+  },
+  "users": {
+    "read": "auth.openid == doc.openid",
+    "write": "auth.openid == doc.openid"
+  },
+  "share_books": {
+    "read": "auth.openid in doc.members.userId",
+    "write": "auth.openid == doc.createBy || auth.openid in doc.members[role=='admin'].userId"
+  },
+  "share_records": {
+    "read": "auth.openid in get('database.share_books.' + doc.bookId + '.members').userId",
+    "write": "auth.openid == doc.userId"
+  },
+  "settlements": {
+    "read": "auth.openid in get('database.share_books.' + doc.bookId + '.members').userId",
+    "write": false
+  },
+  "project_books": {
+    "read": "auth.openid in doc.members.userId",
+    "write": "auth.openid == doc.ownerId"
+  },
+  "project_records": {
+    "read": "auth.openid in get('database.project_books.' + doc.projectId + '.members').userId",
+    "write": "auth.openid == doc.userId"
+  },
+  "voice_templates": {
+    "read": "auth.openid == doc.userId",
+    "write": "auth.openid == doc.userId"
+  }
+}

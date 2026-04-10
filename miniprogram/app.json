@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/profile/profile",
+    "pages/record/add/add",
+    "pages/record/edit/edit",
+    "pages/record/list/list",
+    "pages/record/detail/detail",
+    "pages/stats/overview/overview",
+    "pages/stats/trend/trend",
+    "pages/stats/category/category",
+    "pages/budget/list/list",
+    "pages/budget/setting/setting",
+    "pages/category/list/list",
+    "pages/category/edit/edit",
+    "pages/share/list/list",
+    "pages/share/detail/detail",
+    "pages/share/add-record/add-record",
+    "pages/share/pending/pending",
+    "pages/share/settlement/settlement",
+    "pages/share/members/members",
+    "pages/project/list/list",
+    "pages/project/dashboard/dashboard",
+    "pages/project/add-record/add-record",
+    "pages/project/invoice/invoice",
+    "pages/project/settings/settings",
+    "pages/project/archive/archive",
+    "pages/voice/index/index",
+    "pages/voice/templates/templates",
+    "pages/settings/index/index",
+    "pages/settings/export/export",
+    "pages/settings/backup/backup",
+    "pages/settings/privacy/privacy"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "记账本",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/record/list/list",
+        "text": "明细",
+        "iconPath": "assets/icons/list.png",
+        "selectedIconPath": "assets/icons/list-active.png"
+      },
+      {
+        "pagePath": "pages/stats/overview/overview",
+        "text": "统计",
+        "iconPath": "assets/icons/chart.png",
+        "selectedIconPath": "assets/icons/chart-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true,
+  "plugins": {
+    "WechatSI": {
+      "version": "0.3.5",
+      "provider": "wx069ba97219f66d99"
+    }
+  }
+}

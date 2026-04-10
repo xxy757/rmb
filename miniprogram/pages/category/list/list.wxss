@@ -1,0 +1,108 @@
+.category-list {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding-bottom: 160rpx;
+}
+
+.type-tabs {
+  display: flex;
+  flex-direction: row;
+  background: var(--bg-card);
+  padding: var(--spacing-md);
+}
+
+.type-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.tab-active-expense {
+  background: rgba(255, 77, 79, 0.1);
+  color: var(--expense-color);
+  font-weight: bold;
+}
+
+.tab-active-income {
+  background: rgba(82, 196, 26, 0.1);
+  color: var(--income-color);
+  font-weight: bold;
+}
+
+.category-items {
+  margin: var(--spacing-md);
+  background: var(--bg-card);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-item:active {
+  background: var(--bg-secondary);
+}
+
+.cat-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-medium);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--spacing-md);
+}
+
+.cat-icon {
+  font-size: 36rpx;
+}
+
+.cat-name {
+  flex: 1;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.cat-badge {
+  font-size: var(--font-size-xs);
+  color: var(--text-hint);
+  background: var(--bg-secondary);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-round);
+  margin-right: var(--spacing-sm);
+}
+
+.cat-arrow {
+  font-size: var(--font-size-lg);
+  color: var(--text-hint);
+}
+
+.add-btn-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+  background: var(--bg-card);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.add-btn-wrap .btn-primary {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+}

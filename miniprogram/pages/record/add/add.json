@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "amount-input": "/components/amount-input/amount-input",
+    "category-picker": "/components/category-picker/category-picker"
+  },
+  "navigationBarTitleText": "记一笔"
+}

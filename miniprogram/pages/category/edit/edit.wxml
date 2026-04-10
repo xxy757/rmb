@@ -1,0 +1,41 @@
+<view class="category-edit">
+  <view class="form-section card">
+    <view class="form-item">
+      <text class="form-label">名称</text>
+      <input class="form-input" placeholder="输入分类名称" value="{{name}}" bindinput="onNameInput" maxlength="10" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">图标</text>
+      <view class="icon-picker" bindtap="showIconPicker">
+        <text class="icon-preview">{{selectedIcon || '📋'}}</text>
+        <text class="form-arrow">选择</text>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">类型</text>
+      <text class="form-value">{{catType === 'expense' ? '支出' : '收入'}}</text>
+    </view>
+  </view>
+
+  <view class="icon-grid" wx:if="{{showIcons}}">
+    <view class="icon-item {{selectedIcon === item ? 'icon-selected' : ''}}" wx:for="{{iconOptions}}" wx:key="*this" bindtap="onIconSelect" data-icon="{{item}}">
+      <text class="icon-emoji">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="submit-area safe-area-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSave" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存'}}
+    </button>
+    <button class="btn-delete-action" wx:if="{{categoryId}}" bindtap="onDelete">删除此分类</button>
+  </view>
+</view>
+
+<confirm-dialog
+  visible="{{showDeleteDialog}}"
+  title="确认删除"
+  message="确定要删除此分类吗？"
+  confirmText="删除"
+  bind:confirm="onConfirmDelete"
+  bind:cancel="onCancelDelete"
+></confirm-dialog>

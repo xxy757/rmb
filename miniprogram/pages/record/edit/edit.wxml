@@ -1,0 +1,38 @@
+<view class="edit-record">
+  <view class="type-switch">
+    <view class="type-btn {{recordType === 'expense' ? 'type-expense' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="type-btn {{recordType === 'income' ? 'type-income' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <view class="amount-display">
+    <text class="currency-sign">¥</text>
+    <input class="amount-input" type="digit" value="{{amount}}" bindinput="onAmountInput" />
+  </view>
+
+  <category-picker categories="{{categories}}" selectedId="{{selectedCategory}}" activeType="{{recordType}}" bind:select="onCategorySelect" bind:typechange="onTypeChange"></category-picker>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{selectedDate}}" start="2020-01-01" end="2030-12-31" bindchange="onDateChange">
+        <text class="form-value">{{selectedDate}} ▼</text>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">账户</text>
+      <picker range="{{accountOptions}}" range-key="label" value="{{accountIndex}}" bindchange="onAccountChange">
+        <text class="form-value">{{accountLabel}} ▼</text>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+    </view>
+  </view>
+
+  <view class="submit-area safe-area-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '保存中...' : '保存修改'}}
+    </button>
+  </view>
+</view>

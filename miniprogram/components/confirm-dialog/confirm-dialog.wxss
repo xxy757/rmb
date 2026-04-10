@@ -1,0 +1,62 @@
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog-content {
+  width: 80%;
+  background: var(--bg-card);
+  border-radius: var(--radius-large);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-medium);
+}
+
+.dialog-title {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+  text-align: center;
+  display: block;
+  margin-bottom: var(--spacing-md);
+}
+
+.dialog-message {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  text-align: center;
+  display: block;
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.dialog-buttons {
+  display: flex;
+  flex-direction: row;
+}
+
+.dialog-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-md);
+}
+
+.btn-cancel {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  margin-right: var(--spacing-sm);
+}
+
+.btn-confirm {
+  background: var(--primary-color);
+  color: var(--text-white);
+}

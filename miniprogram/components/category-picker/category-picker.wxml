@@ -1,0 +1,26 @@
+<view class="category-picker">
+  <view class="type-tabs">
+    <view class="type-tab {{activeType === 'expense' ? 'tab-expense' : ''}}" bindtap="switchType" data-type="expense">
+      <text>支出</text>
+    </view>
+    <view class="type-tab {{activeType === 'income' ? 'tab-income' : ''}}" bindtap="switchType" data-type="income">
+      <text>收入</text>
+    </view>
+  </view>
+  <view class="category-grid">
+    <view
+      class="category-item {{selectedId === item._id ? 'category-selected' : ''}}"
+      wx:for="{{currentCategories}}"
+      wx:key="_id"
+      bindtap="onSelect"
+      data-id="{{item._id}}"
+      data-name="{{item.name}}"
+      data-icon="{{item.icon}}"
+    >
+      <view class="category-icon-wrap">
+        <text class="category-icon">{{item.icon}}</text>
+      </view>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </view>
+</view>

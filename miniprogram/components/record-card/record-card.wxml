@@ -1,0 +1,15 @@
+<view class="record-card" bindtap="onTap">
+  <view class="record-icon">
+    <text>{{icon || '📋'}}</text>
+  </view>
+  <view class="record-info">
+    <text class="record-category">{{categoryName || '未分类'}}</text>
+    <text class="record-note">{{note || ''}}</text>
+  </view>
+  <view class="record-right">
+    <text class="record-amount {{type === 'income' ? 'text-income' : 'text-expense'}}">
+      {{type === 'income' ? '+' : '-'}}{{amount}}
+    </text>
+    <text class="record-date">{{date}}</text>
+  </view>
+</view>

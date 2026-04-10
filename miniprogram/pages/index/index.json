@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "loading": "/components/loading/loading",
+    "empty-state": "/components/empty-state/empty-state",
+    "record-card": "/components/record-card/record-card"
+  },
+  "enablePullDownRefresh": true
+}

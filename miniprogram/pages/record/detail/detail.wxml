@@ -1,0 +1,49 @@
+<view class="detail-page">
+  <view class="detail-amount card">
+    <text class="detail-type {{record.type === 'income' ? 'text-income' : 'text-expense'}}">
+      {{record.type === 'income' ? '收入' : '支出'}}
+    </text>
+    <text class="detail-amount-value">
+      ¥{{record.amountFormatted || '0.00'}}
+    </text>
+  </view>
+
+  <view class="detail-info card">
+    <view class="info-row">
+      <text class="info-label">分类</text>
+      <text class="info-value">{{record.categoryName || '未分类'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">账户</text>
+      <text class="info-value">{{record.accountLabel || '现金'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">日期</text>
+      <text class="info-value">{{record.date}}</text>
+    </view>
+    <view class="info-row" wx:if="{{record.note}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{record.note}}</text>
+    </view>
+    <view class="info-row" wx:if="{{record.tags && record.tags.length > 0}}">
+      <text class="info-label">标签</text>
+      <view class="info-tags">
+        <text class="tag" wx:for="{{record.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail-actions">
+    <button class="action-btn btn-edit" bindtap="goEdit">编辑</button>
+    <button class="action-btn btn-delete" bindtap="onDelete">删除</button>
+  </view>
+</view>
+
+<confirm-dialog
+  visible="{{showDeleteDialog}}"
+  title="确认删除"
+  message="删除后无法恢复，确定要删除这条记录吗？"
+  confirmText="删除"
+  bind:confirm="onConfirmDelete"
+  bind:cancel="onCancelDelete"
+></confirm-dialog>

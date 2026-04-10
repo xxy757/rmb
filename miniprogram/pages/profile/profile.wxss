@@ -1,0 +1,43 @@
+.profile-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-lg);
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+}
+
+.nickname {
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+}
+
+.login-tip {
+  font-size: var(--font-size-lg);
+  color: var(--primary-color);
+}
+
+.menu-list {
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-label {
+  font-size: var(--font-size-md);
+  flex: 1;
+}

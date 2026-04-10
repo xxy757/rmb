@@ -1,0 +1,13 @@
+<view class="login-container">
+  <view class="login-header">
+    <text class="app-name">记账本</text>
+    <text class="app-desc">智能记账，轻松理财</text>
+  </view>
+
+  <view class="login-content">
+    <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
+      <text class="login-text">微信授权登录</text>
+    </button>
+    <text class="login-hint">登录即代表同意《用户协议》和《隐私政策》</text>
+  </view>
+</view>

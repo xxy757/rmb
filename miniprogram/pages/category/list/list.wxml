@@ -1,0 +1,21 @@
+<view class="category-list">
+  <view class="type-tabs">
+    <view class="type-tab {{activeType === 'expense' ? 'tab-active-expense' : ''}}" bindtap="switchType" data-type="expense">支出分类</view>
+    <view class="type-tab {{activeType === 'income' ? 'tab-active-income' : ''}}" bindtap="switchType" data-type="income">收入分类</view>
+  </view>
+
+  <view class="category-items">
+    <view class="category-item" wx:for="{{categories}}" wx:key="_id" bindtap="goEdit" data-id="{{item._id}}" data-default="{{item.isDefault}}">
+      <view class="cat-icon-wrap">
+        <text class="cat-icon">{{item.icon}}</text>
+      </view>
+      <text class="cat-name">{{item.name}}</text>
+      <text class="cat-badge" wx:if="{{item.isDefault}}">默认</text>
+      <text class="cat-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="add-btn-wrap">
+    <button class="btn-primary" bindtap="goAdd">添加分类</button>
+  </view>
+</view>
