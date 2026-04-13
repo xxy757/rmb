@@ -44,7 +44,7 @@
       <input class="modal-input" placeholder="项目名称" value="{{newProjectName}}" bindinput="onNameInput" maxlength="30" />
       <picker range="{{projectTypes}}" range-key="label" value="{{newProjectType}}" bindchange="onTypeChange">
         <view class="modal-input picker-value">
-          类型：{{projectTypes[projectTypes.findIndex(t => t.value === newProjectType)].label}}
+          类型：{{selectedTypeLabel}}
         </view>
       </picker>
       <input class="modal-input" type="digit" placeholder="预算金额（可选）" value="{{newProjectBudget}}" bindinput="onBudgetInput" />

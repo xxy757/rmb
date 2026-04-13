@@ -5,6 +5,7 @@ Page({
     showCreateModal: false,
     newProjectName: '',
     newProjectType: 'travel' as string,
+    selectedTypeLabel: '旅行',
     newProjectBudget: '',
     creating: false,
     activeFilter: 'active' as 'active' | 'archived' | 'all',
@@ -65,7 +66,9 @@ Page({
   },
 
   onTypeChange(e: any) {
-    this.setData({ newProjectType: e.detail.value })
+    const idx = e.detail.value
+    const t = this.data.projectTypes[idx]
+    this.setData({ newProjectType: t.value, selectedTypeLabel: t.label })
   },
 
   onBudgetInput(e: any) {
