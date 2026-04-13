@@ -2,11 +2,11 @@
 
 ## 文档版本信息
 
-| 版本 | 日期       | 作者 | 更新内容                                       |
-| ---- | ---------- | ---- | ---------------------------------------------- |
-| V2.0 | 2026-04-03 | -    | 新增共享账本、项目账本、语音记账三大差异化功能 |
+| 版本   | 日期         | 作者 | 更新内容                    |
+| ---- | ---------- | -- | ----------------------- |
+| V2.0 | 2026-04-03 | -  | 新增共享账本、项目账本、语音记账三大差异化功能 |
 
----
+***
 
 ## 一、项目概述
 
@@ -32,7 +32,7 @@
 - 自由职业者、小团队（如装修队、活动策划）
 - 语音记账偏好用户
 
----
+***
 
 ## 二、功能需求
 
@@ -183,47 +183,50 @@
 
 - 使用本地语音识别插件（如微信小程序离线语音插件），在无网络时也能识别，联网后同步解析结果。
 
----
+***
 
 ## 三、非功能性需求
 
 （与V1.0文档基本一致，补充隐私相关要求）
 
 ### 3.1 性能要求
+
 - 语音识别响应时间 ≤ 2秒
 - 共享账本结算计算时间 ≤ 3秒（复杂分摊场景）
 
 ### 3.2 安全性要求
+
 - 共享账本数据隔离：用户只能访问自己参与的账本
 - 语音数据不长期保存，解析后即删除原始音频
 - 敏感财务数据本地加密存储，云传输使用HTTPS
 
 ### 3.3 隐私保护
+
 - 提供"本地优先"模式：用户可选择将所有记账记录仅存储在手机，云仅作为备份（需手动触发）
 - 共享账本成员可见范围：默认仅看到共同收支，个人单独收支对他人不可见
 
----
+***
 
 ## 四、技术选型
 
 ### 4.1 前端
 
-| 技术               | 说明                                 |
-| ------------------ | ------------------------------------ |
-| 微信小程序原生框架 | WXML + WXSS + TypeScript（推荐）     |
-| UI组件库           | Vant Weapp 或 WeUI                   |
-| 图表库             | uChart（轻量）或 ECharts             |
-| 语音识别           | 微信同声传译插件 / 腾讯云语音识别SDK |
-| 本地加密           | `wx.setStorageSync` + 简单AES加密    |
+| 技术        | 说明                            |
+| --------- | ----------------------------- |
+| 微信小程序原生框架 | WXML + WXSS + TypeScript（推荐）  |
+| UI组件库     | Vant Weapp 或 WeUI             |
+| 图表库       | uChart（轻量）或 ECharts           |
+| 语音识别      | 微信同声传译插件 / 腾讯云语音识别SDK         |
+| 本地加密      | `wx.setStorageSync` + 简单AES加密 |
 
 ### 4.2 后端（微信云开发 + 预留替换）
 
-| 技术     | 说明                                                         |
-| -------- | ------------------------------------------------------------ |
-| 云数据库 | 集合：users, records, share_books, project_books, voice_templates等 |
-| 云函数   | 处理解析、结算、审批等核心逻辑                               |
-| 云存储   | 存储项目附件、用户头像                                       |
-| 抽象层   | 数据访问层使用统一DAO接口，便于未来切换MySQL                 |
+| 技术   | 说明                                                                 |
+| ---- | ------------------------------------------------------------------ |
+| 云数据库 | 集合：users, records, share\_books, project\_books, voice\_templates等 |
+| 云函数  | 处理解析、结算、审批等核心逻辑                                                    |
+| 云存储  | 存储项目附件、用户头像                                                        |
+| 抽象层  | 数据访问层使用统一DAO接口，便于未来切换MySQL                                         |
 
 ### 4.3 开发工具
 
@@ -231,7 +234,7 @@
 - 微信公众平台（配置插件、服务器域名）
 - Git（版本控制）
 
----
+***
 
 ## 五、数据库设计（云开发方案）
 
@@ -239,97 +242,97 @@
 
 **users**（用户表）- 同V1.0
 
-**personal_records**（个人记账记录表）- 同V1.0的records
+**personal\_records**（个人记账记录表）- 同V1.0的records
 
 **categories**（分类表）- 同V1.0，增加`scope`字段：`personal` / `share` / `project`
 
-**share_books**（共享账本表）
+**share\_books**（共享账本表）
 
-| 字段名      | 类型   | 说明                                                         |
-| ----------- | ------ | ------------------------------------------------------------ |
-| _id         | String | 账本ID                                                       |
-| name        | String | 账本名称                                                     |
+| 字段名         | 类型     | 说明                                                         |
+| ----------- | ------ | ---------------------------------------------------------- |
+| \_id        | String | 账本ID                                                       |
+| name        | String | 账本名称                                                       |
 | cover       | String | 封面URL                                                      |
-| createBy    | String | 创建者userId                                                 |
-| members     | Array  | 成员列表 [{userId, role, joinTime}]，role: admin/member/viewer |
-| inviteCode  | String | 邀请码                                                       |
-| settleCycle | String | 结算周期：monthly/weekly/custom                              |
-| createTime  | Date   | 创建时间                                                     |
+| createBy    | String | 创建者userId                                                  |
+| members     | Array  | 成员列表 \[{userId, role, joinTime}]，role: admin/member/viewer |
+| inviteCode  | String | 邀请码                                                        |
+| settleCycle | String | 结算周期：monthly/weekly/custom                                 |
+| createTime  | Date   | 创建时间                                                       |
 
-**share_records**（共享记账记录表）
+**share\_records**（共享记账记录表）
 
-| 字段名        | 类型    | 说明                        |
-| ------------- | ------- | --------------------------- |
-| _id           | String  | 记录ID                      |
-| bookId        | String  | 所属共享账本ID              |
-| userId        | String  | 记账人                      |
-| type          | String  | income/expense              |
-| amount        | Number  | 总金额                      |
-| categoryId    | String  | 分类ID                      |
-| shareMode     | String  | average/ratio/fixed         |
-| shareDetails  | Array   | [{userId, amount}] 分摊明细 |
-| isCommon      | Boolean | true=共同支出               |
-| status        | String  | pending/confirmed/disputed  |
-| confirmations | Array   | [{userId, status, time}]    |
-| date          | Date    | 记账日期                    |
-| note          | String  | 备注                        |
-| createTime    | Date    | 创建时间                    |
+| 字段名           | 类型      | 说明                         |
+| ------------- | ------- | -------------------------- |
+| \_id          | String  | 记录ID                       |
+| bookId        | String  | 所属共享账本ID                   |
+| userId        | String  | 记账人                        |
+| type          | String  | income/expense             |
+| amount        | Number  | 总金额                        |
+| categoryId    | String  | 分类ID                       |
+| shareMode     | String  | average/ratio/fixed        |
+| shareDetails  | Array   | \[{userId, amount}] 分摊明细   |
+| isCommon      | Boolean | true=共同支出                  |
+| status        | String  | pending/confirmed/disputed |
+| confirmations | Array   | \[{userId, status, time}]  |
+| date          | Date    | 记账日期                       |
+| note          | String  | 备注                         |
+| createTime    | Date    | 创建时间                       |
 
 **settlements**（结算记录表）
 
-| 字段名     | 类型   | 说明                             |
-| ---------- | ------ | -------------------------------- |
-| _id        | String | 结算单ID                         |
-| bookId     | String | 共享账本ID                       |
-| period     | String | 结算周期（如2026-04）            |
-| items      | Array  | [{fromUserId, toUserId, amount}] |
-| status     | String | pending/partially_paid/paid      |
-| createTime | Date   | 创建时间                         |
+| 字段名        | 类型     | 说明                                |
+| ---------- | ------ | --------------------------------- |
+| \_id       | String | 结算单ID                             |
+| bookId     | String | 共享账本ID                            |
+| period     | String | 结算周期（如2026-04）                    |
+| items      | Array  | \[{fromUserId, toUserId, amount}] |
+| status     | String | pending/partially\_paid/paid      |
+| createTime | Date   | 创建时间                              |
 
-**project_books**（项目账本表）
+**project\_books**（项目账本表）
 
-| 字段名      | 类型   | 说明                             |
+| 字段名         | 类型     | 说明                               |
 | ----------- | ------ | -------------------------------- |
-| _id         | String | 项目ID                           |
-| name        | String | 项目名称                         |
-| type        | String | 装修/婚礼/外包等                 |
-| startDate   | Date   | 开始日期                         |
-| endDate     | Date   | 可选                             |
-| totalBudget | Number | 项目预算                         |
+| \_id        | String | 项目ID                             |
+| name        | String | 项目名称                             |
+| type        | String | 装修/婚礼/外包等                        |
+| startDate   | Date   | 开始日期                             |
+| endDate     | Date   | 可选                               |
+| totalBudget | Number | 项目预算                             |
 | status      | String | active/paused/completed/archived |
-| ownerId     | String | 创建者userId                     |
-| members     | Array  | [{userId, role}]                 |
-| config      | Object | 自定义分类模板、logo等           |
-| createTime  | Date   | 创建时间                         |
+| ownerId     | String | 创建者userId                        |
+| members     | Array  | \[{userId, role}]                |
+| config      | Object | 自定义分类模板、logo等                    |
+| createTime  | Date   | 创建时间                             |
 
-**project_records**（项目记账记录表）
+**project\_records**（项目记账记录表）
 
-| 字段名     | 类型    | 说明                              |
+| 字段名        | 类型      | 说明                                |
 | ---------- | ------- | --------------------------------- |
-| _id        | String  | 记录ID                            |
-| projectId  | String  | 所属项目ID                        |
-| userId     | String  | 记账人                            |
+| \_id       | String  | 记录ID                              |
+| projectId  | String  | 所属项目ID                            |
+| userId     | String  | 记账人                               |
 | type       | String  | income/expense/receivable/payable |
-| amount     | Number  | 金额                              |
-| categoryId | String  | 项目分类ID                        |
-| isPaid     | Boolean | 是否已收/已付（用于应收应付）     |
-| attachment | Array   | 云存储文件ID列表                  |
-| date       | Date    | 发生日期                          |
-| note       | String  | 备注                              |
-| createTime | Date    | 创建时间                          |
+| amount     | Number  | 金额                                |
+| categoryId | String  | 项目分类ID                            |
+| isPaid     | Boolean | 是否已收/已付（用于应收应付）                   |
+| attachment | Array   | 云存储文件ID列表                         |
+| date       | Date    | 发生日期                              |
+| note       | String  | 备注                                |
+| createTime | Date    | 创建时间                              |
 
-**voice_templates**（语音模板表）
+**voice\_templates**（语音模板表）
 
-| 字段名     | 类型   | 说明                     |
-| ---------- | ------ | ------------------------ |
-| _id        | String | 模板ID                   |
-| userId     | String | 所属用户                 |
-| phrase     | String | 原始短语                 |
+| 字段名        | 类型     | 说明           |
+| ---------- | ------ | ------------ |
+| \_id       | String | 模板ID         |
+| userId     | String | 所属用户         |
+| phrase     | String | 原始短语         |
 | parsed     | Object | 解析结果（分类、账户等） |
-| useCount   | Number | 使用次数                 |
-| updateTime | Date   | 更新时间                 |
+| useCount   | Number | 使用次数         |
+| updateTime | Date   | 更新时间         |
 
----
+***
 
 ## 六、页面与交互设计（差异化部分）
 
@@ -357,61 +360,61 @@
 - **快捷短语**：展示在输入框下方，点击即填入。
 - **历史学习**：设置页提供"语音关键词管理"，用户可自定义映射。
 
----
+***
 
 ## 七、核心接口/云函数设计
 
 ### 7.1 共享账本相关云函数
 
-| 云函数                    | 功能                            |
-| ------------------------- | ------------------------------- |
-| share_createBook          | 创建共享账本，生成邀请码        |
-| share_joinBook            | 用户申请加入                    |
-| share_manageMember        | 管理员增删成员、改权限          |
-| share_addRecord           | 添加共同支出/收入，生成待确认项 |
-| share_confirmRecord       | 成员确认/争议记录               |
-| share_calculateSettlement | 计算指定周期的结算单            |
-| share_markPaid            | 标记结算项已支付                |
-| share_getStatistics       | 获取共享账本统计                |
+| 云函数                        | 功能               |
+| -------------------------- | ---------------- |
+| share\_createBook          | 创建共享账本，生成邀请码     |
+| share\_joinBook            | 用户申请加入           |
+| share\_manageMember        | 管理员增删成员、改权限      |
+| share\_addRecord           | 添加共同支出/收入，生成待确认项 |
+| share\_confirmRecord       | 成员确认/争议记录        |
+| share\_calculateSettlement | 计算指定周期的结算单       |
+| share\_markPaid            | 标记结算项已支付         |
+| share\_getStatistics       | 获取共享账本统计         |
 
 ### 7.2 项目账本相关云函数
 
-| 云函数                  | 功能                     |
-| ----------------------- | ------------------------ |
-| project_create          | 创建项目                 |
-| project_addRecord       | 添加项目收支/应收应付    |
-| project_updateRecord    | 更新记录（如标记已收款） |
-| project_generateInvoice | 生成对账单（PDF/Excel）  |
-| project_archive         | 归档/恢复项目            |
-| project_cloneTemplate   | 从已完成项目复制为模板   |
+| 云函数                      | 功能               |
+| ------------------------ | ---------------- |
+| project\_create          | 创建项目             |
+| project\_addRecord       | 添加项目收支/应收应付      |
+| project\_updateRecord    | 更新记录（如标记已收款）     |
+| project\_generateInvoice | 生成对账单（PDF/Excel） |
+| project\_archive         | 归档/恢复项目          |
+| project\_cloneTemplate   | 从已完成项目复制为模板      |
 
 ### 7.3 语音记账相关云函数
 
-| 云函数             | 功能                                |
-| ------------------ | ----------------------------------- |
-| voice_parse        | 接收文字，调用NLP解析返回结构化数据 |
-| voice_saveTemplate | 保存用户确认的短语为模板            |
-| voice_getTemplates | 获取用户常用模板                    |
+| 云函数                 | 功能                  |
+| ------------------- | ------------------- |
+| voice\_parse        | 接收文字，调用NLP解析返回结构化数据 |
+| voice\_saveTemplate | 保存用户确认的短语为模板        |
+| voice\_getTemplates | 获取用户常用模板            |
 
 > **注**：语音解析可先用正则+关键词匹配快速实现，后期接入腾讯云NLP提升准确率。
 
----
+***
 
 ## 八、开发计划与里程碑
 
-| 阶段  | 时间   | 主要任务                                         |
-| ----- | ------ | ------------------------------------------------ |
-| 第1周 | Week 1 | 环境搭建、数据库设计、基础UI框架                 |
-| 第2周 | Week 2 | 个人记账基础功能（增删改查、列表）               |
-| 第3周 | Week 3 | 个人统计、图表、分类管理                         |
+| 阶段  | 时间     | 主要任务                     |
+| --- | ------ | ------------------------ |
+| 第1周 | Week 1 | 环境搭建、数据库设计、基础UI框架        |
+| 第2周 | Week 2 | 个人记账基础功能（增删改查、列表）        |
+| 第3周 | Week 3 | 个人统计、图表、分类管理             |
 | 第4周 | Week 4 | 共享账本核心（创建、成员管理、共同记账、审批流） |
-| 第5周 | Week 5 | 共享结算、项目账本（创建、独立记账、利润统计）   |
-| 第6周 | Week 6 | 语音记账（识别+解析+确认）、模板学习             |
-| 第7周 | Week 7 | 项目对账单导出、预算模块、数据备份               |
-| 第8周 | Week 8 | 整体联调、测试、修复bug                          |
-| 第9周 | Week 9 | 性能优化、安全加固、提交审核                     |
+| 第5周 | Week 5 | 共享结算、项目账本（创建、独立记账、利润统计）  |
+| 第6周 | Week 6 | 语音记账（识别+解析+确认）、模板学习      |
+| 第7周 | Week 7 | 项目对账单导出、预算模块、数据备份        |
+| 第8周 | Week 8 | 整体联调、测试、修复bug            |
+| 第9周 | Week 9 | 性能优化、安全加固、提交审核           |
 
----
+***
 
 ## 九、测试重点
 
@@ -419,7 +422,7 @@
 - **项目账本**：应收应付与实收实付的关联逻辑、对账单格式正确性。
 - **语音记账**：不同口音的识别率、金额提取准确性、模糊分类的用户纠正流程。
 
----
+***
 
 ## 十、总结
 

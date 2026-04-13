@@ -81,8 +81,7 @@ Page({
   },
 
   onStartRecord() {
-    const plugin = requirePlugin('WechatSI')
-    const manager = plugin.getRecordRecognitionManager()
+    const manager = wx.getRecordRecognitionManager()
 
     manager.onStart(() => {
       this.setData({ isRecording: true })
@@ -106,8 +105,7 @@ Page({
   },
 
   onStopRecord() {
-    const plugin = requirePlugin('WechatSI')
-    const manager = plugin.getRecordRecognitionManager()
+    const manager = wx.getRecordRecognitionManager()
     manager.stop()
   },
 
@@ -207,7 +205,3 @@ Page({
     })
   },
 })
-
-function requirePlugin(name: string): any {
-  return (wx as any).requirePlugin(name)
-}
