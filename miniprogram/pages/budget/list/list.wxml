@@ -36,9 +36,9 @@
       <view class="progress-fill {{item.spent > item.budget ? 'over-budget' : ''}}" style="width: {{item.budget > 0 ? (item.spent / item.budget * 100) : 0}}%"></view>
     </view>
     <view class="flex-between">
-      <text class="text-hint">{{item.budget > 0 ? (item.spent / item.budget * 100).toFixed(1) : 0}}%</text>
-      <text class="{{item.spent > item.budget ? 'text-expense' : 'text-income'}}">
-        {{item.spent > item.budget ? '超支 ¥' + (item.spent - item.budget) : '剩余 ¥' + (item.budget - item.spent)}}
+      <text class="text-hint">{{item.percentText}}%</text>
+      <text class="{{item.isOver ? 'text-expense' : 'text-income'}}">
+        {{item.isOver ? '超支 ¥' + item.remainAmount : '剩余 ¥' + item.remainAmount}}
       </text>
     </view>
   </view>

@@ -23,7 +23,13 @@ Page({
       })
       const res = result.result as any
       if (res.code === 0) {
-        const budgets = res.data || []
+        const budgets = (res.data || []).map((b: any) => {
+          const pct = b.budget > 0 ? (b.spent / b.budget * 100) : 0
+          b.percentText = pct.toFixed(1)
+          b.remainAmount = b.spent > b.budget ? (b.spent - b.budget) : (b.budget - b.spent)
+          b.isOver = b.spent > b.budget
+          return b
+        })
         const totalBudget = budgets.reduce((sum: number, b: any) => sum + (b.budget || 0), 0)
         const totalSpent = budgets.reduce((sum: number, b: any) => sum + (b.spent || 0), 0)
         this.setData({ budgets, totalBudget, totalSpent })
