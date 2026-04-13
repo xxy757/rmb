@@ -1,1 +1,72 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="dashboard-page">
+  <view wx:if="{{project}}" class="project-header card">
+    <view class="flex-between">
+      <text class="project-name">{{project.name}}</text>
+      <text class="tag {{project.status === 'active' ? 'tag-income' : 'tag-expense'}}">
+        {{project.status === 'active' ? '进行中' : '已归档'}}
+      </text>
+    </view>
+    <view wx:if="{{project.totalBudget}}" class="budget-section">
+      <view class="budget-label flex-between">
+        <text class="text-secondary">预算进度</text>
+        <text class="text-hint">¥{{stats.totalExpense || 0}} / ¥{{project.totalBudget}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{stats.budgetPercent || 0}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{stats}}" class="stats-grid">
+    <view class="stat-card card">
+      <text class="stat-label text-hint">总支出</text>
+      <text class="stat-amount text-expense">¥{{stats.totalExpense || '0.00'}}</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-label text-hint">总收入</text>
+      <text class="stat-amount text-income">¥{{stats.totalIncome || '0.00'}}</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-label text-hint">应收</text>
+      <text class="stat-amount">¥{{stats.totalReceivable || '0.00'}}</text>
+    </view>
+    <view class="stat-card card">
+      <text class="stat-label text-hint">应付</text>
+      <text class="stat-amount">¥{{stats.totalPayable || '0.00'}}</text>
+    </view>
+  </view>
+
+  <view class="section-header flex-between">
+    <text class="section-title">最近记录</text>
+    <text class="text-primary" bindtap="goToAddRecord">添加 ›</text>
+  </view>
+
+  <empty-state wx:if="{{recentRecords.length === 0}}" message="暂无记录"></empty-state>
+
+  <view wx:for="{{recentRecords}}" wx:key="_id" class="record-item card">
+    <view class="flex-row">
+      <view class="flex-1">
+        <text class="record-category">{{item.categoryName || '未分类'}}</text>
+        <text class="record-note text-secondary">{{item.note || ''}}</text>
+      </view>
+      <text class="record-amount {{item.type === 'expense' ? 'text-expense' : item.type === 'income' ? 'text-income' : ''}}">
+        {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+      </text>
+    </view>
+    <view class="record-footer flex-between">
+      <text class="text-hint">{{item.date}}</text>
+      <text class="tag">{{item.type === 'expense' ? '支出' : item.type === 'income' ? '收入' : item.type === 'receivable' ? '应收' : '应付'}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-actions safe-area-bottom">
+    <view class="action-row flex-row">
+      <view class="action-item" bindtap="goToAddRecord">记账</view>
+      <view class="action-item" bindtap="goToInvoice">报表</view>
+      <view class="action-item" bindtap="goToSettings">设置</view>
+      <view wx:if="{{project.status === 'active'}}" class="action-item text-danger" bindtap="onArchive">归档</view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

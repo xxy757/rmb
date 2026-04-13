@@ -1,1 +1,39 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="add-record-page">
+  <view class="type-switch flex-row">
+    <view wx:for="{{recordTypes}}" wx:key="value"
+      class="type-btn {{recordType === item.value ? (item.value === 'expense' || item.value === 'payable' ? 'type-expense' : 'type-income') : ''}}"
+      bindtap="switchType" data-type="{{item.value}}">
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="amount-section card">
+    <text class="form-label">金额</text>
+    <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountChange" />
+  </view>
+
+  <category-picker categories="{{categories}}" selectedId="{{selectedCategory}}" activeType="{{recordType}}" bind:select="onCategorySelect"></category-picker>
+
+  <view class="form-section card">
+    <view class="form-item flex-between">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <text class="form-value">{{selectedDate}}</text>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+    </view>
+    <view wx:if="{{recordType === 'receivable' || recordType === 'payable'}}" class="form-item flex-between">
+      <text class="form-label">已收/付</text>
+      <switch checked="{{isPaid}}" bindchange="togglePaid" color="var(--primary-color)" />
+    </view>
+  </view>
+
+  <view class="submit-area safe-area-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

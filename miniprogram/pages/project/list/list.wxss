@@ -1,0 +1,150 @@
+.project-list-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 140rpx);
+}
+
+.filter-bar {
+  background: var(--bg-card);
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.filter-item {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  padding: 8rpx 0;
+}
+
+.filter-active {
+  color: var(--primary-color);
+  font-weight: bold;
+  border-bottom: 4rpx solid var(--primary-color);
+}
+
+.project-list {
+  padding: 0 var(--spacing-md);
+}
+
+.project-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.project-header {
+  margin-bottom: var(--spacing-sm);
+}
+
+.project-icon {
+  font-size: 40rpx;
+  margin-right: var(--spacing-sm);
+}
+
+.project-name {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.budget-progress {
+  margin: var(--spacing-sm) 0;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: var(--radius-round);
+  transition: width 0.3s;
+}
+
+.progress-text {
+  margin-top: 8rpx;
+}
+
+.project-footer {
+  padding-top: var(--spacing-sm);
+  border-top: 1rpx solid var(--divider-color);
+}
+
+.fab-btn {
+  position: fixed;
+  right: var(--spacing-lg);
+  bottom: calc(env(safe-area-inset-bottom) + var(--spacing-lg));
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-medium);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 56rpx;
+  color: var(--text-white);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600rpx;
+  padding: var(--spacing-xl);
+}
+
+.modal-title {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  text-align: center;
+  display: block;
+  margin-bottom: var(--spacing-lg);
+}
+
+.modal-input {
+  width: 100%;
+  padding: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-md);
+  margin-bottom: var(--spacing-md);
+  box-sizing: border-box;
+}
+
+.picker-value {
+  color: var(--text-primary);
+}
+
+.modal-actions {
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.btn-cancel {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: var(--radius-round);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}

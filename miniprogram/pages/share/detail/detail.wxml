@@ -1,1 +1,70 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="detail-page">
+  <view wx:if="{{book}}" class="book-header card">
+    <view class="flex-between">
+      <text class="book-name">{{book.name}}</text>
+      <text class="tag">邀请码: {{book.inviteCode}}</text>
+    </view>
+    <view class="stats-row flex-row">
+      <view class="stat-item">
+        <text class="stat-label text-hint">总支出</text>
+        <text class="stat-value text-expense">¥{{stats.totalExpense || '0.00'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label text-hint">总收入</text>
+        <text class="stat-value text-income">¥{{stats.totalIncome || '0.00'}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label text-hint">成员</text>
+        <text class="stat-value">{{book.members.length}}人</text>
+      </view>
+    </view>
+    <view class="quick-actions flex-row">
+      <view class="q-action" bindtap="goToAddRecord">记账</view>
+      <view class="q-action" bindtap="goToPending">待确认</view>
+      <view class="q-action" bindtap="goToSettlement">结算</view>
+      <view class="q-action" bindtap="goToMembers">成员</view>
+    </view>
+  </view>
+
+  <view class="tab-bar flex-row">
+    <text class="tab-item {{activeTab === 'records' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="records">记录</text>
+    <text class="tab-item {{activeTab === 'stats' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="stats">统计</text>
+  </view>
+
+  <view wx:if="{{activeTab === 'records'}}" class="record-list">
+    <empty-state wx:if="{{records.length === 0}}" message="暂无记录"></empty-state>
+    <view wx:for="{{records}}" wx:key="_id" class="record-item card">
+      <view class="record-info flex-row">
+        <view class="record-left flex-1">
+          <text class="record-category">{{item.categoryName || '未分类'}}</text>
+          <text class="record-note text-secondary">{{item.note || ''}}</text>
+        </view>
+        <text class="record-amount {{item.type === 'expense' ? 'text-expense' : 'text-income'}}">
+          {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+        </text>
+      </view>
+      <view class="record-footer flex-between">
+        <text class="text-hint">{{item.date}}</text>
+        <text class="tag {{item.status === 'pending' ? 'tag-expense' : 'tag-income'}}">
+          {{item.status === 'pending' ? '待确认' : item.status === 'confirmed' ? '已确认' : '有争议'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'stats' && stats}}" class="stats-section">
+    <view class="card">
+      <text class="card-title">成员贡献</text>
+      <view wx:for="{{stats.memberContributions || []}}" wx:key="userId" class="member-stat flex-between">
+        <text class="text-secondary">{{item.nickname || item.userId}}</text>
+        <text class="text-expense">¥{{item.paidAmount}} / ¥{{item.shareAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="goToAddRecord">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

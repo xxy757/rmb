@@ -1,0 +1,9 @@
+{
+  "name": "share_confirmRecord",
+  "version": "1.0.0",
+  "description": "确认/争议共享记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

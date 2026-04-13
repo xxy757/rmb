@@ -1,1 +1,42 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="add-record-page">
+  <view class="type-switch flex-row">
+    <view class="type-btn {{recordType === 'expense' ? 'type-expense' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="type-btn {{recordType === 'income' ? 'type-income' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <view class="amount-section card">
+    <text class="form-label">金额</text>
+    <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountChange" />
+  </view>
+
+  <category-picker categories="{{categories}}" selectedId="{{selectedCategory}}" activeType="{{recordType}}" bind:select="onCategorySelect"></category-picker>
+
+  <view class="form-section card">
+    <view class="form-item flex-between">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <text class="form-value">{{selectedDate}}</text>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+    </view>
+    <view class="form-item flex-between">
+      <text class="form-label">公共费用</text>
+      <switch checked="{{isCommon}}" bindchange="toggleCommon" color="var(--primary-color)" />
+    </view>
+    <view wx:if="{{isCommon}}" class="form-item flex-between">
+      <text class="form-label">分摊方式</text>
+      <picker range="{{['平均分摊','按比例','固定金额']}}" range-key="" value="{{shareMode === 'average' ? 0 : shareMode === 'ratio' ? 1 : 2}}" bindchange="onShareModeChange">
+        <text class="form-value">{{shareMode === 'average' ? '平均分摊' : shareMode === 'ratio' ? '按比例' : '固定金额'}}</text>
+      </picker>
+    </view>
+  </view>
+
+  <view class="submit-area safe-area-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

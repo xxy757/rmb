@@ -1,1 +1,50 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="share-list-page">
+  <view class="header-actions flex-row">
+    <view class="action-btn create-btn btn-primary" bindtap="showCreate">创建账本</view>
+    <view class="action-btn join-btn" bindtap="showJoin">加入账本</view>
+  </view>
+
+  <empty-state wx:if="{{!loading && books.length === 0}}" message="暂无共享账本" actionText="创建一个" bind:action="showCreate"></empty-state>
+
+  <view wx:else class="book-list">
+    <view wx:for="{{books}}" wx:key="_id" class="book-item card" bindtap="goToDetail" data-id="{{item._id}}">
+      <view class="book-header flex-between">
+        <view class="book-info flex-row">
+          <view class="book-icon">📒</view>
+          <text class="book-name">{{item.name}}</text>
+        </view>
+        <view class="book-meta">
+          <text class="member-count text-hint">{{item.members.length}}人</text>
+        </view>
+      </view>
+      <view class="book-footer flex-between">
+        <text class="invite-code text-secondary">邀请码: {{item.inviteCode}}</text>
+        <text class="text-primary" catchtap="goToMembers" data-id="{{item._id}}">管理成员 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showCreateModal}}" class="modal-mask" bindtap="hideCreate">
+    <view class="modal-content card" catchtap>
+      <text class="modal-title">创建共享账本</text>
+      <input class="modal-input" placeholder="输入账本名称" value="{{newBookName}}" bindinput="onBookNameInput" maxlength="30" />
+      <view class="modal-actions flex-row">
+        <view class="btn-cancel" bindtap="hideCreate">取消</view>
+        <view class="btn-primary" bindtap="onCreateBook">{{creating ? '创建中...' : '确定'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showJoinModal}}" class="modal-mask" bindtap="hideJoin">
+    <view class="modal-content card" catchtap>
+      <text class="modal-title">加入共享账本</text>
+      <input class="modal-input" placeholder="输入6位邀请码" value="{{inviteCode}}" bindinput="onInviteCodeInput" maxlength="6" />
+      <view class="modal-actions flex-row">
+        <view class="btn-cancel" bindtap="hideJoin">取消</view>
+        <view class="btn-primary" bindtap="onJoinBook">{{joining ? '加入中...' : '加入'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

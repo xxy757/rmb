@@ -1,1 +1,55 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="voice-page">
+  <view class="input-section card">
+    <view class="input-header flex-between">
+      <text class="section-title">语音记账</text>
+      <text class="text-primary" bindtap="goTemplates">我的模板 ›</text>
+    </view>
+    <textarea class="voice-input" placeholder="输入或说出记账内容，如：午饭花了25元" value="{{inputText}}" bindinput="onInputChange" maxlength="200" auto-height />
+    <view class="input-actions flex-row">
+      <view class="record-btn {{isRecording ? 'recording' : ''}}" bindtap="{{isRecording ? 'onStopRecord' : 'onStartRecord'}}">
+        <text class="record-icon">{{isRecording ? '⏹' : '🎤'}}</text>
+        <text class="record-text">{{isRecording ? '停止' : '语音输入'}}</text>
+      </view>
+      <view class="parse-btn btn-primary" bindtap="onParse">
+        <text>解析</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showResult}}" class="result-section">
+    <view class="type-switch flex-row">
+      <view class="type-btn {{recordType === 'expense' ? 'type-expense' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+      <view class="type-btn {{recordType === 'income' ? 'type-income' : ''}}" bindtap="switchType" data-type="income">收入</view>
+    </view>
+
+    <view class="form-section card">
+      <view class="form-item flex-between">
+        <text class="form-label">金额</text>
+        <input class="form-input amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountChange" />
+      </view>
+      <view class="form-item flex-between">
+        <text class="form-label">分类</text>
+        <text class="form-value {{selectedCategoryName ? '' : 'text-hint'}}">{{selectedCategoryName || '请选择'}}</text>
+      </view>
+      <view class="form-item flex-between">
+        <text class="form-label">日期</text>
+        <picker mode="date" value="{{selectedDate}}" start="2020-01-01" end="2030-12-31" bindchange="onDateChange">
+          <text class="form-value">{{selectedDate}}</text>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <input class="form-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+      </view>
+    </view>
+
+    <view class="action-btns flex-row">
+      <view class="btn-reset" bindtap="resetForm">重新输入</view>
+      <view class="btn-primary submit-btn" bindtap="onSubmit">
+        {{submitting ? '保存中...' : '确认保存'}}
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

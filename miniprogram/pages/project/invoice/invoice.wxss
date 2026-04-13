@@ -1,0 +1,87 @@
+.invoice-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.date-range {
+  margin-bottom: var(--spacing-lg);
+}
+
+.date-row {
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.date-value {
+  font-size: var(--font-size-md);
+  color: var(--primary-color);
+  padding: 8rpx 24rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-medium);
+}
+
+.date-sep {
+  font-size: var(--font-size-md);
+  color: var(--text-hint);
+}
+
+.generate-btn {
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: var(--radius-round);
+}
+
+.report-section {
+  margin-top: var(--spacing-md);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.summary-item {
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.summary-label {
+  font-size: var(--font-size-xs);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.summary-value {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.category-row {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.category-row:last-child {
+  border-bottom: none;
+}
+
+.daily-row {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.daily-row:last-child {
+  border-bottom: none;
+}
+
+.export-btn {
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: var(--radius-round);
+  margin-top: var(--spacing-lg);
+}

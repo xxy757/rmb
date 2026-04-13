@@ -1,0 +1,9 @@
+{
+  "name": "project_archive",
+  "version": "1.0.0",
+  "description": "归档/恢复项目",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

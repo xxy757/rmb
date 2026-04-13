@@ -1,0 +1,73 @@
+.templates-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.template-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.template-content {
+  align-items: center;
+}
+
+.template-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: var(--radius-medium);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.icon-text {
+  font-size: 40rpx;
+}
+
+.template-info {
+  min-width: 0;
+}
+
+.template-phrase {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.template-meta {
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.template-amount {
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.template-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.use-count {
+  font-size: var(--font-size-xs);
+}
+
+.delete-btn {
+  font-size: var(--font-size-xs);
+  color: var(--danger-color);
+  padding: 4rpx 16rpx;
+}

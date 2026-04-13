@@ -1,1 +1,16 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="archive-page">
+  <empty-state wx:if="{{!loading && archivedProjects.length === 0}}" message="暂无归档项目"></empty-state>
+
+  <view wx:for="{{archivedProjects}}" wx:key="_id" class="archive-item card">
+    <view class="flex-between" bindtap="goToDashboard" data-id="{{item._id}}">
+      <view>
+        <text class="project-name">{{item.name}}</text>
+        <text class="text-hint">{{item.startDate}}</text>
+      </view>
+      <text class="tag tag-expense">已归档</text>
+    </view>
+    <view class="restore-btn" bindtap="onRestore" data-id="{{item._id}}">恢复项目</view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

@@ -1,0 +1,44 @@
+.budget-setting-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}
+
+.alert-switch {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.budget-input-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.category-name {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.budget-input {
+  width: 200rpx;
+  text-align: right;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.submit-area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-card);
+}
+
+.submit-btn {
+  width: 100%;
+}

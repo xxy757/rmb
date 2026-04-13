@@ -1,0 +1,42 @@
+.export-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.date-row {
+  margin-top: var(--spacing-md);
+}
+
+.date-value {
+  font-size: var(--font-size-md);
+  color: var(--primary-color);
+  padding: 8rpx 24rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-medium);
+}
+
+.format-options {
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.format-btn {
+  padding: 16rpx 48rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.format-active {
+  background: var(--primary-color);
+  color: var(--text-white);
+}
+
+.export-btn {
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: var(--radius-round);
+  margin-top: var(--spacing-xl);
+}

@@ -1,0 +1,9 @@
+{
+  "name": "share_markPaid",
+  "version": "1.0.0",
+  "description": "标记结算项已支付",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

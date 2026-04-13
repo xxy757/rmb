@@ -1,1 +1,7 @@
-{"usingComponents":{}}
+{
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state",
+    "loading": "/components/loading/loading"
+  },
+  "navigationBarTitleText": "归档项目"
+}

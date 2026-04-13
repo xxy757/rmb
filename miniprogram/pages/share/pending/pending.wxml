@@ -1,1 +1,25 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="pending-page">
+  <empty-state wx:if="{{!loading && pendingRecords.length === 0}}" message="没有待确认的记录"></empty-state>
+
+  <view wx:for="{{pendingRecords}}" wx:key="_id" class="pending-item card">
+    <view class="record-header flex-between">
+      <text class="record-category">{{item.categoryName || '未分类'}}</text>
+      <text class="record-amount {{item.type === 'expense' ? 'text-expense' : 'text-income'}}">
+        {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+      </text>
+    </view>
+    <view class="record-detail">
+      <text class="text-secondary">{{item.note || '无备注'}}</text>
+    </view>
+    <view class="record-footer flex-between">
+      <text class="text-hint">{{item.date}}</text>
+      <text class="tag tag-expense">待确认</text>
+    </view>
+    <view class="action-btns flex-row">
+      <view class="btn-confirm btn-primary" bindtap="onConfirm" data-id="{{item._id}}">确认</view>
+      <view class="btn-dispute" bindtap="onDispute" data-id="{{item._id}}">争议</view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

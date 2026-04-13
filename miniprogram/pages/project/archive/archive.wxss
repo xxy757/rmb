@@ -1,0 +1,26 @@
+.archive-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.archive-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.project-name {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.restore-btn {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1rpx solid var(--divider-color);
+  text-align: center;
+  color: var(--primary-color);
+  font-size: var(--font-size-md);
+}

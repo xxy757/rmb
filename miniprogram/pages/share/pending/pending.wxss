@@ -1,0 +1,56 @@
+.pending-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.pending-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.record-header {
+  margin-bottom: var(--spacing-xs);
+}
+
+.record-category {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.record-amount {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.record-detail {
+  margin: var(--spacing-xs) 0;
+}
+
+.record-footer {
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.action-btns {
+  gap: var(--spacing-md);
+}
+
+.btn-confirm {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-md);
+}
+
+.btn-dispute {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: var(--radius-round);
+  background: var(--bg-secondary);
+  color: var(--danger-color);
+  font-size: var(--font-size-md);
+}

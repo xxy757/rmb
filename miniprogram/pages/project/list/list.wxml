@@ -1,1 +1,59 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="project-list-page">
+  <view class="filter-bar flex-row">
+    <text class="filter-item {{activeFilter === 'active' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-filter="active">进行中</text>
+    <text class="filter-item {{activeFilter === 'archived' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-filter="archived">已归档</text>
+    <text class="filter-item {{activeFilter === 'all' ? 'filter-active' : ''}}" bindtap="onFilterChange" data-filter="all">全部</text>
+  </view>
+
+  <empty-state wx:if="{{!loading && projects.length === 0}}" message="暂无项目" actionText="创建项目" bind:action="showCreate"></empty-state>
+
+  <view wx:else class="project-list">
+    <view wx:for="{{projects}}" wx:key="_id" class="project-item card" bindtap="goToDashboard" data-id="{{item._id}}">
+      <view class="project-header flex-between">
+        <view class="flex-row">
+          <text class="project-icon">{{item.type === 'travel' ? '✈️' : item.type === 'renovation' ? '🏠' : item.type === 'event' ? '🎉' : '📋'}}</text>
+          <text class="project-name">{{item.name}}</text>
+        </view>
+        <text class="tag {{item.status === 'active' ? 'tag-income' : 'tag-expense'}}">
+          {{item.status === 'active' ? '进行中' : '已归档'}}
+        </text>
+      </view>
+      <view wx:if="{{item.totalBudget}}" class="budget-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.budgetProgress || 0}}%"></view>
+        </view>
+        <view class="progress-text flex-between">
+          <text class="text-secondary">已使用 ¥{{item.spentBudget || 0}}</text>
+          <text class="text-hint">预算 ¥{{item.totalBudget}}</text>
+        </view>
+      </view>
+      <view class="project-footer flex-between">
+        <text class="text-hint">{{item.startDate}}</text>
+        <text class="text-secondary">{{item.members ? item.members.length : 0}}人参与</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="showCreate">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <view wx:if="{{showCreateModal}}" class="modal-mask" bindtap="hideCreate">
+    <view class="modal-content card" catchtap>
+      <text class="modal-title">创建项目</text>
+      <input class="modal-input" placeholder="项目名称" value="{{newProjectName}}" bindinput="onNameInput" maxlength="30" />
+      <picker range="{{projectTypes}}" range-key="label" value="{{newProjectType}}" bindchange="onTypeChange">
+        <view class="modal-input picker-value">
+          类型：{{projectTypes[projectTypes.findIndex(t => t.value === newProjectType)].label}}
+        </view>
+      </picker>
+      <input class="modal-input" type="digit" placeholder="预算金额（可选）" value="{{newProjectBudget}}" bindinput="onBudgetInput" />
+      <view class="modal-actions flex-row">
+        <view class="btn-cancel" bindtap="hideCreate">取消</view>
+        <view class="btn-primary" bindtap="onCreateProject">{{creating ? '创建中...' : '创建'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

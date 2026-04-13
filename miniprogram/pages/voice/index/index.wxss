@@ -1,0 +1,151 @@
+.voice-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}
+
+.input-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.input-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.voice-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-medium);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+  box-sizing: border-box;
+}
+
+.input-actions {
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.record-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16rpx 32rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  gap: var(--spacing-xs);
+}
+
+.record-btn.recording {
+  background: rgba(255, 77, 79, 0.1);
+}
+
+.record-icon {
+  font-size: var(--font-size-lg);
+}
+
+.record-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.parse-btn {
+  padding: 16rpx 48rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-md);
+}
+
+.type-switch {
+  margin-bottom: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  padding: 4rpx;
+  gap: 0;
+}
+
+.type-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  border-radius: var(--radius-round);
+}
+
+.type-expense {
+  background: rgba(255, 77, 79, 0.1);
+  color: var(--expense-color);
+  font-weight: bold;
+}
+
+.type-income {
+  background: rgba(82, 196, 26, 0.1);
+  color: var(--income-color);
+  font-weight: bold;
+}
+
+.form-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.form-value {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  flex: 1;
+  text-align: right;
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.amount-input {
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+}
+
+.action-btns {
+  gap: var(--spacing-md);
+}
+
+.btn-reset {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: var(--radius-round);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.submit-btn {
+  flex: 2;
+  text-align: center;
+  padding: 20rpx 0;
+}

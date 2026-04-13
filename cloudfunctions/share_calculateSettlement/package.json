@@ -1,0 +1,9 @@
+{
+  "name": "share_calculateSettlement",
+  "version": "1.0.0",
+  "description": "计算共享账本结算方案",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

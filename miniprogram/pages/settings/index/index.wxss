@@ -1,0 +1,51 @@
+.settings-index-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.user-card {
+  margin-bottom: var(--spacing-lg);
+}
+
+.user-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-name {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.menu-list {
+  margin-bottom: var(--spacing-lg);
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rpx;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.menu-text {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.menu-arrow {
+  font-size: var(--font-size-lg);
+  color: var(--text-hint);
+}

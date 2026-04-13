@@ -1,1 +1,34 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="settings-page">
+  <view wx:if="{{project}}" class="settings-content">
+    <view class="card">
+      <text class="card-title">基本信息</text>
+      <view class="form-item">
+        <text class="form-label">项目名称</text>
+        <input class="form-input" value="{{projectName}}" bindinput="onNameInput" maxlength="30" />
+      </view>
+      <view class="form-item flex-between">
+        <text class="form-label">项目类型</text>
+        <text class="form-value">{{project.type}}</text>
+      </view>
+      <view class="form-item flex-between">
+        <text class="form-label">创建日期</text>
+        <text class="form-value">{{project.startDate}}</text>
+      </view>
+      <view class="form-item flex-between">
+        <text class="form-label">状态</text>
+        <text class="tag {{project.status === 'active' ? 'tag-income' : 'tag-expense'}}">
+          {{project.status === 'active' ? '进行中' : '已归档'}}
+        </text>
+      </view>
+      <view class="save-btn btn-primary" bindtap="onSaveName">{{saving ? '保存中...' : '保存'}}</view>
+    </view>
+
+    <view class="card danger-zone">
+      <text class="card-title">危险操作</text>
+      <view wx:if="{{project.status === 'active'}}" class="danger-btn" bindtap="onArchive">归档项目</view>
+      <view class="danger-btn" bindtap="onDelete">删除项目</view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

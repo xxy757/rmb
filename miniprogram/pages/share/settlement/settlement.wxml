@@ -1,1 +1,47 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="settlement-page">
+  <view class="period-selector card">
+    <view class="flex-between">
+      <text class="form-label">结算月份</text>
+      <picker mode="date" fields="month" value="{{period}}" bindchange="onPeriodChange">
+        <text class="form-value">{{period}}</text>
+      </picker>
+    </view>
+    <view class="calc-btn btn-primary" bindtap="onCalculate">
+      {{calculating ? '计算中...' : '重新计算'}}
+    </view>
+  </view>
+
+  <view wx:if="{{items.length > 0}}" class="settlement-items">
+    <text class="section-title">结算方案</text>
+    <view wx:for="{{items}}" wx:key="index" class="settlement-item card">
+      <view class="flex-between">
+        <view class="flex-row">
+          <text class="user-name">{{item.fromName || item.from}}</text>
+          <text class="arrow">→</text>
+          <text class="user-name">{{item.toName || item.to}}</text>
+        </view>
+        <text class="settle-amount text-expense">¥{{item.amount}}</text>
+      </view>
+      <view class="item-action flex-row">
+        <text class="tag {{item.status === 'paid' ? 'tag-income' : 'tag-expense'}}">
+          {{item.status === 'paid' ? '已支付' : '待支付'}}
+        </text>
+        <view wx:if="{{item.status !== 'paid'}}" class="pay-btn" bindtap="onMarkPaid" data-index="{{index}}">
+          标记已付
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!loading && items.length === 0}}" message="暂无结算数据" actionText="立即计算" bind:action="onCalculate"></empty-state>
+
+  <view wx:if="{{settlements.length > 0}}" class="history-section">
+    <text class="section-title">历史结算</text>
+    <view wx:for="{{settlements}}" wx:key="_id" class="history-item card">
+      <text class="text-secondary">{{item.period}}</text>
+      <text class="text-hint">{{item.items.length}}笔结算</text>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

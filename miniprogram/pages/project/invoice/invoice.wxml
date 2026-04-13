@@ -1,1 +1,49 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="invoice-page">
+  <view class="date-range card">
+    <view class="flex-row date-row">
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <text class="date-value">{{startDate || '开始日期'}}</text>
+      </picker>
+      <text class="date-sep">至</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <text class="date-value">{{endDate || '结束日期'}}</text>
+      </picker>
+    </view>
+    <view class="generate-btn btn-primary" bindtap="onGenerate">
+      {{generating ? '生成中...' : '生成报表'}}
+    </view>
+  </view>
+
+  <view wx:if="{{report}}" class="report-section">
+    <view class="summary-grid">
+      <view class="summary-item card">
+        <text class="summary-label text-hint">总收入</text>
+        <text class="summary-value text-income">¥{{report.totalIncome || '0.00'}}</text>
+      </view>
+      <view class="summary-item card">
+        <text class="summary-label text-hint">总支出</text>
+        <text class="summary-value text-expense">¥{{report.totalExpense || '0.00'}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">按分类汇总</text>
+      <view wx:for="{{report.categorySummary || []}}" wx:key="categoryId" class="category-row flex-between">
+        <text class="text-secondary">{{item.categoryName}}</text>
+        <text class="text-expense">¥{{item.totalAmount}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">按日汇总</text>
+      <view wx:for="{{report.dailySummary || []}}" wx:key="date" class="daily-row flex-between">
+        <text class="text-secondary">{{item.date}}</text>
+        <text class="{{item.income > 0 ? 'text-income' : 'text-expense'}}">¥{{item.income || item.expense}}</text>
+      </view>
+    </view>
+
+    <view class="export-btn btn-primary" bindtap="onExport">导出报表</view>
+  </view>
+
+  <loading visible="{{generating}}"></loading>
+</view>

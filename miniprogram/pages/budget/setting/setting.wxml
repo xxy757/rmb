@@ -1,1 +1,26 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="budget-setting-page">
+  <view class="alert-switch card">
+    <view class="flex-between">
+      <text class="form-label">预算提醒</text>
+      <switch checked="{{enableBudgetAlert}}" bindchange="toggleAlert" color="var(--primary-color)" />
+    </view>
+  </view>
+
+  <view class="section-title" style="margin: var(--spacing-md);">设置各分类预算金额</view>
+
+  <view wx:for="{{categories}}" wx:key="_id" class="budget-input-item card">
+    <view class="flex-row">
+      <text class="category-name flex-1">{{item.name}}</text>
+      <input class="budget-input" type="digit" placeholder="0.00"
+        value="{{budgetSettings[item._id]}}"
+        bindinput="onBudgetInput"
+        data-id="{{item._id}}" />
+    </view>
+  </view>
+
+  <view class="submit-area safe-area-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSave" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存设置'}}
+    </button>
+  </view>
+</view>

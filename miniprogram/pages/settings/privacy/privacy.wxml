@@ -1,1 +1,30 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="privacy-page">
+  <view class="card">
+    <text class="card-title">安全设置</text>
+    <view class="privacy-item flex-between">
+      <view>
+        <text class="item-title">指纹解锁</text>
+        <text class="item-desc text-hint">打开小程序时需要指纹验证</text>
+      </view>
+      <switch checked="{{enableFingerprint}}" bindchange="toggleFingerprint" color="var(--primary-color)" />
+    </view>
+    <view class="privacy-item flex-between">
+      <view>
+        <text class="item-title">数据加密</text>
+        <text class="item-desc text-hint">对敏感数据进行加密存储</text>
+      </view>
+      <switch checked="{{enableEncryption}}" bindchange="toggleEncryption" color="var(--primary-color)" />
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">数据收集</text>
+    <view class="privacy-item flex-between">
+      <view>
+        <text class="item-title">使用统计</text>
+        <text class="item-desc text-hint">帮助我们改善产品体验</text>
+      </view>
+      <switch checked="{{enableAnalytics}}" bindchange="toggleAnalytics" color="var(--primary-color)" />
+    </view>
+  </view>
+</view>

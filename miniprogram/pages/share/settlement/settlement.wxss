@@ -1,0 +1,79 @@
+.settlement-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.period-selector {
+  margin-bottom: var(--spacing-lg);
+}
+
+.period-selector .flex-between {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.form-value {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.calc-btn {
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: var(--radius-round);
+}
+
+.settlement-items {
+  margin-bottom: var(--spacing-xl);
+}
+
+.settlement-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.user-name {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.arrow {
+  margin: 0 var(--spacing-sm);
+  color: var(--text-hint);
+}
+
+.settle-amount {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.item-action {
+  margin-top: var(--spacing-sm);
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.pay-btn {
+  font-size: var(--font-size-sm);
+  color: var(--primary-color);
+  padding: 4rpx 16rpx;
+  border: 1rpx solid var(--primary-color);
+  border-radius: var(--radius-round);
+}
+
+.history-section {
+  margin-top: var(--spacing-xl);
+}
+
+.history-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}

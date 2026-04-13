@@ -1,0 +1,80 @@
+.members-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.invite-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.invite-code {
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  font-family: monospace;
+  letter-spacing: 8rpx;
+  color: var(--primary-color);
+  display: block;
+  margin-top: var(--spacing-xs);
+}
+
+.copy-btn {
+  padding: 12rpx 32rpx;
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-sm);
+}
+
+.member-list {
+  margin-top: var(--spacing-sm);
+}
+
+.member-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.member-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.avatar-text {
+  font-size: var(--font-size-lg);
+  color: var(--text-white);
+  font-weight: bold;
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.member-name {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.member-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: flex-end;
+}
+
+.action-text {
+  font-size: var(--font-size-sm);
+  color: var(--primary-color);
+  padding: 4rpx 16rpx;
+}
+
+.action-text.danger {
+  color: var(--danger-color);
+}

@@ -1,0 +1,100 @@
+.add-record-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 120rpx);
+}
+
+.type-switch {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  padding: 4rpx;
+  margin-bottom: var(--spacing-md);
+}
+
+.type-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  border-radius: var(--radius-round);
+}
+
+.type-expense {
+  background: rgba(255, 77, 79, 0.1);
+  color: var(--expense-color);
+  font-weight: bold;
+}
+
+.type-income {
+  background: rgba(82, 196, 26, 0.1);
+  color: var(--income-color);
+  font-weight: bold;
+}
+
+.amount-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.amount-input {
+  flex: 1;
+  text-align: right;
+  font-size: var(--font-size-xxl);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.form-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.form-value {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  flex: 1;
+  text-align: right;
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.submit-area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-card);
+}
+
+.submit-btn {
+  width: 100%;
+}

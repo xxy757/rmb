@@ -1,1 +1,6 @@
-{"usingComponents":{}}
+{
+  "usingComponents": {
+    "category-picker": "/components/category-picker/category-picker"
+  },
+  "navigationBarTitleText": "项目记账"
+}

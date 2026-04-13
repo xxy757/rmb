@@ -1,1 +1,26 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="export-page">
+  <view class="card">
+    <text class="card-title">选择日期范围</text>
+    <view class="date-row flex-between">
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <text class="date-value">{{startDate}}</text>
+      </picker>
+      <text class="text-hint">至</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <text class="date-value">{{endDate}}</text>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">导出格式</text>
+    <view class="format-options flex-row">
+      <text class="format-btn {{exportFormat === 'csv' ? 'format-active' : ''}}" bindtap="onFormatChange" data-value="csv">CSV</text>
+      <text class="format-btn {{exportFormat === 'json' ? 'format-active' : ''}}" bindtap="onFormatChange" data-value="json">JSON</text>
+    </view>
+  </view>
+
+  <view class="btn-primary export-btn" bindtap="onExport">
+    {{loading ? '导出中...' : '导出数据'}}
+  </view>
+</view>

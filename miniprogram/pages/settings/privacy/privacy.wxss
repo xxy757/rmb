@@ -1,0 +1,26 @@
+.privacy-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.privacy-item {
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--divider-color);
+}
+
+.privacy-item:last-child {
+  border-bottom: none;
+}
+
+.item-title {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  display: block;
+}
+
+.item-desc {
+  font-size: var(--font-size-xs);
+  display: block;
+  margin-top: 4rpx;
+}

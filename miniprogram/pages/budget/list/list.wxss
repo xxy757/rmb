@@ -1,0 +1,66 @@
+.budget-list-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  padding: var(--spacing-md);
+}
+
+.budget-summary {
+  margin-bottom: var(--spacing-lg);
+}
+
+.summary-row {
+  margin: var(--spacing-md) 0;
+}
+
+.summary-item {
+  text-align: center;
+  flex: 1;
+}
+
+.summary-label {
+  font-size: var(--font-size-xs);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.summary-value {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-round);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: var(--radius-round);
+  transition: width 0.3s;
+}
+
+.progress-fill.over-budget {
+  background: var(--danger-color);
+}
+
+.section-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-item {
+  margin-bottom: var(--spacing-sm);
+}
+
+.category-name {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.budget-amounts {
+  font-size: var(--font-size-sm);
+}

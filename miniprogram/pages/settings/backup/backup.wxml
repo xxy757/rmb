@@ -1,1 +1,20 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="backup-page">
+  <view class="backup-status card">
+    <text class="card-title">备份状态</text>
+    <text class="backup-time">上次备份: {{lastBackupTime}}</text>
+    <view class="btn-primary backup-btn" bindtap="onBackup">
+      {{backing ? '备份中...' : '立即备份'}}
+    </view>
+  </view>
+
+  <view wx:if="{{backupList.length > 0}}" class="backup-history">
+    <text class="section-title">备份历史</text>
+    <view wx:for="{{backupList}}" wx:key="index" class="backup-item card">
+      <view class="flex-between">
+        <text class="text-secondary">{{item.time}}</text>
+        <text class="text-hint">{{item.records.length}}条记录</text>
+      </view>
+      <view class="restore-btn" bindtap="onRestore" data-index="{{index}}">恢复</view>
+    </view>
+  </view>
+</view>

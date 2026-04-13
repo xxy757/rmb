@@ -1,1 +1,34 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="members-page">
+  <view wx:if="{{book}}" class="invite-section card">
+    <view class="flex-between">
+      <view>
+        <text class="card-title">邀请码</text>
+        <text class="invite-code">{{book.inviteCode}}</text>
+      </view>
+      <view class="copy-btn btn-primary" bindtap="onCopyInviteCode">复制</view>
+    </view>
+  </view>
+
+  <view class="member-list">
+    <text class="section-title">成员列表 ({{members.length}}人)</text>
+    <view wx:for="{{members}}" wx:key="userId" class="member-item card">
+      <view class="flex-row">
+        <view class="member-avatar">
+          <text class="avatar-text">{{item.nickname ? item.nickname[0] : '?'}}</text>
+        </view>
+        <view class="member-info flex-1">
+          <text class="member-name">{{item.nickname || item.userId}}</text>
+          <text class="tag {{item.role === 'admin' ? 'tag-income' : 'tag-expense'}}">
+            {{item.role === 'admin' ? '管理员' : '成员'}}
+          </text>
+        </view>
+        <view wx:if="{{isAdmin && item.role !== 'admin'}}" class="member-actions">
+          <text class="action-text" catchtap="onSetRole" data-userid="{{item.userId}}" data-role="admin">设为管理员</text>
+          <text class="action-text danger" catchtap="onRemoveMember" data-userid="{{item.userId}}">移除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

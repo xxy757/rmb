@@ -1,1 +1,29 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="templates-page">
+  <view class="template-list">
+    <empty-state wx:if="{{!loading && templates.length === 0}}" message="暂无语音模板" actionText="去创建" bind:action="goBack"></empty-state>
+
+    <view wx:for="{{templates}}" wx:key="_id" class="template-item card" bindtap="onUseTemplate" data-item="{{item}}">
+      <view class="template-content flex-row">
+        <view class="template-icon">
+          <text class="icon-text">📝</text>
+        </view>
+        <view class="template-info flex-1">
+          <text class="template-phrase">{{item.phrase}}</text>
+          <view class="template-meta flex-row">
+            <text class="tag {{item.parsed.type === 'expense' ? 'tag-expense' : 'tag-income'}}">
+              {{item.parsed.type === 'expense' ? '支出' : '收入'}}
+            </text>
+            <text class="template-amount">¥{{item.parsed.amount}}</text>
+            <text class="text-secondary">{{item.parsed.categoryName || '未分类'}}</text>
+          </view>
+        </view>
+        <view class="template-actions">
+          <text class="use-count text-hint">使用{{item.useCount}}次</text>
+          <view class="delete-btn" catchtap="onDeleteTemplate" data-id="{{item._id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

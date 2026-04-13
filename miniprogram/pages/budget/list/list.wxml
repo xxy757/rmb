@@ -1,1 +1,47 @@
-<view class="container"><text>页面开发中</text></view>
+<view class="budget-list-page">
+  <view class="budget-summary card">
+    <text class="card-title">预算概览</text>
+    <view class="summary-row flex-between">
+      <view class="summary-item">
+        <text class="summary-label text-hint">总预算</text>
+        <text class="summary-value">¥{{totalBudget}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label text-hint">已使用</text>
+        <text class="summary-value text-expense">¥{{totalSpent}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label text-hint">剩余</text>
+        <text class="summary-value text-income">¥{{totalBudget - totalSpent}}</text>
+      </view>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill {{totalSpent > totalBudget ? 'over-budget' : ''}}" style="width: {{totalBudget > 0 ? (totalSpent / totalBudget * 100) : 0}}%"></view>
+    </view>
+  </view>
+
+  <view class="section-header flex-between">
+    <text class="section-title">分类预算</text>
+    <text class="text-primary" bindtap="goToSettingPage">设置 ›</text>
+  </view>
+
+  <empty-state wx:if="{{!loading && budgets.length === 0}}" message="暂无预算设置" actionText="去设置" bind:action="goToSettingPage"></empty-state>
+
+  <view wx:for="{{budgets}}" wx:key="categoryId" class="budget-item card" bindtap="goToSetting" data-id="{{item.categoryId}}">
+    <view class="flex-between">
+      <text class="category-name">{{item.categoryName}}</text>
+      <text class="budget-amounts text-secondary">¥{{item.spent}} / ¥{{item.budget}}</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill {{item.spent > item.budget ? 'over-budget' : ''}}" style="width: {{item.budget > 0 ? (item.spent / item.budget * 100) : 0}}%"></view>
+    </view>
+    <view class="flex-between">
+      <text class="text-hint">{{item.budget > 0 ? (item.spent / item.budget * 100).toFixed(1) : 0}}%</text>
+      <text class="{{item.spent > item.budget ? 'text-expense' : 'text-income'}}">
+        {{item.spent > item.budget ? '超支 ¥' + (item.spent - item.budget) : '剩余 ¥' + (item.budget - item.spent)}}
+      </text>
+    </view>
+  </view>
+
+  <loading visible="{{loading}}"></loading>
+</view>

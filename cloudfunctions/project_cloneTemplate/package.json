@@ -1,0 +1,9 @@
+{
+  "name": "project_cloneTemplate",
+  "version": "1.0.0",
+  "description": "从模板克隆项目配置",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
