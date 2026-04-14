@@ -2,11 +2,11 @@
   "pages": [
     "pages/index/index",
     "pages/login/login",
-    "pages/profile/profile",
     "pages/record/add/add",
     "pages/record/edit/edit",
     "pages/record/list/list",
     "pages/record/detail/detail",
+    "pages/profile/profile",
     "pages/stats/overview/overview",
     "pages/stats/trend/trend",
     "pages/stats/category/category",
@@ -40,7 +40,7 @@
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
-    "color": "#999999",
+    "color": "#8e8e93",
     "selectedColor": "#4A90D9",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
@@ -52,10 +52,16 @@
         "selectedIconPath": "assets/icons/home-active.png"
       },
       {
+        "pagePath": "pages/record/add/add",
+        "text": "记账",
+        "iconPath": "assets/icons/add.png",
+        "selectedIconPath": "assets/icons/add-active.png"
+      },
+      {
         "pagePath": "pages/record/list/list",
-        "text": "明细",
-        "iconPath": "assets/icons/list.png",
-        "selectedIconPath": "assets/icons/list-active.png"
+        "text": "账单",
+        "iconPath": "assets/icons/bill.png",
+        "selectedIconPath": "assets/icons/bill-active.png"
       },
       {
         "pagePath": "pages/stats/overview/overview",
@@ -72,5 +78,6 @@
     ]
   },
   "sitemapLocation": "sitemap.json",
-  "cloud": true
+  "cloud": true,
+  "lazyCodeLoading": "requiredComponents"
 }

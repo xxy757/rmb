@@ -110,6 +110,42 @@ describe('ShareService', () => {
       const book = getStores().bookStore.get(result.bookId)!
       expect(book.settleCycle).toBe('monthly')
     })
+
+    it('邀请码碰撞时应重试并最终成功', async () => {
+      const { shareBookDAO } = getStores()
+      let callCount = 0
+      const originalImpl = shareBookDAO.findByInviteCode.getMockImplementation()
+      shareBookDAO.findByInviteCode.mockImplementation((code: string) => {
+        callCount++
+        if (callCount <= 2) return Promise.resolve({ _id: 'existing' } as any)
+        originalImpl && originalImpl(code)
+        for (const book of (require('../../dao/share-dao') as any).__bookStore.values()) {
+          if (book.inviteCode === code) return Promise.resolve(book)
+        }
+        return Promise.resolve(null)
+      })
+
+      const result = await service.createBook('user_001', { name: '测试账本' })
+      expect(result.inviteCode).toBeTruthy()
+      expect(result.inviteCode.length).toBe(6)
+      expect(callCount).toBeGreaterThanOrEqual(3)
+    })
+
+    it('超过最大重试次数应抛出错误', async () => {
+      const { shareBookDAO } = getStores()
+      const originalImpl = shareBookDAO.findByInviteCode.getMockImplementation()
+      shareBookDAO.findByInviteCode.mockImplementation(() =>
+        Promise.resolve({ _id: 'existing' } as any)
+      )
+
+      await expect(
+        service.createBook('user_001', { name: '测试账本' })
+      ).rejects.toThrow('创建账本失败，邀请码生成异常，请重试')
+
+      if (originalImpl) {
+        shareBookDAO.findByInviteCode.mockImplementation(originalImpl)
+      }
+    })
   })
 
   describe('joinBook', () => {

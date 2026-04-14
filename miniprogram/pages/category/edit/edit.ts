@@ -94,6 +94,8 @@ Page({
 
       const res = result.result as any
       if (res.code === 0) {
+        const app = getApp<IAppOption>()
+        app.clearCategoryCache()
         wx.showToast({ title: '保存成功', icon: 'success' })
         setTimeout(() => wx.navigateBack(), 1500)
       } else {
@@ -123,6 +125,8 @@ Page({
       })
       const res = result.result as any
       if (res.code === 0) {
+        const app = getApp<IAppOption>()
+        app.clearCategoryCache()
         wx.showToast({ title: '已删除', icon: 'success' })
         setTimeout(() => wx.navigateBack(), 1500)
       } else {

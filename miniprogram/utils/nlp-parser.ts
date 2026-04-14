@@ -18,16 +18,31 @@ export function parseInput(text: string): IParseResult {
 }
 
 function extractAmount(text: string): number {
-  const arabicMatch = text.match(/(\d+\.?\d*)\s*[元块毛角分]/)
-  if (arabicMatch) {
-    return parseFloat(arabicMatch[1])
+  // 优先匹配带金额单位的数字（如 "200元"、"35块"）
+  const amountWithUnit = text.match(/(\d+\.?\d*)\s*[元块]/)
+  if (amountWithUnit) {
+    return parseFloat(amountWithUnit[1])
   }
 
-  const arabicMatch2 = text.match(/(\d+\.?\d*)/)
-  if (arabicMatch2) {
-    return parseFloat(arabicMatch2[1])
+  // 匹配 "花了/用了/支出/收入...X元" 格式中的数字
+  const amountAfterVerb = text.match(/(?:花|用|支出|收入|赚|得|付|给|借|还|转账).*?(\d+\.?\d*)/)
+  if (amountAfterVerb) {
+    return parseFloat(amountAfterVerb[1])
   }
 
+  // 匹配末尾的数字（如 "打车35"）
+  const amountAtEnd = text.match(/(\d+\.?\d*)\s*$/)
+  if (amountAtEnd) {
+    return parseFloat(amountAtEnd[1])
+  }
+
+  // 最后尝试匹配任意数字
+  const anyNumber = text.match(/(\d+\.?\d*)/)
+  if (anyNumber) {
+    return parseFloat(anyNumber[1])
+  }
+
+  // 中文数字
   const chineseMatch = text.match(/([零一二两三四五六七八九十百千万]+[十百千万]?[零一二两三四五六七八九十百千万]*)/)
   if (chineseMatch) {
     return chineseToNumber(chineseMatch[1])

@@ -3,7 +3,7 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const _ = db.command
 
-const VALID_PROJECT_TYPES = ['travel', 'renovation', 'wedding', 'event', 'other']
+const VALID_PROJECT_TYPES = ['travel', 'renovation', 'event', 'daily', 'other']
 
 exports.main = async (event, context) => {
   const { OPENID } = cloud.getWXContext()

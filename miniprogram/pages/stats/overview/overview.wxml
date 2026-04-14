@@ -1,53 +1,74 @@
-<view class="stats-overview">
-  <view class="month-selector">
-    <view class="selector-arrow" bindtap="prevMonth">‹</view>
-    <text class="selector-text">{{displayMonth}}</text>
-    <view class="selector-arrow" bindtap="nextMonth">›</view>
-  </view>
+<view class="stats-page">
+  <view class="card stats-main-card">
+    <view class="section-header">
+      <text class="section-title">📊 数据全视角透视</text>
+      <view class="stats-logo-badge">
+        <text class="badge-text">统计看板 · 专业分析</text>
+      </view>
+    </view>
 
-  <view class="overview-summary card">
-    <view class="summary-row">
-      <view class="summary-block">
-        <text class="summary-label">收入</text>
-        <text class="summary-value text-income">{{stats.totalIncome}}</text>
+    <view class="stat-summary-card">
+      <view class="stat-kpi-row">
+        <view class="stat-kpi-item">
+          <text class="stat-kpi-value">¥{{stats.totalExpense}}</text>
+          <text class="stat-kpi-label">总支出</text>
+        </view>
+        <view class="stat-kpi-item">
+          <text class="stat-kpi-value">¥{{avgPerPerson}}</text>
+          <text class="stat-kpi-label">人均(当前)</text>
+        </view>
+        <view class="stat-kpi-item">
+          <text class="stat-kpi-value">{{recordCount}}笔</text>
+          <text class="stat-kpi-label">交易笔数</text>
+        </view>
       </view>
-      <view class="summary-block">
-        <text class="summary-label">支出</text>
-        <text class="summary-value text-expense">{{stats.totalExpense}}</text>
+    </view>
+
+    <view class="chart-section">
+      <text class="chart-title">支出分类</text>
+      <canvas type="2d" id="pieChart" class="chart-canvas pie-canvas"></canvas>
+    </view>
+
+    <view class="category-breakdown">
+      <view class="category-item" wx:for="{{stats.categoryBreakdown}}" wx:key="categoryId" wx:if="{{index < 8}}">
+        <text class="category-name">
+          <text class="category-dot" style="background: {{colors[index]}}"></text>
+          {{item.categoryName}}
+        </text>
+        <text class="category-right">
+          <text class="category-amount">¥{{item.amount}}</text>
+          <text class="category-percent">({{item.percentage}}%)</text>
+        </text>
       </view>
-      <view class="summary-block">
-        <text class="summary-label">结余</text>
-        <text class="summary-value">{{stats.balance}}</text>
-      </view>
+    </view>
+
+    <view class="trend-hint">
+      <text class="trend-text">📈 近期趋势分析</text>
     </view>
   </view>
 
-  <view class="chart-section card">
-    <text class="section-title">收支趋势</text>
-    <canvas type="2d" id="trendChart" class="chart-canvas" bindtouchstart="onChartTouch"></canvas>
-  </view>
-
-  <view class="chart-section card">
-    <text class="section-title">支出分类</text>
-    <canvas type="2d" id="pieChart" class="chart-canvas pie-canvas"></canvas>
-    <view class="pie-legend">
-      <view class="legend-item" wx:for="{{stats.categoryBreakdown}}" wx:key="categoryId" wx:if="{{index < 8}}">
-        <view class="legend-dot" style="background: {{colors[index]}}"></view>
-        <text class="legend-name">{{item.categoryName}}</text>
-        <text class="legend-percent">{{item.percentage}}%</text>
-        <text class="legend-amount">{{item.amount}}</text>
-      </view>
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title">收支趋势</text>
+      <text class="section-month">{{displayMonth}}</text>
+    </view>
+    <view class="month-nav">
+      <view class="nav-arrow" bindtap="prevMonth">‹</view>
+      <view class="nav-arrow" bindtap="nextMonth">›</view>
+    </view>
+    <view class="chart-section">
+      <canvas type="2d" id="trendChart" class="chart-canvas"></canvas>
     </view>
   </view>
 
   <view class="nav-links">
     <view class="nav-link card" bindtap="goTrend">
       <text class="nav-link-text">趋势分析</text>
-      <text class="nav-arrow">›</text>
+      <text class="nav-arrow-text">›</text>
     </view>
     <view class="nav-link card" bindtap="goCategory">
       <text class="nav-link-text">分类统计</text>
-      <text class="nav-arrow">›</text>
+      <text class="nav-arrow-text">›</text>
     </view>
   </view>
 </view>

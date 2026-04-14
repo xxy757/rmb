@@ -23,6 +23,8 @@ export interface IRecordAddParams {
   type: RecordType
   amount: number
   categoryId: string
+  categoryName?: string
+  categoryIcon?: string
   account?: AccountType
   date?: string
   note?: string

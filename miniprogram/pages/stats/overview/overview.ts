@@ -13,7 +13,9 @@ Page({
       categoryBreakdown: [] as any[],
       dailyBreakdown: [] as any[],
     },
-    colors: ['#4A90D9', '#52C41A', '#FF4D4F', '#FAAD14', '#722ED1', '#13C2C2', '#EB2F96', '#FA8C16'],
+    colors: ['#007aff', '#52C41A', '#FF4D4F', '#FAAD14', '#722ED1', '#13C2C2', '#EB2F96', '#FA8C16'],
+    avgPerPerson: '0',
+    recordCount: 0,
     loading: false,
   },
 
@@ -60,11 +62,17 @@ Page({
     this.loadStats()
   },
 
+  getMemberCount() {
+    const mode = wx.getStorageSync('bookMode') || 'single'
+    if (mode === 'family') return 3
+    if (mode === 'couple') return 2
+    return 1
+  },
+
   async loadStats() {
     this.setData({ loading: true })
-    const month = `${this.data.currentYear}-${String(this.data.currentMonth).padStart(2, '0')}`
-    const lastDay = new Date(this.data.currentYear, this.data.currentMonth, 0).getDate()
     const startDate = `${this.data.currentYear}-${String(this.data.currentMonth).padStart(2, '0')}-01`
+    const lastDay = new Date(this.data.currentYear, this.data.currentMonth, 0).getDate()
     const endDate = `${this.data.currentYear}-${String(this.data.currentMonth).padStart(2, '0')}-${lastDay}`
 
     try {
@@ -75,20 +83,27 @@ Page({
       const res = result.result as any
       if (res.code === 0) {
         const d = res.data
+        const expense = d.totalExpense || 0
+        const memberCount = this.getMemberCount()
+        const avg = memberCount > 0 ? expense / memberCount : expense
         this.setData({
           stats: {
             totalIncome: formatAmount(d.totalIncome),
             totalExpense: formatAmount(d.totalExpense),
             balance: formatAmount(d.balance),
-            categoryBreakdown: d.categoryBreakdown.map((c: any) => ({
-              ...c,
-              amount: formatAmount(c.amount),
-            })),
+            categoryBreakdown: d.categoryBreakdown
+              .filter((c: any) => c.type === 'expense')
+              .map((c: any) => ({
+                ...c,
+                amount: formatAmount(c.amount),
+              })),
             dailyBreakdown: d.dailyBreakdown,
           },
+          avgPerPerson: formatAmount(avg),
+          recordCount: d.recordCount || d.dailyBreakdown.length || 0,
         })
         this.drawTrendChart(d.dailyBreakdown)
-        this.drawPieChart(d.categoryBreakdown)
+        this.drawPieChart(d.categoryBreakdown.filter((c: any) => c.type === 'expense'))
       }
     } catch (e) {
       console.error('加载统计失败', e)
@@ -118,7 +133,7 @@ Page({
         const chartW = width - padding.left - padding.right
         const chartH = height - padding.top - padding.bottom
 
-        const maxVal = Math.max(...daily.map(d => Math.max(d.income, d.expense)), 1)
+        const maxVal = Math.max(...daily.map((d: any) => Math.max(d.income, d.expense)), 1)
 
         ctx.clearRect(0, 0, width, height)
         ctx.strokeStyle = '#E8E8E8'
@@ -144,8 +159,8 @@ Page({
           ctx.stroke()
         }
 
-        drawLine(daily.map(d => d.income), '#52C41A')
-        drawLine(daily.map(d => d.expense), '#FF4D4F')
+        drawLine(daily.map((d: any) => d.income), '#52C41A')
+        drawLine(daily.map((d: any) => d.expense), '#FF4D4F')
 
         ctx.fillStyle = '#999'
         ctx.font = '10px sans-serif'
@@ -180,12 +195,12 @@ Page({
         const centerX = width / 2
         const centerY = height / 2
         const radius = Math.min(centerX, centerY) - 10
-        const total = categories.reduce((sum, c) => sum + c.amount, 0)
+        const total = categories.reduce((sum: number, c: any) => sum + c.amount, 0)
 
         ctx.clearRect(0, 0, width, height)
 
         let startAngle = -Math.PI / 2
-        categories.forEach((cat, i) => {
+        categories.forEach((cat: any, i: number) => {
           const sliceAngle = (cat.amount / total) * 2 * Math.PI
           ctx.beginPath()
           ctx.moveTo(centerX, centerY)

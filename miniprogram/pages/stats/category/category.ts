@@ -1,4 +1,5 @@
 import { formatAmount } from '../../../utils/number'
+import { resolveCategoryIcon } from '../../../constants/category'
 
 Page({
   data: {
@@ -82,10 +83,7 @@ Page({
   processData(data: any) {
     const { activeType } = this.data
     const breakdown = data.categoryBreakdown || []
-    const filtered = breakdown.filter((c: any) => {
-      if (activeType === 'expense') return c.type !== 'income'
-      return c.type === 'income' || c.type === undefined
-    })
+    const filtered = breakdown.filter((c: any) => c.type === activeType)
 
     const sorted = filtered.sort((a: any, b: any) => b.amount - a.amount)
     const total = sorted.reduce((sum: number, c: any) => sum + c.amount, 0)
@@ -101,6 +99,7 @@ Page({
       return {
         ...c,
         amount: formatAmount(c.amount),
+        categoryIcon: resolveCategoryIcon(c.categoryIcon),
         percentage,
         percentBar: Math.round((c.amount / maxAmount) * 100),
         dailyAvg: formatAmount(dailyAvg),

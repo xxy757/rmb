@@ -1,0 +1,9 @@
+{
+  "name": "record_clearAll",
+  "version": "1.0.0",
+  "description": "清空用户所有记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

@@ -1,104 +1,67 @@
 <view class="home-page">
-  <view class="overview-card card">
-    <view class="overview-header flex-between">
-      <text class="overview-month">{{currentMonth}}</text>
-      <view class="overview-tabs flex-row">
-        <text class="tab-item {{activeTab === 'expense' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="expense">支出</text>
-        <text class="tab-item {{activeTab === 'income' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="income">收入</text>
+  <view class="nav-header">
+    <text class="page-title">家庭账本</text>
+    <view class="family-badge">
+      <text class="badge-icon">{{badgeIcon}}</text>
+      <text class="family-badge-text">{{familyBadgeText}}</text>
+    </view>
+  </view>
+
+  <view class="overview-card">
+    <view class="overview-stats">
+      <view class="stat-item">
+        <text class="stat-label">本月总支出</text>
+        <text class="stat-amount">¥ {{totalExpense}}</text>
+      </view>
+      <view class="divider-vertical"></view>
+      <view class="stat-item">
+        <text class="stat-label">人均应付</text>
+        <text class="stat-amount">¥ {{avgPerPerson}}</text>
       </view>
     </view>
-    <view class="overview-amount">
-      <text class="amount-display">
-        ¥{{activeTab === 'expense' ? totalExpense : totalIncome}}
+    <view class="overview-footer">
+      <text class="overview-date">📅 {{currentMonth}} · {{balanceText}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{pendingRecords.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">⏰ 待确认</text>
+      <text class="section-badge">{{pendingRecords.length}}</text>
+    </view>
+    <view class="pending-item" wx:for="{{pendingRecords}}" wx:key="_id">
+      <view class="pending-info">
+        <text class="pending-name">{{item.categoryName || item.note || '待确认'}}</text>
+        <text class="pending-amount">-¥{{item.amount}}</text>
+        <text class="record-payer">👤 {{item.payer || '我'}} · {{item.payment || '现金'}}</text>
+      </view>
+      <view class="confirm-btn" bindtap="confirmPending" data-id="{{item._id}}">确认 ✓</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title">📋 近期流水</text>
+    </view>
+    <view wx:if="{{!loading && recentRecords.length === 0}}" class="empty-pending">
+      <text>暂无记录</text>
+    </view>
+    <view wx:for="{{recentRecords}}" wx:key="_id" class="record-item" bindtap="goToDetail" data-id="{{item._id}}">
+      <view class="record-icon-wrap">
+        <text class="record-icon-text">{{item.categoryIcon || '📋'}}</text>
+      </view>
+      <view class="record-details">
+        <text class="record-name">{{item.categoryName || '未分类'}}</text>
+        <text class="record-date">{{item.date}}</text>
+        <text class="record-payer">👤 {{item.payer || '我'}} · {{item.payment || '现金'}}</text>
+      </view>
+      <text class="record-amount {{item.type === 'expense' ? 'text-expense' : 'text-income'}}">
+        {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
       </text>
-      <text class="amount-label">本月{{activeTab === 'expense' ? '支出' : '收入'}}（元）</text>
-    </view>
-    <view class="overview-summary flex-between">
-      <view class="summary-item" bindtap="switchTab" data-tab="income">
-        <text class="summary-label">收入</text>
-        <text class="summary-value text-income">{{totalIncome}}</text>
-      </view>
-      <view class="summary-divider"></view>
-      <view class="summary-item" bindtap="switchTab" data-tab="expense">
-        <text class="summary-label">支出</text>
-        <text class="summary-value text-expense">{{totalExpense}}</text>
-      </view>
-      <view class="summary-divider"></view>
-      <view class="summary-item">
-        <text class="summary-label">结余</text>
-        <text class="summary-value {{balancePositive ? 'text-income' : 'text-expense'}}">{{balance}}</text>
-      </view>
     </view>
   </view>
 
-  <view class="today-card card" bindtap="goToRecordList">
-    <view class="today-header flex-between">
-      <text class="today-title">今日收支</text>
-      <text class="today-link">查看明细 ›</text>
-    </view>
-    <view class="today-body flex-row">
-      <view class="today-block">
-        <text class="today-label">支出</text>
-        <text class="today-value text-expense">¥{{todayExpense}}</text>
-      </view>
-      <view class="today-block">
-        <text class="today-label">收入</text>
-        <text class="today-value text-income">¥{{todayIncome}}</text>
-      </view>
-      <view class="today-block">
-        <text class="today-label">记账笔数</text>
-        <text class="today-value">{{todayCount}}笔</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="section">
-    <view class="section-header flex-between">
-      <text class="section-title">最近记录</text>
-      <text class="section-more text-primary" bindtap="goToRecordList">查看全部 ›</text>
-    </view>
-    <empty-state wx:if="{{!loading && recentRecords.length === 0}}" message="暂无记录，点击下方按钮开始记账" actionText="去记账" bind:action="goToAddRecord"></empty-state>
-    <view wx:elif="{{recentRecords.length > 0}}" class="record-list">
-      <view wx:for="{{recentRecords}}" wx:key="_id" class="record-item card" bindtap="goToDetail" data-id="{{item._id}}">
-        <view class="record-icon">
-          <text class="icon-text">{{item.categoryIcon || '📋'}}</text>
-        </view>
-        <view class="record-info flex-1">
-          <text class="record-category">{{item.categoryName || '未分类'}}</text>
-          <text class="record-note text-secondary">{{item.note || '无备注'}}</text>
-        </view>
-        <view class="record-amount">
-          <text class="{{item.type === 'expense' ? 'text-expense' : 'text-income'}}">
-            {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
-          </text>
-          <text class="record-date text-hint">{{item.date}}</text>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <view class="quick-entry">
-    <view class="quick-item" bindtap="goToAddRecord" data-type="expense">
-      <view class="quick-icon quick-expense">支出</view>
-      <text class="quick-label">记一笔</text>
-    </view>
-    <view class="quick-item" bindtap="goToAddRecord" data-type="income">
-      <view class="quick-icon quick-income">收入</view>
-      <text class="quick-label">记收入</text>
-    </view>
-    <view class="quick-item" bindtap="goToStats">
-      <view class="quick-icon quick-stats">📊</view>
-      <text class="quick-label">统计</text>
-    </view>
-    <view class="quick-item" bindtap="goToCategory">
-      <view class="quick-icon quick-category">📂</view>
-      <text class="quick-label">分类</text>
-    </view>
-  </view>
-
-  <view class="fab-btn" bindtap="goToAddRecord">
-    <text class="fab-icon">+</text>
-  </view>
+  <view style="height: 16rpx;"></view>
 </view>
 
 <loading visible="{{loading}}"></loading>

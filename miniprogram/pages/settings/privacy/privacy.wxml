@@ -6,14 +6,14 @@
         <text class="item-title">指纹解锁</text>
         <text class="item-desc text-hint">打开小程序时需要指纹验证</text>
       </view>
-      <switch checked="{{enableFingerprint}}" bindchange="toggleFingerprint" color="var(--primary-color)" />
+      <text class="coming-soon-tag">即将上线</text>
     </view>
     <view class="privacy-item flex-between">
       <view>
         <text class="item-title">数据加密</text>
         <text class="item-desc text-hint">对敏感数据进行加密存储</text>
       </view>
-      <switch checked="{{enableEncryption}}" bindchange="toggleEncryption" color="var(--primary-color)" />
+      <text class="coming-soon-tag">即将上线</text>
     </view>
   </view>
 

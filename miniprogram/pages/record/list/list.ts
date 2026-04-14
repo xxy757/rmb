@@ -1,5 +1,6 @@
 import { formatDate, getRelativeTimeLabel } from '../../../utils/date'
 import { formatAmount } from '../../../utils/number'
+import { resolveCategoryIcon } from '../../../constants/category'
 
 interface IDayGroup {
   date: string
@@ -83,6 +84,7 @@ Page({
         const newRecords = res.data.list.map((r: any) => ({
           ...r,
           amountFormatted: formatAmount(r.amount),
+          categoryIcon: resolveCategoryIcon(r.categoryIcon),
         }))
 
         const allRecords = this.data.page === 1
@@ -183,10 +185,11 @@ Page({
   },
 
   goToDetail(e: any) {
-    wx.navigateTo({ url: `/pages/record/detail/detail?id=${e.detail.id}` })
+    const id = e.currentTarget.dataset.id
+    wx.navigateTo({ url: `/pages/record/detail/detail?id=${id}` })
   },
 
   goToAdd() {
-    wx.navigateTo({ url: '/pages/record/add/add' })
+    wx.switchTab({ url: '/pages/record/add/add' })
   },
 })

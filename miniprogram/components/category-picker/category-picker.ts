@@ -34,8 +34,9 @@ Component({
 
     onSelect(e: any) {
       const { id, name, icon } = e.currentTarget.dataset
-      this.setData({ selectedId: id })
-      this.triggerEvent('select', { categoryId: id, categoryName: name, categoryIcon: icon })
+      const categoryId = String(id)
+      this.setData({ selectedId: categoryId })
+      this.triggerEvent('select', { categoryId, categoryName: name, categoryIcon: icon })
     },
   },
 })

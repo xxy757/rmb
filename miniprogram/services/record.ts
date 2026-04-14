@@ -18,6 +18,8 @@ export class RecordService {
       type: params.type,
       amount: params.amount,
       categoryId: params.categoryId,
+      categoryName: params.categoryName || '',
+      categoryIcon: params.categoryIcon || '',
       account: params.account || 'cash',
       date: params.date || formatDate(new Date()),
       note: sanitizeString(params.note || ''),

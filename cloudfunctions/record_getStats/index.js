@@ -56,6 +56,7 @@ exports.main = async (event, context) => {
           categoryId: record.categoryId,
           categoryName: record.categoryName || '',
           categoryIcon: record.categoryIcon || '',
+          type: record.type || 'expense',
           amount: 0,
           count: 0,
         }

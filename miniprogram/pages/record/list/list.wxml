@@ -1,58 +1,62 @@
-<view class="record-list">
-  <view class="search-bar">
-    <input class="search-input" placeholder="搜索备注" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
-  </view>
-
-  <view class="filter-tabs">
-    <view class="filter-tab {{filterType === 'all' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="all">全部</view>
-    <view class="filter-tab {{filterType === 'expense' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="expense">支出</view>
-    <view class="filter-tab {{filterType === 'income' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="income">收入</view>
-  </view>
-
-  <view class="month-header" bindtap="showMonthPicker">
-    <text class="month-text">{{displayMonth}}</text>
-    <text class="month-arrow">▼</text>
-  </view>
-
-  <view class="month-summary card">
-    <view class="summary-item">
-      <text class="summary-label">收入</text>
-      <text class="summary-value text-income">{{monthIncome}}</text>
+<view class="bill-page">
+  <view class="card bill-main-card">
+    <view class="section-header">
+      <text class="section-title">📋 全部流水账单</text>
     </view>
-    <view class="summary-divider"></view>
-    <view class="summary-item">
-      <text class="summary-label">支出</text>
-      <text class="summary-value text-expense">{{monthExpense}}</text>
-    </view>
-    <view class="summary-divider"></view>
-    <view class="summary-item">
-      <text class="summary-label">结余</text>
-      <text class="summary-value">{{monthBalance}}</text>
-    </view>
-  </view>
 
-  <view wx:if="{{records.length === 0 && !loading}}" class="empty-wrap">
-    <empty-state message="本月暂无记录" actionText="记一笔" bind:action="goToAdd"></empty-state>
-  </view>
-
-  <view wx:else class="records-section">
-    <view class="day-group" wx:for="{{groupedRecords}}" wx:key="date">
-      <view class="day-header">
-        <text class="day-date">{{item.label}}</text>
-        <text class="day-total {{item.expense > 0 ? 'text-expense' : ''}}">{{item.expense > 0 ? '-' + item.expense : ''}} {{item.income > 0 ? '+' + item.income : ''}}</text>
+    <view class="filter-row">
+      <view class="filter-tabs">
+        <view class="filter-tab {{filterType === 'all' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="all">全部</view>
+        <view class="filter-tab {{filterType === 'expense' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="expense">支出</view>
+        <view class="filter-tab {{filterType === 'income' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="income">收入</view>
       </view>
-      <record-card
-        wx:for="{{item.records}}"
-        wx:key="_id"
-        recordId="{{item._id}}"
-        icon="{{item.categoryIcon}}"
-        categoryName="{{item.categoryName}}"
-        note="{{item.note}}"
-        amount="{{item.amountFormatted}}"
-        type="{{item.type}}"
-        date=""
-        bind:tap="goToDetail"
-      ></record-card>
+      <view class="month-selector" bindtap="showMonthPicker">
+        <text class="month-text">{{displayMonth}}</text>
+        <text class="month-arrow">▼</text>
+      </view>
+    </view>
+
+    <view class="month-summary">
+      <view class="summary-item">
+        <text class="summary-label">收入</text>
+        <text class="summary-value text-income">{{monthIncome}}</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">支出</text>
+        <text class="summary-value text-expense">{{monthExpense}}</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-label">结余</text>
+        <text class="summary-value">{{monthBalance}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{records.length === 0 && !loading}}" class="empty-wrap">
+      <text class="empty-text">暂无账单</text>
+    </view>
+
+    <view wx:else>
+      <view class="day-group" wx:for="{{groupedRecords}}" wx:key="date">
+        <view class="day-header">
+          <text class="day-date">{{item.label}}</text>
+          <text class="day-total">{{item.expense > 0 ? '-' + item.expense : ''}} {{item.income > 0 ? '+' + item.income : ''}}</text>
+        </view>
+        <view wx:for="{{item.records}}" wx:for-item="record" wx:key="_id" class="record-item" bindtap="goToDetail" data-id="{{record._id}}">
+          <view class="record-icon-wrap">
+            <text class="record-icon-text">{{record.categoryIcon || '📋'}}</text>
+          </view>
+          <view class="record-details">
+            <text class="record-name">{{record.categoryName || '未分类'}}</text>
+            <text class="record-date">{{record.note || ''}}</text>
+            <text class="record-payer">👤 {{record.payer || '我'}} · {{record.payment || '现金'}}</text>
+          </view>
+          <text class="record-amount {{record.type === 'expense' ? 'text-expense' : 'text-income'}}">
+            {{record.type === 'expense' ? '-' : '+'}}¥{{record.amountFormatted}}
+          </text>
+        </view>
+      </view>
     </view>
   </view>
 

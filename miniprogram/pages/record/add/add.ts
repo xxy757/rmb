@@ -4,105 +4,109 @@ import { formatDate } from '../../../utils/date'
 Page({
   data: {
     amount: 0,
+    amountStr: '',
     recordType: 'expense' as 'expense' | 'income',
+    categories: [] as any[],
+    categoryNames: [] as string[],
+    categoryIndex: -1,
     selectedCategory: '',
     selectedCategoryName: '',
     selectedCategoryIcon: '',
-    selectedDate: '',
-    account: 'cash',
-    accountLabel: '现金',
-    accountIndex: 2,
-    accountOptions: [
-      { value: 'wechat', label: '微信' },
-      { value: 'alipay', label: '支付宝' },
-      { value: 'cash', label: '现金' },
-      { value: 'bank_card', label: '银行卡' },
-      { value: 'other', label: '其他' },
-    ],
+    payment: 'wechat',
+    payerOptions: ['我'] as string[],
+    payerIndex: 0,
     note: '',
-    categories: [] as any[],
-    showKeyboard: false,
+    autoFocus: true,
     submitting: false,
   },
 
   onLoad() {
-    const today = formatDate(new Date())
-    this.setData({ selectedDate: today })
     this.loadCategories()
+    this.updatePayerOptions()
   },
 
   onShow() {
-    this.setData({ showKeyboard: true })
+    this.updatePayerOptions()
+  },
+
+  async updatePayerOptions() {
+    const mode = wx.getStorageSync('bookMode') || 'single'
+    const nickname = app.globalData.userInfo?.nickname || app.globalData.userInfo?.nickName || '我'
+    let payers: string[] = [nickname]
+
+    if (mode !== 'single') {
+      try {
+        const result = await wx.cloud.callFunction({
+          name: 'share_getStatistics',
+          data: { action: 'listBooks' },
+        })
+        const res = result.result as any
+        if (res.code === 0 && res.data && res.data.length > 0) {
+          const firstBook = res.data[0]
+          if (firstBook && firstBook.members) {
+            payers = firstBook.members.map((m: any) => m.nickname || m.userId || '未知成员')
+          }
+        }
+      } catch (e) {
+        console.error('加载成员列表失败', e)
+      }
+    }
+    this.setData({ payerOptions: payers, payerIndex: 0 })
   },
 
   async loadCategories() {
-    try {
-      const result = await wx.cloud.callFunction({
-        name: 'category_manage',
-        data: { action: 'list' },
+    const cached = app.getCategories()
+    if (cached.length > 0) {
+      this.setData({
+        categories: cached,
+        categoryNames: cached.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
       })
-      const res = result.result as any
-      if (res.code === 0) {
-        this.setData({ categories: res.data })
+    }
+
+    try {
+      await app.refreshCategoriesFromCloud()
+      const refreshed = app.getCategories()
+      if (refreshed.length > 0) {
+        this.setData({
+          categories: refreshed,
+          categoryNames: refreshed.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
+        })
       }
     } catch (e) {
       console.error('加载分类失败', e)
+      if (this.data.categories.length === 0) {
+        wx.showToast({ title: '分类加载失败，请检查网络', icon: 'none', duration: 3000 })
+      }
     }
   },
 
-  onAmountChange(e: any) {
-    this.setData({ amount: e.detail.value })
-  },
-
-  onAmountConfirm(e: any) {
-    this.setData({ amount: e.detail.value, showKeyboard: false })
-  },
-
-  onSetToday() {
-    this.setData({ selectedDate: formatDate(new Date()) })
-  },
-
-  switchType(e: any) {
-    const type = e.currentTarget.dataset.type
-    this.setData({ recordType: type })
-  },
-
-  onTypeChange(e: any) {
+  onAmountInput(e: any) {
+    const val = e.detail.value
     this.setData({
-      recordType: e.detail.type,
-      selectedCategory: '',
-      selectedCategoryName: '',
+      amountStr: val,
+      amount: parseFloat(val) || 0,
     })
   },
 
-  onCategorySelect(e: any) {
-    this.setData({
-      selectedCategory: e.detail.categoryId,
-      selectedCategoryName: e.detail.categoryName,
-      selectedCategoryIcon: e.detail.categoryIcon,
-    })
+  onCategoryPickerChange(e: any) {
+    const idx = parseInt(e.detail.value)
+    const cat = this.data.categories[idx]
+    if (cat) {
+      this.setData({
+        categoryIndex: idx,
+        selectedCategory: cat._id || cat.id || String(idx),
+        selectedCategoryName: cat.name || cat.categoryName || '',
+        selectedCategoryIcon: cat.icon || '',
+      })
+    }
   },
 
-  showDatePicker() {
-    this.selectComponent('#datePicker') as any
+  onPaymentChange(e: any) {
+    this.setData({ payment: e.currentTarget.dataset.value })
   },
 
-  onDateChange(e: any) {
-    this.setData({ selectedDate: e.detail.value })
-  },
-
-  showAccountPicker() {
-    this.selectComponent('#accountPicker') as any
-  },
-
-  onAccountChange(e: any) {
-    const idx = e.detail.value
-    const option = this.data.accountOptions[idx]
-    this.setData({
-      accountIndex: idx,
-      account: option.value,
-      accountLabel: option.label,
-    })
+  onPayerChange(e: any) {
+    this.setData({ payerIndex: parseInt(e.detail.value) })
   },
 
   onNoteInput(e: any) {
@@ -112,28 +116,38 @@ Page({
   async onSubmit() {
     if (this.data.submitting) return
 
-    if (!this.data.amount || this.data.amount <= 0) {
+    const amount = this.data.amount
+    if (!amount || amount <= 0) {
       wx.showToast({ title: '请输入金额', icon: 'none' })
       return
     }
     if (!this.data.selectedCategory) {
-      wx.showToast({ title: '请选择分类', icon: 'none' })
+      if (this.data.categories.length === 0) {
+        wx.showToast({ title: '分类未加载，请返回重试', icon: 'none', duration: 3000 })
+      } else {
+        wx.showToast({ title: '请选择分类', icon: 'none' })
+      }
       return
     }
 
     this.setData({ submitting: true })
 
     try {
+      const payerName = this.data.payerOptions[this.data.payerIndex] || '我'
+      const paymentLabel = this.data.payment === 'wechat' ? '微信' : this.data.payment === 'alipay' ? '支付宝' : '银行卡'
+
       const result = await wx.cloud.callFunction({
         name: 'record_add',
         data: {
           type: this.data.recordType,
-          amount: this.data.amount,
+          amount: Number(amount),
           categoryId: this.data.selectedCategory,
           categoryName: this.data.selectedCategoryName,
           categoryIcon: this.data.selectedCategoryIcon,
-          account: this.data.account,
-          date: this.data.selectedDate,
+          account: this.data.payment,
+          payment: paymentLabel,
+          payer: payerName,
+          date: formatDate(new Date()),
           note: this.data.note,
         },
       })
@@ -141,9 +155,7 @@ Page({
       const res = result.result as any
       if (res.code === 0) {
         wx.showToast({ title: '保存成功', icon: 'success' })
-        setTimeout(() => {
-          wx.navigateBack()
-        }, 1500)
+        this.resetForm()
       } else {
         wx.showToast({ title: res.message || '保存失败', icon: 'none' })
       }
@@ -153,5 +165,22 @@ Page({
     } finally {
       this.setData({ submitting: false })
     }
+  },
+
+  resetForm() {
+    this.setData({
+      amount: 0,
+      amountStr: '',
+      recordType: 'expense',
+      selectedCategory: '',
+      selectedCategoryName: '',
+      selectedCategoryIcon: '',
+      categoryIndex: -1,
+      payment: 'wechat',
+      payerIndex: 0,
+      note: '',
+      autoFocus: true,
+      submitting: false,
+    })
   },
 })

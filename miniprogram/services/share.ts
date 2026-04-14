@@ -1,7 +1,13 @@
 import { shareBookDAO, shareRecordDAO, settlementDAO } from '../dao/share-dao'
 import { IShareBook, IShareRecord, IShareDetail, IConfirmation, ISettlementItem } from '../types/share'
 
-async function generateInviteCode(): Promise<string> {
+const MAX_INVITE_CODE_RETRIES = 5
+
+async function generateInviteCode(retries: number = MAX_INVITE_CODE_RETRIES): Promise<string> {
+  if (retries <= 0) {
+    throw new Error('邀请码生成失败，请稍后重试')
+  }
+
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   const array = new Uint8Array(8)
   crypto.getRandomValues(array)
@@ -10,10 +16,9 @@ async function generateInviteCode(): Promise<string> {
     code += chars[array[i] % chars.length]
   }
 
-  const { shareBookDAO } = require('../dao/share-dao')
   const existing = await shareBookDAO.findByInviteCode(code)
   if (existing) {
-    return generateInviteCode()
+    return generateInviteCode(retries - 1)
   }
   return code
 }
@@ -24,7 +29,12 @@ export class ShareService {
     cover?: string
     settleCycle?: 'monthly' | 'weekly' | 'custom'
   }): Promise<{ bookId: string; inviteCode: string }> {
-    const inviteCode = await generateInviteCode()
+    let inviteCode: string
+    try {
+      inviteCode = await generateInviteCode()
+    } catch (e) {
+      throw new Error('创建账本失败，邀请码生成异常，请重试')
+    }
     const book: Omit<IShareBook, '_id'> = {
       name: data.name,
       cover: data.cover || '',

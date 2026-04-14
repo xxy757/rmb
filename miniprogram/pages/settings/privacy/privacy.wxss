@@ -24,3 +24,11 @@
   display: block;
   margin-top: 4rpx;
 }
+
+.coming-soon-tag {
+  font-size: var(--font-size-xs);
+  color: var(--text-hint);
+  background-color: var(--bg-secondary);
+  padding: 6rpx 20rpx;
+  border-radius: var(--radius-small);
+}

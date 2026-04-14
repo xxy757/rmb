@@ -1,7 +1,7 @@
 page {
-  --primary-color: #4A90D9;
-  --primary-light: #6BA5E7;
-  --primary-dark: #3570B0;
+  --primary-color: #007aff;
+  --primary-light: #4D9FFF;
+  --primary-dark: #0062CC;
   --success-color: #52C41A;
   --warning-color: #FAAD14;
   --danger-color: #FF4D4F;

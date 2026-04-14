@@ -18,8 +18,8 @@ Page({
     this.setData({ loading: true })
     try {
       const result = await wx.cloud.callFunction({
-        name: 'record_getStats',
-        data: { action: 'budgets' },
+        name: 'budget_manage',
+        data: { action: 'list' },
       })
       const res = result.result as any
       if (res.code === 0) {

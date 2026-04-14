@@ -33,6 +33,45 @@ export const DEFAULT_INCOME_CATEGORIES: ICategoryConfig[] = [
   { id: 'other_income', name: '其他', icon: 'other', type: 'income', scope: 'personal', isDefault: true, sortOrder: 99 },
 ]
 
+const ICON_EMOJI_MAP: Record<string, string> = {
+  food: '🍜',
+  transport: '🚗',
+  shopping: '🛍️',
+  entertainment: '🎮',
+  housing: '🏠',
+  medical: '💊',
+  education: '📚',
+  communication: '📱',
+  clothing: '👕',
+  pet: '🐾',
+  social: '👥',
+  salary: '💰',
+  bonus: '🎁',
+  investment: '📊',
+  parttime: '💼',
+  gift: '🧧',
+  refund: '💳',
+  materials: '🧱',
+  labor: '👷',
+  design: '🎨',
+  furniture: '🛋️',
+  venue: '🎪',
+  photo: '📷',
+  dress: '👗',
+  banquet: '🍽️',
+  dev: '💻',
+  server: '🖥️',
+  income: '💵',
+  other: '📦',
+}
+
+export function resolveCategoryIcon(icon: string): string {
+  if (!icon) return '📋'
+  if (ICON_EMOJI_MAP[icon]) return ICON_EMOJI_MAP[icon]
+  if (/[\u{1F000}-\u{1FFFF}]/u.test(icon)) return icon
+  return '📋'
+}
+
 export const PROJECT_TYPE_TEMPLATES: Record<string, ICategoryConfig[]> = {
   renovation: [
     { id: 'materials', name: '材料费', icon: 'materials', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },

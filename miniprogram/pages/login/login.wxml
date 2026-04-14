@@ -1,13 +1,54 @@
 <view class="login-container">
-  <view class="login-header">
-    <text class="app-name">记账本</text>
-    <text class="app-desc">智能记账，轻松理财</text>
-  </view>
+  <!-- 初始登录页面 -->
+  <block wx:if="{{!showProfileForm}}">
+    <view class="login-header">
+      <image class="app-logo" src="/assets/icons/home-active.png" mode="aspectFit"></image>
+      <text class="app-name">记账本</text>
+      <text class="app-desc">智能记账，轻松理财</text>
+    </view>
 
-  <view class="login-content">
-    <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
-      <text class="login-text">微信授权登录</text>
-    </button>
-    <text class="login-hint">登录即代表同意《用户协议》和《隐私政策》</text>
-  </view>
+    <view class="login-content">
+      <button class="login-btn" bindtap="onLogin" loading="{{loading}}">
+        <text class="login-text">微信授权登录</text>
+      </button>
+      <text class="login-hint">登录即代表同意《用户协议》和《隐私政策》</text>
+    </view>
+  </block>
+
+  <!-- 完善资料页面 -->
+  <block wx:else>
+    <view class="profile-form">
+      <text class="form-title">完善个人资料</text>
+      <text class="form-subtitle">设置你的头像和昵称</text>
+
+      <!-- 头像选择 -->
+      <button class="avatar-choose-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-icon">📷</text>
+          <text class="avatar-text">点击选择头像</text>
+        </view>
+      </button>
+
+      <!-- 昵称输入 -->
+      <view class="nickname-input-wrap">
+        <text class="input-label">昵称</text>
+        <input
+          type="nickname"
+          class="nickname-input"
+          placeholder="请输入昵称"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <!-- 提交按钮 -->
+      <button class="submit-btn" bindtap="onSubmitProfile" loading="{{loading}}">
+        <text class="submit-text">进入记账本</text>
+      </button>
+
+      <!-- 跳过按钮 -->
+      <text class="skip-text" bindtap="onSkip">跳过，使用默认设置</text>
+    </view>
+  </block>
 </view>

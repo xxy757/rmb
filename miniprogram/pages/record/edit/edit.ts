@@ -62,17 +62,23 @@ Page({
   },
 
   async loadCategories() {
+    const app = getApp<IAppOption>()
+    const cached = app.getCategories()
+    if (cached.length > 0) {
+      this.setData({ categories: cached })
+    }
+
     try {
-      const result = await wx.cloud.callFunction({
-        name: 'category_manage',
-        data: { action: 'list' },
-      })
-      const res = result.result as any
-      if (res.code === 0) {
-        this.setData({ categories: res.data })
+      await app.refreshCategoriesFromCloud()
+      const refreshed = app.getCategories()
+      if (refreshed.length > 0) {
+        this.setData({ categories: refreshed })
       }
     } catch (e) {
       console.error('加载分类失败', e)
+      if (this.data.categories.length === 0) {
+        wx.showToast({ title: '分类加载失败，请检查网络', icon: 'none', duration: 3000 })
+      }
     }
   },
 

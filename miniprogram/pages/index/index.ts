@@ -1,21 +1,23 @@
 import { formatDate } from '../../utils/date'
 import { formatAmount } from '../../utils/number'
+import { resolveCategoryIcon } from '../../constants/category'
 
 const app = getApp<IAppOption>()
 
 Page({
   data: {
     currentMonth: '',
-    activeTab: 'expense' as 'expense' | 'income',
-    totalIncome: '0.00',
     totalExpense: '0.00',
-    balance: '0.00',
-    balancePositive: true,
-    todayIncome: '0.00',
-    todayExpense: '0.00',
-    todayCount: 0,
+    totalIncome: '0.00',
+    totalExpenseNum: 0,
+    avgPerPerson: '0',
+    balanceText: '暂无数据',
+    familyBadgeText: '个人账本',
+    badgeIcon: '🙋',
+    pendingRecords: [] as any[],
     recentRecords: [] as any[],
     loading: false,
+    _memberCount: 1,
   },
 
   onLoad() {
@@ -23,6 +25,7 @@ Page({
   },
 
   onShow() {
+    this.updateBadge()
     this.loadAllData()
   },
 
@@ -40,13 +43,51 @@ Page({
     })
   },
 
+  async updateBadge() {
+    const mode = wx.getStorageSync('bookMode') || 'single'
+    let badgeText = '个人账本'
+    let badgeIcon = '🙋'
+    let memberCount = 1
+
+    if (mode !== 'single') {
+      try {
+        const result = await wx.cloud.callFunction({
+          name: 'share_getStatistics',
+          data: { action: 'listBooks' },
+        })
+        const res = result.result as any
+        if (res.code === 0 && res.data && res.data.length > 0) {
+          const firstBook = res.data[0]
+          if (firstBook && firstBook.members) {
+            memberCount = firstBook.members.length
+            badgeText = `${memberCount}人${mode === 'family' ? '家庭' : '共享'}`
+            badgeIcon = mode === 'family' ? '👨‍👩‍👧' : '💑'
+          }
+        }
+      } catch (e) {
+        console.error('加载共享账本信息失败', e)
+        badgeText = mode === 'family' ? '家庭模式' : '情侣模式'
+        badgeIcon = mode === 'family' ? '👨‍👩‍👧' : '💑'
+      }
+    }
+
+    this.setData({
+      familyBadgeText: badgeText,
+      badgeIcon,
+      _memberCount: memberCount,
+    })
+  },
+
+  getMemberCount(): number {
+    return (this.data as any)._memberCount || 1
+  },
+
   async loadAllData() {
     if (!app.globalData.userInfo) return
     this.setData({ loading: true })
     try {
       await Promise.all([
         this.loadOverview(),
-        this.loadTodayStats(),
         this.loadRecentRecords(),
       ])
     } finally {
@@ -68,37 +109,25 @@ Page({
       const res = result.result as any
       if (res.code === 0) {
         const stats = res.data
-        const balance = (stats.totalIncome || 0) - (stats.totalExpense || 0)
+        const income = stats.totalIncome || 0
+        const expense = stats.totalExpense || 0
+        const balance = income - expense
+        let balanceText = '暂无数据'
+        if (expense > 0 || income > 0) {
+          balanceText = balance >= 0 ? '预算结余健康' : '支出超出收入'
+        }
+        const memberCount = this.getMemberCount()
+        const avg = memberCount > 0 ? expense / memberCount : expense
         this.setData({
-          totalIncome: formatAmount(stats.totalIncome),
-          totalExpense: formatAmount(stats.totalExpense),
-          balance: formatAmount(Math.abs(balance)),
-          balancePositive: balance >= 0,
+          totalIncome: formatAmount(income),
+          totalExpense: formatAmount(expense),
+          totalExpenseNum: expense,
+          avgPerPerson: formatAmount(avg),
+          balanceText,
         })
       }
     } catch (e) {
       console.error('加载概览失败', e)
-    }
-  },
-
-  async loadTodayStats() {
-    try {
-      const today = formatDate(new Date())
-      const result = await wx.cloud.callFunction({
-        name: 'record_getStats',
-        data: { startDate: today, endDate: today },
-      })
-      const res = result.result as any
-      if (res.code === 0) {
-        const stats = res.data
-        this.setData({
-          todayIncome: formatAmount(stats.totalIncome || 0),
-          todayExpense: formatAmount(stats.totalExpense || 0),
-          todayCount: (stats.dailyBreakdown || []).reduce((sum: number, d: any) => sum + (d.count || 0), 0),
-        })
-      }
-    } catch (e) {
-      console.error('加载今日统计失败', e)
     }
   },
 
@@ -117,6 +146,7 @@ Page({
           recentRecords: (res.data.list || []).map((item: any) => ({
             ...item,
             amount: formatAmount(item.amount),
+            categoryIcon: resolveCategoryIcon(item.categoryIcon),
             date: this.formatDisplayDate(item.date),
           })),
         })
@@ -135,31 +165,39 @@ Page({
     return `${parseInt(parts[1])}/${parseInt(parts[2])}`
   },
 
-  switchTab(e: any) {
-    this.setData({
-      activeTab: e.currentTarget.dataset.tab,
-    })
-  },
+  async confirmPending(e: any) {
+    const id = e.currentTarget.dataset.id
+    const bookId = e.currentTarget.dataset.bookId
 
-  goToAddRecord(e?: any) {
-    const type = e?.currentTarget?.dataset?.type || 'expense'
-    wx.navigateTo({ url: `/pages/record/add/add?type=${type}` })
-  },
+    if (!bookId) {
+      wx.showToast({ title: '账本信息缺失', icon: 'none' })
+      return
+    }
 
-  goToRecordList() {
-    wx.switchTab({ url: '/pages/record/list/list' })
+    this.setData({ loading: true })
+    try {
+      const result = await wx.cloud.callFunction({
+        name: 'share_confirmRecord',
+        data: { bookId, recordId: id, action: 'confirm' },
+      })
+      const res = result.result as any
+      if (res.code === 0) {
+        const records = this.data.pendingRecords.filter((r: any) => r._id !== id)
+        this.setData({ pendingRecords: records })
+        wx.showToast({ title: '已确认', icon: 'success' })
+      } else {
+        wx.showToast({ title: res.message || '确认失败', icon: 'none' })
+      }
+    } catch (e) {
+      console.error('确认记录失败', e)
+      wx.showToast({ title: '确认失败', icon: 'none' })
+    } finally {
+      this.setData({ loading: false })
+    }
   },
 
   goToDetail(e: any) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({ url: `/pages/record/detail/detail?id=${id}` })
-  },
-
-  goToStats() {
-    wx.switchTab({ url: '/pages/stats/overview/overview' })
-  },
-
-  goToCategory() {
-    wx.navigateTo({ url: '/pages/category/list/list' })
   },
 })

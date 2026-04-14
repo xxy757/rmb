@@ -1,28 +1,70 @@
-<view class="container">
-  <view class="profile-header card" wx:if="{{userInfo}}">
-    <image class="avatar" src="{{userInfo.avatar || '/assets/icons/user.png'}}" mode="aspectFill"></image>
-    <view class="user-info">
-      <text class="nickname">{{userInfo.nickname || '微信用户'}}</text>
+<view class="profile-page">
+  <view class="card" wx:if="{{userInfo}}">
+    <view class="profile-header">
+      <image class="avatar" src="{{userInfo.avatar || '/assets/icons/user.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickname || '微信用户'}}</text>
+      </view>
     </view>
   </view>
-  <view class="profile-header card" wx:else>
-    <text class="login-tip" bindtap="goLogin">点击登录</text>
+  <view class="card" wx:else>
+    <view class="profile-header" bindtap="goLogin">
+      <view class="avatar-placeholder">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <text class="login-tip">点击登录</text>
+    </view>
   </view>
-  <view class="menu-list card">
-    <view class="menu-item" bindtap="goTo" data-url="/pages/category/list/list">
-      <text class="menu-label">分类管理</text>
+
+  <view class="card main-card">
+    <view class="section-header">
+      <text class="section-title">🎛️ 账本模式</text>
     </view>
-    <view class="menu-item" bindtap="goTo" data-url="/pages/budget/list/list">
-      <text class="menu-label">预算管理</text>
+    <view class="mode-selector">
+      <view class="mode-btn {{currentMode === 'family' ? 'mode-active' : ''}}" bindtap="switchMode" data-mode="family">
+        <text>👨‍👩‍👧 家庭模式</text>
+      </view>
+      <view class="mode-btn {{currentMode === 'couple' ? 'mode-active' : ''}}" bindtap="switchMode" data-mode="couple">
+        <text>💑 情侣模式</text>
+      </view>
+      <view class="mode-btn {{currentMode === 'single' ? 'mode-active' : ''}}" bindtap="switchMode" data-mode="single">
+        <text>🙋 普通模式</text>
+      </view>
     </view>
-    <view class="menu-item" bindtap="goTo" data-url="/pages/share/list/list">
-      <text class="menu-label">共享账本</text>
+
+    <view class="section-header">
+      <text class="section-title">👥 家庭成员</text>
     </view>
-    <view class="menu-item" bindtap="goTo" data-url="/pages/project/list/list">
-      <text class="menu-label">项目账本</text>
+    <view class="members-list">
+      <view class="member-item" wx:for="{{members}}" wx:key="name">
+        <view class="member-avatar">
+          <text class="member-avatar-icon">👤</text>
+        </view>
+        <view class="member-info">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-role">{{item.role}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <text class="section-title">账本设置</text>
     </view>
     <view class="menu-item" bindtap="goTo" data-url="/pages/settings/index/index">
-      <text class="menu-label">系统设置</text>
+      <text class="menu-icon">🔔</text>
+      <text class="menu-label">消息提醒</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goTo" data-url="/pages/share/list/list">
+      <text class="menu-icon">🔗</text>
+      <text class="menu-label">共享账本</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="logout-btn" bindtap="onLogout" wx:if="{{userInfo}}">
+      <text class="logout-text">退出登录</text>
     </view>
   </view>
+
+  <view style="height: 16rpx;"></view>
 </view>

@@ -123,7 +123,8 @@ exports.main = async (event, context) => {
     if (amount !== null) confidence += 0.4
     if (categoryId) confidence += 0.3
     if (type) confidence += 0.2
-    if (date && date !== new Date().toISOString().split('T')[0]) confidence += 0.1
+    // 日期明确识别时加分（无论是否今天）
+    if (date) confidence += 0.1
     if (confidence === 0) confidence = 0.1
 
     const result = {

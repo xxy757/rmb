@@ -1,37 +1,59 @@
 <view class="add-record">
-  <amount-input value="{{amount}}" showKeyboard="{{showKeyboard}}" bind:change="onAmountChange" bind:confirm="onAmountConfirm" bind:settoday="onSetToday"></amount-input>
-
-  <view class="type-switch">
-    <view class="type-btn {{recordType === 'expense' ? 'type-expense' : ''}}" bindtap="switchType" data-type="expense">支出</view>
-    <view class="type-btn {{recordType === 'income' ? 'type-income' : ''}}" bindtap="switchType" data-type="income">收入</view>
-  </view>
-
-  <category-picker categories="{{categories}}" selectedId="{{selectedCategory}}" activeType="{{recordType}}" bind:select="onCategorySelect" bind:typechange="onTypeChange"></category-picker>
-
-  <view class="form-section">
-    <view class="form-item" bindtap="showDatePicker">
-      <text class="form-label">日期</text>
-      <text class="form-value">{{selectedDate}}</text>
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title">➕ 记一笔支出</text>
     </view>
-    <view class="form-item" bindtap="showAccountPicker">
-      <text class="form-label">账户</text>
-      <text class="form-value">{{accountLabel}}</text>
+
+    <view class="form-group">
+      <text class="form-label">金额</text>
+      <input type="digit" class="form-input" placeholder="¥ 0.00" value="{{amount > 0 ? amount : ''}}" bindinput="onAmountInput" focus="{{autoFocus}}" />
     </view>
-    <view class="form-item">
+
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <picker range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryPickerChange">
+        <view class="form-select">
+          <text>{{selectedCategoryName ? categoryNames[categoryIndex] : '请选择分类'}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">支付方式</text>
+      <view class="radio-group">
+        <view class="radio-item {{payment === 'wechat' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="wechat">
+          <text class="radio-dot {{payment === 'wechat' ? 'dot-active' : ''}}"></text>
+          <text>微信</text>
+        </view>
+        <view class="radio-item {{payment === 'alipay' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="alipay">
+          <text class="radio-dot {{payment === 'alipay' ? 'dot-active' : ''}}"></text>
+          <text>支付宝</text>
+        </view>
+        <view class="radio-item {{payment === 'bank_card' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="bank_card">
+          <text class="radio-dot {{payment === 'bank_card' ? 'dot-active' : ''}}"></text>
+          <text>银行卡</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group" wx:if="{{payerOptions.length > 1}}">
+      <text class="form-label">消费人</text>
+      <picker range="{{payerOptions}}" value="{{payerIndex}}" bindchange="onPayerChange">
+        <view class="form-select">
+          <text>{{payerOptions[payerIndex]}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
       <text class="form-label">备注</text>
-      <input class="form-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+      <input class="form-input" placeholder="备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+    </view>
+
+    <view class="save-btn-wrap">
+      <button class="save-btn" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '保存中...' : '保存记账'}}
+      </button>
     </view>
   </view>
-
-  <view class="submit-area safe-area-bottom">
-    <button class="btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
-      {{submitting ? '保存中...' : '保存'}}
-    </button>
-  </view>
-
-  <picker mode="date" value="{{selectedDate}}" start="2020-01-01" end="2030-12-31" bindchange="onDateChange" id="datePicker">
-  </picker>
-
-  <picker range="{{accountOptions}}" range-key="label" value="{{accountIndex}}" bindchange="onAccountChange" id="accountPicker">
-  </picker>
 </view>

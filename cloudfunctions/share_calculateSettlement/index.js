@@ -102,12 +102,30 @@ exports.main = async (event, context) => {
         // 支出者余额增加（别人欠他的）
         balances[userId] = (balances[userId] || 0) + amount
         // 分摊到每个成员
-        if (shareMode === 'custom' && shareDetails && shareDetails.length > 0) {
+        if (shareMode === 'fixed' && shareDetails && shareDetails.length > 0) {
+          // 固定金额分摊
           shareDetails.forEach(detail => {
             balances[detail.userId] = (balances[detail.userId] || 0) - detail.amount
           })
+        } else if (shareMode === 'ratio' && shareDetails && shareDetails.length > 0) {
+          // 比例分摊
+          const totalRatio = shareDetails.reduce((sum, d) => sum + (d.ratio || 0), 0)
+          if (totalRatio > 0) {
+            shareDetails.forEach(detail => {
+              const shareAmount = Math.round(amount * (detail.ratio / totalRatio) * 100) / 100
+              balances[detail.userId] = (balances[detail.userId] || 0) - shareAmount
+            })
+            // 修正尾差
+            const totalShared = shareDetails.reduce((sum, d) => {
+              return sum + Math.round(amount * ((d.ratio || 0) / totalRatio) * 100) / 100
+            }, 0)
+            const diff = Math.round((amount - totalShared) * 100) / 100
+            if (Math.abs(diff) > 0.001 && shareDetails.length > 0) {
+              balances[shareDetails[0].userId] = Math.round((balances[shareDetails[0].userId] - diff) * 100) / 100
+            }
+          }
         } else {
-          // 平均分摊
+          // 平均分摊（默认）
           const share = Math.round(amount / memberCount * 100) / 100
           book.members.forEach(m => {
             balances[m.userId] = (balances[m.userId] || 0) - share
