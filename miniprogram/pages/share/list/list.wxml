@@ -17,9 +17,12 @@
           <text class="member-count text-hint">{{item.members.length}}人</text>
         </view>
       </view>
-      <view class="book-footer flex-between">
+      <view class="book-footer">
         <text class="invite-code text-secondary">邀请码: {{item.inviteCode}}</text>
-        <text class="text-primary" catchtap="goToMembers" data-id="{{item._id}}">管理成员 ›</text>
+        <view class="footer-actions">
+          <button class="share-btn" open-type="share" data-id="{{item._id}}" data-name="{{item.name}}" data-code="{{item.inviteCode}}" catchtap="onShareBook">分享邀请</button>
+          <text class="text-primary manage-link" catchtap="goToMembers" data-id="{{item._id}}">管理成员 ›</text>
+        </view>
       </view>
     </view>
   </view>

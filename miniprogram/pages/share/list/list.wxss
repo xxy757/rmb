@@ -57,11 +57,40 @@
 .book-footer {
   padding-top: var(--spacing-sm);
   border-top: 1rpx solid var(--divider-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .invite-code {
   font-size: var(--font-size-sm);
   font-family: monospace;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.share-btn {
+  display: inline-block;
+  padding: 4rpx 20rpx;
+  margin: 0;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-round);
+  line-height: 1.6;
+  border: none;
+}
+
+.share-btn::after {
+  border: none;
+}
+
+.manage-link {
+  font-size: var(--font-size-sm);
 }
 
 .modal-mask {

@@ -11,9 +11,18 @@ Page({
     inviteCode: '',
     creating: false,
     joining: false,
+    sharedBookId: '',
+    sharedBookName: '',
+    sharedInviteCode: '',
   },
 
-  onLoad() {
+  onLoad(options: any) {
+    if (options && options.inviteCode) {
+      this.setData({
+        showJoinModal: true,
+        inviteCode: options.inviteCode.toUpperCase(),
+      })
+    }
     this.loadBooks()
   },
 
@@ -131,5 +140,36 @@ Page({
   goToMembers(e: any) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({ url: `/pages/share/members/members?bookId=${id}` })
+  },
+
+  onShareBook(e: any) {
+    const dataset = e.currentTarget.dataset || {}
+    this.setData({
+      sharedBookId: dataset.id || '',
+      sharedBookName: dataset.name || '',
+      sharedInviteCode: dataset.code || '',
+    })
+  },
+
+  onShareAppMessage() {
+    const code = this.data.sharedInviteCode
+    const name = this.data.sharedBookName
+    if (code) {
+      return {
+        title: `邀请你加入「${name}」一起记账`,
+        path: `/pages/share/list/list?inviteCode=${code}`,
+      }
+    }
+    const books = this.data.books
+    if (books.length > 0) {
+      return {
+        title: '邀请你一起记账',
+        path: '/pages/share/list/list',
+      }
+    }
+    return {
+      title: '家庭记账本',
+      path: '/pages/index/index',
+    }
   },
 })

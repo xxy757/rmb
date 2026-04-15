@@ -57,9 +57,10 @@ Page({
   async loadCategories() {
     const cached = app.getCategories()
     if (cached.length > 0) {
+      const filtered = cached.filter((c: any) => c.type === this.data.recordType)
       this.setData({
-        categories: cached,
-        categoryNames: cached.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
+        categories: filtered,
+        categoryNames: filtered.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
       })
     }
 
@@ -67,9 +68,10 @@ Page({
       await app.refreshCategoriesFromCloud()
       const refreshed = app.getCategories()
       if (refreshed.length > 0) {
+        const filtered = refreshed.filter((c: any) => c.type === this.data.recordType)
         this.setData({
-          categories: refreshed,
-          categoryNames: refreshed.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
+          categories: filtered,
+          categoryNames: filtered.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
         })
       }
     } catch (e) {
@@ -85,6 +87,28 @@ Page({
     this.setData({
       amountStr: val,
       amount: parseFloat(val) || 0,
+    })
+  },
+
+  onTypeChange(e: any) {
+    const type = e.currentTarget.dataset.type as 'expense' | 'income'
+    if (type === this.data.recordType) return
+    this.setData({
+      recordType: type,
+      selectedCategory: '',
+      selectedCategoryName: '',
+      selectedCategoryIcon: '',
+      categoryIndex: -1,
+    })
+    this.filterCategories(type)
+  },
+
+  filterCategories(type: 'expense' | 'income') {
+    const all = app.getCategories()
+    const filtered = all.filter((c: any) => c.type === type)
+    this.setData({
+      categories: filtered,
+      categoryNames: filtered.map((c: any) => `${c.icon || ''} ${c.name || c.categoryName || ''}`),
     })
   },
 
@@ -155,6 +179,9 @@ Page({
       const res = result.result as any
       if (res.code === 0) {
         wx.showToast({ title: '保存成功', icon: 'success' })
+        if (res.budgetAlert) {
+          setTimeout(() => this.showBudgetAlert(res.budgetAlert), 1500)
+        }
         this.resetForm()
       } else {
         wx.showToast({ title: res.message || '保存失败', icon: 'none' })
@@ -181,6 +208,26 @@ Page({
       note: '',
       autoFocus: true,
       submitting: false,
+    })
+  },
+
+  showBudgetAlert(alert: any) {
+    const title = alert.isOver ? '预算已超支' : '预算预警'
+    const content = alert.isOver
+      ? `「${alert.categoryName}」本月预算 ¥${alert.budgetAmount}\n已支出 ¥${alert.totalSpent}，超支 ¥${alert.overAmount}`
+      : `「${alert.categoryName}」本月预算 ¥${alert.budgetAmount}\n已支出 ¥${alert.totalSpent}（${alert.percent}%），接近预算上限`
+
+    wx.showModal({
+      title,
+      content,
+      showCancel: true,
+      cancelText: '知道了',
+      confirmText: '查看预算',
+      success: (res) => {
+        if (res.confirm) {
+          wx.navigateTo({ url: '/pages/budget/list/list' })
+        }
+      },
     })
   },
 })

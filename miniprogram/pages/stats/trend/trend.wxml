@@ -34,17 +34,22 @@
 
   <view class="chart-section card">
     <text class="chart-title">趋势图</text>
-    <canvas type="2d" id="trendCanvas" class="trend-canvas" bindtouchstart="onChartTouch"></canvas>
-    <view class="chart-legend">
-      <view class="legend-item">
-        <view class="legend-dot" style="background: #4A90D9"></view>
-        <text class="legend-text">{{activeType === 'expense' ? '支出' : '收入'}}</text>
-      </view>
-      <view class="legend-item">
-        <view class="legend-dot legend-dot-line" style="background: #FF4D4F"></view>
-        <text class="legend-text">均线</text>
-      </view>
+    <view wx:if="{{detailList.length === 0}}" class="chart-empty">
+      <text class="chart-empty-text">暂无趋势数据</text>
     </view>
+    <block wx:else>
+      <canvas type="2d" id="trendCanvas" class="trend-canvas" bindtouchstart="onChartTouch"></canvas>
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-dot" style="background: #4A90D9"></view>
+          <text class="legend-text">{{activeType === 'expense' ? '支出' : '收入'}}</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot legend-dot-line" style="background: #FF4D4F"></view>
+          <text class="legend-text">均线</text>
+        </view>
+      </view>
+    </block>
   </view>
 
   <view class="detail-section card">

@@ -176,8 +176,12 @@ Page({
       periodChange: change.text,
       periodChangePositive: change.positive,
       detailList,
+      loading: false,
+    }, () => {
+      if (grouped.length > 0) {
+        setTimeout(() => this.drawChart(grouped), 300)
+      }
     })
-    this.drawChart(grouped)
   },
 
   groupByDimension(daily: any[], dimension: Dimension, type: string): { label: string; value: number }[] {

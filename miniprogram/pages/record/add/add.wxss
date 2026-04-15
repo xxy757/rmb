@@ -5,6 +5,36 @@
   padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 40rpx);
 }
 
+.type-tabs {
+  display: flex;
+  padding: 24rpx 32rpx 0;
+  gap: 16rpx;
+}
+
+.type-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 60rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #8e8e93;
+  background: #f2f2f6;
+  transition: all 0.2s ease;
+}
+
+.type-tab-active.type-tab-expense {
+  background: #FF4D4F;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.type-tab-active.type-tab-income {
+  background: #52C41A;
+  color: #ffffff;
+  font-weight: 600;
+}
+
 .card {
   background-color: #ffffff;
   border-radius: 32rpx;

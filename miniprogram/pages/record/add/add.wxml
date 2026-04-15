@@ -1,7 +1,8 @@
 <view class="add-record">
   <view class="card">
-    <view class="section-header">
-      <text class="section-title">➕ 记一笔支出</text>
+    <view class="type-tabs">
+      <view class="type-tab {{recordType === 'expense' ? 'type-tab-active' : ''}} type-tab-expense" bindtap="onTypeChange" data-type="expense">支出</view>
+      <view class="type-tab {{recordType === 'income' ? 'type-tab-active' : ''}} type-tab-income" bindtap="onTypeChange" data-type="income">收入</view>
     </view>
 
     <view class="form-group">

@@ -57,6 +57,21 @@
   color: var(--text-white);
 }
 
+.q-action-share {
+  margin: 0;
+  padding: 8rpx 24rpx;
+  border: none;
+  line-height: inherit;
+  font-size: var(--font-size-sm);
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-white);
+  border-radius: var(--radius-round);
+}
+
+.q-action-share::after {
+  border: none;
+}
+
 .tab-bar {
   margin: var(--spacing-md);
   background: var(--bg-card);

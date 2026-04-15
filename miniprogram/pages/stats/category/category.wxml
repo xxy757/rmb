@@ -49,7 +49,7 @@
           </view>
         </view>
         <view class="rank-right">
-          <text class="rank-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{item.amount}}</text>
+          <text class="rank-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{item.displayAmount}}</text>
           <view class="rank-bar-bg">
             <view class="rank-bar-fill" style="width: {{item.percentBar}}%; background: {{colors[index % colors.length]}}"></view>
           </view>

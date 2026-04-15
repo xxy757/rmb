@@ -98,7 +98,7 @@ Page({
       const dailyAvg = c.amount / daysInMonth
       return {
         ...c,
-        amount: formatAmount(c.amount),
+        displayAmount: formatAmount(c.amount),
         categoryIcon: resolveCategoryIcon(c.categoryIcon),
         percentage,
         percentBar: Math.round((c.amount / maxAmount) * 100),
@@ -112,10 +112,12 @@ Page({
       totalAmount: formatAmount(total),
       totalCount,
       categoryList,
+      loading: false,
+    }, () => {
+      if (sorted.length > 0) {
+        setTimeout(() => this.drawPieChart(sorted, total), 300)
+      }
     })
-    if (sorted.length > 0) {
-      this.drawPieChart(sorted, total)
-    }
   },
 
   drawPieChart(categories: any[], total: number) {

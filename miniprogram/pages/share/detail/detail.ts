@@ -105,4 +105,18 @@ Page({
       })
     }
   },
+
+  onShareAppMessage() {
+    const book = this.data.book
+    if (!book) {
+      return {
+        title: '邀请你一起记账',
+        path: '/pages/share/list/list',
+      }
+    }
+    return {
+      title: `邀请你加入「${book.name}」一起记账`,
+      path: `/pages/share/list/list?inviteCode=${book.inviteCode}`,
+    }
+  },
 })

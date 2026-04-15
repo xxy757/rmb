@@ -111,6 +111,18 @@
   margin-bottom: var(--spacing-md);
 }
 
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300rpx;
+}
+
+.chart-empty-text {
+  font-size: 28rpx;
+  color: #8e8e93;
+}
+
 .trend-canvas {
   width: 100%;
   height: 400rpx;

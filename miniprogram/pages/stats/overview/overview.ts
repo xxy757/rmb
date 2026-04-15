@@ -93,22 +93,34 @@ Page({
             balance: formatAmount(d.balance),
             categoryBreakdown: d.categoryBreakdown
               .filter((c: any) => c.type === 'expense')
-              .map((c: any) => ({
+              .map((c: any, i: number, arr: any[]) => ({
                 ...c,
-                amount: formatAmount(c.amount),
+                displayAmount: formatAmount(c.amount),
+                barWidth: arr.length > 0 && arr[0].amount > 0
+                  ? Math.round((c.amount / arr[0].amount) * 100)
+                  : 0,
               })),
             dailyBreakdown: d.dailyBreakdown,
           },
           avgPerPerson: formatAmount(avg),
           recordCount: d.recordCount || d.dailyBreakdown.length || 0,
         })
-        this.drawTrendChart(d.dailyBreakdown)
-        this.drawPieChart(d.categoryBreakdown.filter((c: any) => c.type === 'expense'))
       }
     } catch (e) {
       console.error('加载统计失败', e)
     } finally {
-      this.setData({ loading: false })
+      this.setData({ loading: false }, () => {
+        setTimeout(() => {
+          const d = this.data.stats
+          if (d.dailyBreakdown && d.dailyBreakdown.length > 0) {
+            this.drawTrendChart(d.dailyBreakdown)
+          }
+          const expenseCategories = d.categoryBreakdown || []
+          if (expenseCategories.length > 0) {
+            this.drawPieChart(expenseCategories)
+          }
+        }, 300)
+      })
     }
   },
 

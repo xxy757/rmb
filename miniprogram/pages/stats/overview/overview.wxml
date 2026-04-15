@@ -26,7 +26,10 @@
 
     <view class="chart-section">
       <text class="chart-title">支出分类</text>
-      <canvas type="2d" id="pieChart" class="chart-canvas pie-canvas"></canvas>
+      <view wx:if="{{stats.categoryBreakdown.length === 0}}" class="chart-empty">
+        <text class="chart-empty-text">暂无支出数据</text>
+      </view>
+      <canvas wx:else type="2d" id="pieChart" class="chart-canvas pie-canvas"></canvas>
     </view>
 
     <view class="category-breakdown">
@@ -36,7 +39,7 @@
           {{item.categoryName}}
         </text>
         <text class="category-right">
-          <text class="category-amount">¥{{item.amount}}</text>
+          <text class="category-amount">¥{{item.displayAmount}}</text>
           <text class="category-percent">({{item.percentage}}%)</text>
         </text>
       </view>
@@ -57,7 +60,10 @@
       <view class="nav-arrow" bindtap="nextMonth">›</view>
     </view>
     <view class="chart-section">
-      <canvas type="2d" id="trendChart" class="chart-canvas"></canvas>
+      <view wx:if="{{stats.dailyBreakdown.length === 0}}" class="chart-empty">
+        <text class="chart-empty-text">暂无趋势数据</text>
+      </view>
+      <canvas wx:else type="2d" id="trendChart" class="chart-canvas"></canvas>
     </view>
   </view>
 
@@ -69,6 +75,27 @@
     <view class="nav-link card" bindtap="goCategory">
       <text class="nav-link-text">分类统计</text>
       <text class="nav-arrow-text">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{stats.categoryBreakdown.length > 0}}" class="card ranking-card">
+    <view class="section-header">
+      <text class="section-title">🏆 消费排行</text>
+      <text class="ranking-month text-hint">{{displayMonth}}</text>
+    </view>
+    <view class="ranking-list">
+      <view wx:for="{{stats.categoryBreakdown}}" wx:key="categoryId" wx:if="{{index < 10}}" class="ranking-item">
+        <view class="ranking-left">
+          <text class="ranking-rank rank-{{index < 3 ? index + 1 : 'other'}}">{{index + 1}}</text>
+          <text class="ranking-name">{{item.categoryName}}</text>
+        </view>
+        <view class="ranking-right">
+          <text class="ranking-amount">¥{{item.displayAmount}}</text>
+          <view class="ranking-bar-bg">
+            <view class="ranking-bar-fill" style="width: {{item.barWidth}}%; background: {{colors[index] || '#007aff'}}"></view>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 </view>

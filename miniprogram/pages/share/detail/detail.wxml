@@ -23,6 +23,7 @@
       <view class="q-action" bindtap="goToPending">待确认</view>
       <view class="q-action" bindtap="goToSettlement">结算</view>
       <view class="q-action" bindtap="goToMembers">成员</view>
+      <button class="q-action q-action-share" open-type="share">邀请</button>
     </view>
   </view>
 
