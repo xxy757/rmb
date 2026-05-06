@@ -69,14 +69,22 @@ Page({
     this.setData({ saving: true })
     try {
       const settings: any = {}
+      const deletePromises: any[] = []
+      const savePromises: any[] = []
+
       for (const [key, value] of Object.entries(this.data.budgetSettings)) {
         if (value && parseFloat(value as string) > 0) {
           settings[key] = parseFloat(value as string)
+        } else {
+          deletePromises.push(
+            wx.cloud.callFunction({
+              name: 'budget_manage',
+              data: { action: 'delete', data: { categoryId: key } },
+            })
+          )
         }
       }
 
-      // 保存到云端
-      const savePromises = []
       for (const [categoryId, amount] of Object.entries(settings)) {
         const category = this.data.categories.find((c: any) => c._id === categoryId || c.id === categoryId)
         savePromises.push(
@@ -95,9 +103,12 @@ Page({
         )
       }
 
-      await Promise.all(savePromises)
+      const results = await Promise.allSettled([...deletePromises, ...savePromises])
+      const failures = results.filter(r => r.status === 'rejected')
+      if (failures.length > 0) {
+        console.error('部分预算操作失败', failures)
+      }
 
-      // 同时保留本地缓存用于快速读取
       wx.setStorageSync('budget_settings', settings)
       wx.setStorageSync('budget_alert_enabled', this.data.enableBudgetAlert)
 

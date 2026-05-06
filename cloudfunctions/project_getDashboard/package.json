@@ -1,0 +1,9 @@
+{
+  "name": "project_getDashboard",
+  "version": "1.0.0",
+  "description": "获取项目仪表盘数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

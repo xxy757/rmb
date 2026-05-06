@@ -19,6 +19,30 @@ Page({
     submitting: false,
   },
 
+  _recordManager: null as any,
+
+  getRecordManager() {
+    if (!this._recordManager) {
+      this._recordManager = wx.getRecordRecognitionManager()
+      this._recordManager.onStart(() => {
+        this.setData({ isRecording: true })
+      })
+      this._recordManager.onStop((res: any) => {
+        this.setData({ isRecording: false })
+        if (res.result) {
+          this.setData({ inputText: res.result })
+          this.onParse()
+        }
+      })
+      this._recordManager.onError((err: any) => {
+        this.setData({ isRecording: false })
+        console.error('语音识别错误', err)
+        wx.showToast({ title: '语音识别失败', icon: 'none' })
+      })
+    }
+    return this._recordManager
+  },
+
   onLoad() {
     const today = formatDate(new Date())
     this.setData({ selectedDate: today })
@@ -86,31 +110,12 @@ Page({
   },
 
   onStartRecord() {
-    const manager = wx.getRecordRecognitionManager()
-
-    manager.onStart(() => {
-      this.setData({ isRecording: true })
-    })
-
-    manager.onStop((res: any) => {
-      this.setData({ isRecording: false })
-      if (res.result) {
-        this.setData({ inputText: res.result })
-        this.onParse()
-      }
-    })
-
-    manager.onError((err: any) => {
-      this.setData({ isRecording: false })
-      console.error('语音识别错误', err)
-      wx.showToast({ title: '语音识别失败', icon: 'none' })
-    })
-
+    const manager = this.getRecordManager()
     manager.start({ lang: 'zh_CN' })
   },
 
   onStopRecord() {
-    const manager = wx.getRecordRecognitionManager()
+    const manager = this.getRecordManager()
     manager.stop()
   },
 
@@ -119,7 +124,7 @@ Page({
   },
 
   onAmountChange(e: any) {
-    this.setData({ amount: e.detail.value })
+    this.setData({ amount: parseFloat(e.detail.value) || 0 })
   },
 
   onDateChange(e: any) {

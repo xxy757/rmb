@@ -17,6 +17,7 @@
     <view class="format-options flex-row">
       <text class="format-btn {{exportFormat === 'csv' ? 'format-active' : ''}}" bindtap="onFormatChange" data-value="csv">CSV</text>
       <text class="format-btn {{exportFormat === 'json' ? 'format-active' : ''}}" bindtap="onFormatChange" data-value="json">JSON</text>
+      <text class="format-btn {{exportFormat === 'excel' ? 'format-active' : ''}}" bindtap="onFormatChange" data-value="excel">Excel</text>
     </view>
   </view>
 

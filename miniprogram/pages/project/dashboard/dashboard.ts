@@ -21,19 +21,21 @@ Page({
     this.setData({ loading: true })
     try {
       const result = await wx.cloud.callFunction({
-        name: 'project_generateInvoice',
+        name: 'project_getDashboard',
         data: {
           projectId: this.data.projectId,
-          action: 'dashboard',
-          startDate: '',
-          endDate: '',
         },
       })
       const res = result.result as any
       if (res.code === 0) {
+        const stats = res.data.stats
+        if (stats) {
+          stats.budgetProgressWidth = Math.min(stats.budgetPercent || 0, 100)
+          stats.isOverBudget = (stats.budgetPercent || 0) > 100
+        }
         this.setData({
           project: res.data.project,
-          stats: res.data.stats,
+          stats,
           recentRecords: res.data.recentRecords || [],
         })
       }

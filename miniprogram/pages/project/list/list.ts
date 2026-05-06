@@ -90,7 +90,13 @@ Page({
         startDate: new Date().toISOString().split('T')[0],
       }
       if (this.data.newProjectBudget) {
-        data.totalBudget = parseFloat(this.data.newProjectBudget)
+        const budget = parseFloat(this.data.newProjectBudget)
+        if (isNaN(budget) || budget < 0) {
+          wx.showToast({ title: '预算金额无效', icon: 'none' })
+          this.setData({ creating: false })
+          return
+        }
+        data.totalBudget = budget
       }
 
       const result = await wx.cloud.callFunction({

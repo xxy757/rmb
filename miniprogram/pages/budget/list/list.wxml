@@ -12,11 +12,11 @@
       </view>
       <view class="summary-item">
         <text class="summary-label text-hint">剩余</text>
-        <text class="summary-value text-income">¥{{totalBudget - totalSpent}}</text>
+        <text class="summary-value {{isOverBudget ? 'text-expense' : 'text-income'}}">¥{{totalRemain}}</text>
       </view>
     </view>
     <view class="progress-bar">
-      <view class="progress-fill {{totalSpent > totalBudget ? 'over-budget' : ''}}" style="width: {{totalBudget > 0 ? (totalSpent / totalBudget * 100) : 0}}%"></view>
+      <view class="progress-fill {{isOverBudget ? 'over-budget' : ''}}" style="width: {{totalPercent}}%"></view>
     </view>
   </view>
 
@@ -30,10 +30,10 @@
   <view wx:for="{{budgets}}" wx:key="categoryId" class="budget-item card" bindtap="goToSetting" data-id="{{item.categoryId}}">
     <view class="flex-between">
       <text class="category-name">{{item.categoryName}}</text>
-      <text class="budget-amounts text-secondary">¥{{item.spent}} / ¥{{item.budget}}</text>
+      <text class="budget-amounts text-secondary">¥{{item.spentFormatted}} / ¥{{item.budgetFormatted}}</text>
     </view>
     <view class="progress-bar">
-      <view class="progress-fill {{item.spent > item.budget ? 'over-budget' : ''}}" style="width: {{item.budget > 0 ? (item.spent / item.budget * 100) : 0}}%"></view>
+      <view class="progress-fill {{item.isOver ? 'over-budget' : ''}}" style="width: {{item.progressWidth}}%"></view>
     </view>
     <view class="flex-between">
       <text class="text-hint">{{item.percentText}}%</text>

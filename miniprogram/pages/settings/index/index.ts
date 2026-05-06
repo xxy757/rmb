@@ -26,11 +26,22 @@ Page({
   async onClearCache() {
     const res = await wx.showModal({
       title: '清除缓存',
-      content: '确定要清除所有本地缓存吗？',
+      content: '将清除本地缓存数据（不影响登录信息和账本设置）',
     })
     if (!res.confirm) return
     try {
+      const protectedKeys = ['userInfo', 'bookMode', 'budget_settings', 'budget_alert_enabled']
+      const protectedValues: Record<string, any> = {}
+      protectedKeys.forEach(key => {
+        try {
+          const val = wx.getStorageSync(key)
+          if (val) protectedValues[key] = val
+        } catch (e) {}
+      })
       wx.clearStorageSync()
+      for (const [key, value] of Object.entries(protectedValues)) {
+        wx.setStorageSync(key, value)
+      }
       wx.showToast({ title: '已清除', icon: 'success' })
     } catch (e) {
       wx.showToast({ title: '清除失败', icon: 'none' })

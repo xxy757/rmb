@@ -10,10 +10,12 @@
         <view class="filter-tab {{filterType === 'expense' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="expense">支出</view>
         <view class="filter-tab {{filterType === 'income' ? 'filter-active' : ''}}" bindtap="setFilter" data-type="income">收入</view>
       </view>
-      <view class="month-selector" bindtap="showMonthPicker">
-        <text class="month-text">{{displayMonth}}</text>
-        <text class="month-arrow">▼</text>
-      </view>
+      <picker mode="date" fields="month" value="{{currentMonth}}" start="2020-01" end="2030-12" bindchange="onMonthChange">
+        <view class="month-selector">
+          <text class="month-text">{{displayMonth}}</text>
+          <text class="month-arrow">▼</text>
+        </view>
+      </picker>
     </view>
 
     <view class="month-summary">
@@ -61,6 +63,4 @@
   </view>
 
   <loading visible="{{loading}}" text="加载中..."></loading>
-
-  <picker mode="date" fields="month" value="{{currentMonth}}" start="2020-01" end="2030-12" bindchange="onMonthChange" id="monthPicker"></picker>
 </view>

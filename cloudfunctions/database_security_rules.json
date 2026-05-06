@@ -25,7 +25,7 @@
   },
   "project_books": {
     "read": "auth.openid in doc.members.userId",
-    "write": "auth.openid == doc.ownerId"
+    "write": "auth.openid == doc.creatorId"
   },
   "project_records": {
     "read": "auth.openid in get('database.project_books.' + doc.projectId + '.members').userId",

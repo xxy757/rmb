@@ -103,14 +103,13 @@ Page({
   },
 
   async clearAllRecords(): Promise<void> {
-    try {
-      await wx.cloud.callFunction({
-        name: 'record_clearAll',
-        data: {},
-      })
-    } catch (e) {
-      console.error('清空记录失败', e)
-      // 不清空也能继续恢复
+    const result = await wx.cloud.callFunction({
+      name: 'record_clearAll',
+      data: {},
+    })
+    const res = result.result as any
+    if (!res || res.code !== 0) {
+      throw new Error('清空记录失败')
     }
   },
 

@@ -16,6 +16,19 @@ const CATEGORY_KEYWORDS = {
   'transfer': ['转账', '红包', '还款', '借款'],
 }
 
+const CATEGORY_NAMES = {
+  'food': '餐饮',
+  'transport': '交通',
+  'shopping': '购物',
+  'housing': '住房',
+  'entertainment': '娱乐',
+  'medical': '医疗',
+  'education': '教育',
+  'salary': '工资',
+  'investment': '投资',
+  'transfer': '转账',
+}
+
 // 日期关键词映射
 const DATE_KEYWORDS = {
   '今天': 0,
@@ -62,7 +75,7 @@ function parseCategory(text) {
   for (const [categoryId, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
     for (const kw of keywords) {
       if (text.includes(kw)) {
-        return { categoryId, categoryName: keywords[0] }
+        return { categoryId, categoryName: CATEGORY_NAMES[categoryId] || keywords[0] }
       }
     }
   }

@@ -72,9 +72,17 @@ exports.main = async (event, context) => {
     }
 
     const categoryBreakdown = Object.values(categoryMap).sort((a, b) => b.amount - a.amount)
-    const total = totalIncome + totalExpense
-    categoryBreakdown.forEach(cat => {
-      cat.percentage = total > 0 ? Math.round((cat.amount / total) * 10000) / 100 : 0
+
+    const expenseCategories = categoryBreakdown.filter(c => c.type === 'expense')
+    const expenseTotal = expenseCategories.reduce((sum, c) => sum + c.amount, 0)
+    expenseCategories.forEach(cat => {
+      cat.percentage = expenseTotal > 0 ? Math.round((cat.amount / expenseTotal) * 10000) / 100 : 0
+    })
+
+    const incomeCategories = categoryBreakdown.filter(c => c.type === 'income')
+    const incomeTotal = incomeCategories.reduce((sum, c) => sum + c.amount, 0)
+    incomeCategories.forEach(cat => {
+      cat.percentage = incomeTotal > 0 ? Math.round((cat.amount / incomeTotal) * 10000) / 100 : 0
     })
 
     const dailyBreakdown = Object.values(dailyMap).sort((a, b) => a.date.localeCompare(b.date))
@@ -86,6 +94,7 @@ exports.main = async (event, context) => {
         totalIncome: Math.round(totalIncome * 100) / 100,
         totalExpense: Math.round(totalExpense * 100) / 100,
         balance: Math.round((totalIncome - totalExpense) * 100) / 100,
+        recordCount: allRecords.length,
         categoryBreakdown,
         dailyBreakdown,
       },

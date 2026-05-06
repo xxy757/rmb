@@ -54,7 +54,7 @@ Page({
   },
 
   onAmountChange(e: any) {
-    this.setData({ amount: e.detail.value })
+    this.setData({ amount: parseFloat(e.detail.value) || 0 })
   },
 
   onCategorySelect(e: any) {

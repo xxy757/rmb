@@ -9,7 +9,10 @@ Page({
   onLoad() {
     const now = new Date()
     const m = now.getMonth() + 1
-    const start = now.getFullYear() + '-' + String(m > 3 ? m - 3 : m + 9).padStart(2, '0') + '-01'
+    let startYear = now.getFullYear()
+    let startMonth = m > 3 ? m - 3 : m + 9
+    if (m <= 3) startYear -= 1
+    const start = startYear + '-' + String(startMonth).padStart(2, '0') + '-01'
     const end = now.getFullYear() + '-' + String(m).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0')
     this.setData({ startDate: start, endDate: end })
   },
@@ -49,7 +52,7 @@ Page({
       }
 
       const fs = wx.getFileSystemManager()
-      const ext = format === 'excel' ? 'xlsx' : format
+      const ext = format === 'excel' ? 'xls' : format
       const filePath = wx.env.USER_DATA_PATH + '/export_' + Date.now() + '.' + ext
       fs.writeFileSync(filePath, content, 'utf8')
       wx.shareFileMessage({
@@ -96,15 +99,27 @@ Page({
   },
 
   generateCSV(records: any[]): string {
+    const escape = (v: string) => {
+      // 防止 CSV 注入：以 = + - @ 开头的值添加单引号前缀
+      let safe = String(v).replace(/\r\n?/g, ' ')
+      if (/^[=+\-@\t]/.test(safe)) {
+        safe = "'" + safe
+      }
+      if (safe.includes(',') || safe.includes('"') || safe.includes('\n')) {
+        return '"' + safe.replace(/"/g, '""') + '"'
+      }
+      return safe
+    }
     const header = '日期,类型,分类,金额,备注\n'
     const rows = records.map((r: any) =>
-      r.date + ',' + r.type + ',' + (r.categoryName || '') + ',' + r.amount + ',' + (r.note || '')
+      escape(r.date || '') + ',' + escape(r.type || '') + ',' + escape(r.categoryName || '') + ',' + (r.amount || 0) + ',' + escape(r.note || '')
     ).join('\n')
     return header + rows
   },
 
   generateExcel(records: any[]): string {
-    // 简化的 Excel XML 格式（SpreadsheetML）
+    const escapeXml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
     const header = '<?xml version="1.0" encoding="UTF-8"?>' +
       '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet">' +
       '<Worksheet ss:Name="Sheet1"><Table>'
@@ -119,11 +134,11 @@ Page({
 
     const dataRows = records.map((r: any) =>
       '<Row>' +
-      `<Cell><Data ss:Type="String">${r.date || ''}</Data></Cell>` +
-      `<Cell><Data ss:Type="String">${r.type || ''}</Data></Cell>` +
-      `<Cell><Data ss:Type="String">${r.categoryName || ''}</Data></Cell>` +
+      `<Cell><Data ss:Type="String">${escapeXml(r.date || '')}</Data></Cell>` +
+      `<Cell><Data ss:Type="String">${escapeXml(r.type || '')}</Data></Cell>` +
+      `<Cell><Data ss:Type="String">${escapeXml(r.categoryName || '')}</Data></Cell>` +
       `<Cell><Data ss:Type="Number">${r.amount || 0}</Data></Cell>` +
-      `<Cell><Data ss:Type="String">${r.note || ''}</Data></Cell>` +
+      `<Cell><Data ss:Type="String">${escapeXml(r.note || '')}</Data></Cell>` +
       '</Row>'
     ).join('')
 

@@ -7,7 +7,7 @@ const VALID_RECORD_TYPES = ['income', 'expense', 'receivable', 'payable']
 
 exports.main = async (event, context) => {
   const { OPENID } = cloud.getWXContext()
-  const { projectId, type, amount, categoryId, isPaid, attachment, date, note } = event
+  const { projectId, type, amount, categoryId, categoryName, isPaid, attachment, date, note } = event
 
   // 参数校验
   if (!projectId) {
@@ -44,6 +44,7 @@ exports.main = async (event, context) => {
       type,
       amount: Math.round(amount * 100) / 100,
       categoryId,
+      categoryName: (categoryName || '').trim().substring(0, 50),
       isPaid: isPaid !== undefined ? !!isPaid : (type === 'income' || type === 'expense'),
       attachment: attachment || '',
       date: date || now.toISOString().split('T')[0],

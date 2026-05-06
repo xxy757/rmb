@@ -1,6 +1,7 @@
 import { formatDate, getRelativeTimeLabel } from '../../../utils/date'
 import { formatAmount } from '../../../utils/number'
 import { resolveCategoryIcon } from '../../../constants/category'
+import { getDefaultShareMessage } from '../../../utils/share'
 
 interface IDayGroup {
   date: string
@@ -107,9 +108,14 @@ Page({
 
   async loadMonthStats() {
     try {
+      const [year, month] = this.data.currentMonth.split('-').map(Number)
+      const lastDay = new Date(year, month, 0).getDate()
+      const startDate = `${year}-${String(month).padStart(2, '0')}-01`
+      const endDate = `${year}-${String(month).padStart(2, '0')}-${lastDay}`
+
       const result = await wx.cloud.callFunction({
         name: 'record_getStats',
-        data: { month: this.data.currentMonth },
+        data: { startDate, endDate },
       })
       const res = result.result as any
       if (res.code === 0) {
@@ -149,6 +155,10 @@ Page({
     }
 
     const grouped = Array.from(groupMap.values()).sort((a, b) => b.date.localeCompare(a.date))
+    grouped.forEach(g => {
+      g.expense = Math.round(g.expense * 100) / 100
+      g.income = Math.round(g.income * 100) / 100
+    })
     this.setData({ groupedRecords: grouped })
   },
 
@@ -171,7 +181,6 @@ Page({
   },
 
   showMonthPicker() {
-    const picker = this.selectComponent('#monthPicker') as any
   },
 
   onMonthChange(e: any) {
@@ -191,5 +200,9 @@ Page({
 
   goToAdd() {
     wx.switchTab({ url: '/pages/record/add/add' })
+  },
+
+  onShareAppMessage() {
+    return getDefaultShareMessage()
   },
 })

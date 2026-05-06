@@ -25,6 +25,6 @@ export const ACCOUNT_KEYWORD_MAP: IAccountKeywordMap[] = [
 ]
 
 export const TYPE_KEYWORD_MAP: ITypeKeywordMap = {
-  expenseKeywords: ['花', '付', '支出', '买了', '买了', '消费', '花费', '给了', '块', '元', '买', '充', '充值', '交', '刷'],
+  expenseKeywords: ['花', '付', '支出', '买了', '消费', '花费', '给了', '块', '元', '买', '充', '充值', '交', '刷'],
   incomeKeywords: ['收入', '赚', '到账', '工资', '入账', '收到', '领了', '退了', '报销'],
 }

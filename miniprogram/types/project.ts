@@ -1,6 +1,6 @@
 import { IMemberRef } from './user'
 
-export type ProjectType = 'renovation' | 'wedding' | 'outsourcing' | 'event' | 'travel' | 'other'
+export type ProjectType = 'travel' | 'renovation' | 'event' | 'daily' | 'other'
 
 export type ProjectStatus = 'active' | 'paused' | 'completed' | 'archived'
 
@@ -16,7 +16,7 @@ export interface IProjectBook {
   endDate?: string
   totalBudget?: number
   status: ProjectStatus
-  ownerId: string
+  creatorId: string
   members: IMemberRef[]
   config: IProjectConfig
   createTime: Date
@@ -48,7 +48,7 @@ export interface IProjectRecord {
   categoryId: string
   categoryName?: string
   isPaid: boolean
-  attachment: string[]
+  attachment: string
   date: string
   note: string
   createTime: Date

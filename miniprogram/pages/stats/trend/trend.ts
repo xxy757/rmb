@@ -234,11 +234,12 @@ Page({
     if (grouped.length < 2) return { text: '0.00%', positive: true }
     const last = grouped[grouped.length - 1].value
     const prev = grouped[grouped.length - 2].value
-    if (prev === 0) return { text: last > 0 ? '+100%' : '0.00%', positive: last <= 0 }
+    if (prev === 0) return { text: last > 0 ? '+100%' : '0.00%', positive: true }
     const change = ((last - prev) / prev) * 100
+    const isIncome = this.data.activeType === 'income'
     return {
       text: `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`,
-      positive: change <= 0,
+      positive: isIncome ? change >= 0 : change <= 0,
     }
   },
 
@@ -301,7 +302,7 @@ Page({
         const avg = values.reduce((s, v) => s + v, 0) / values.length
         const avgY = padding.top + chartH - (avg / maxVal) * chartH
 
-        ctx.strokeStyle = '#FF4D4F'
+        ctx.strokeStyle = this.data.activeType === 'expense' ? '#FF4D4F' : '#52C41A'
         ctx.lineWidth = 1.5
         ctx.setLineDash([6, 3])
         ctx.beginPath()

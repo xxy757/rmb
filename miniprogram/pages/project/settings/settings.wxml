@@ -8,7 +8,7 @@
       </view>
       <view class="form-item flex-between">
         <text class="form-label">项目类型</text>
-        <text class="form-value">{{project.type}}</text>
+        <text class="form-value">{{projectTypeLabel || project.type}}</text>
       </view>
       <view class="form-item flex-between">
         <text class="form-label">创建日期</text>

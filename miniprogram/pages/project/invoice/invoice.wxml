@@ -30,7 +30,10 @@
       <text class="card-title">按分类汇总</text>
       <view wx:for="{{report.categorySummary || []}}" wx:key="categoryId" class="category-row flex-between">
         <text class="text-secondary">{{item.categoryName}}</text>
-        <text class="text-expense">¥{{item.totalAmount}}</text>
+        <view>
+          <text wx:if="{{item.expense > 0}}" class="text-expense">支出 ¥{{item.expense}}</text>
+          <text wx:if="{{item.income > 0}}" class="text-income"> 收入 ¥{{item.income}}</text>
+        </view>
       </view>
     </view>
 
@@ -38,7 +41,10 @@
       <text class="card-title">按日汇总</text>
       <view wx:for="{{report.dailySummary || []}}" wx:key="date" class="daily-row flex-between">
         <text class="text-secondary">{{item.date}}</text>
-        <text class="{{item.income > 0 ? 'text-income' : 'text-expense'}}">¥{{item.income || item.expense}}</text>
+        <view>
+          <text wx:if="{{item.expense > 0}}" class="text-expense">-¥{{item.expense}} </text>
+          <text wx:if="{{item.income > 0}}" class="text-income">+¥{{item.income}}</text>
+        </view>
       </view>
     </view>
 

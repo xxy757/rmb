@@ -2,8 +2,8 @@
   <view wx:if="{{project}}" class="project-header card">
     <view class="flex-between">
       <text class="project-name">{{project.name}}</text>
-      <text class="tag {{project.status === 'active' ? 'tag-income' : 'tag-expense'}}">
-        {{project.status === 'active' ? '进行中' : '已归档'}}
+      <text class="tag {{project.status === 'active' ? 'tag-income' : project.status === 'archived' ? 'tag-expense' : 'tag-warn'}}">
+        {{project.status === 'active' ? '进行中' : project.status === 'archived' ? '已归档' : project.status === 'paused' ? '已暂停' : '已完成'}}
       </text>
     </view>
     <view wx:if="{{project.totalBudget}}" class="budget-section">
@@ -12,7 +12,7 @@
         <text class="text-hint">¥{{stats.totalExpense || 0}} / ¥{{project.totalBudget}}</text>
       </view>
       <view class="progress-bar">
-        <view class="progress-fill" style="width: {{stats.budgetPercent || 0}}%"></view>
+        <view class="progress-fill {{stats.isOverBudget ? 'over-budget' : ''}}" style="width: {{stats.budgetProgressWidth || 0}}%"></view>
       </view>
     </view>
   </view>
@@ -50,7 +50,7 @@
         <text class="record-note text-secondary">{{item.note || ''}}</text>
       </view>
       <text class="record-amount {{item.type === 'expense' ? 'text-expense' : item.type === 'income' ? 'text-income' : ''}}">
-        {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+        {{item.type === 'expense' ? '-' : item.type === 'income' ? '+' : ''}}¥{{item.amount}}
       </text>
     </view>
     <view class="record-footer flex-between">

@@ -23,13 +23,11 @@ exports.main = async (event, context) => {
   try {
     const { data: project } = await db.collection('project_books').doc(projectId).get()
 
-    // 验证成员身份
     const isMember = project.members && project.members.some(m => m.userId === OPENID)
     if (!isMember) {
       return { code: 2001, message: '你不是该项目成员', data: null, timestamp: Date.now() }
     }
 
-    // 查询日期范围内的记录
     const MAX_LIMIT = 100
     let allRecords = []
     let offset = 0
@@ -50,7 +48,6 @@ exports.main = async (event, context) => {
       offset += MAX_LIMIT
     }
 
-    // 汇总数据
     let totalIncome = 0
     let totalExpense = 0
     let totalReceivable = 0
@@ -59,47 +56,30 @@ exports.main = async (event, context) => {
     const dailySummary = {}
 
     allRecords.forEach(record => {
-      const { type, amount, categoryId, date } = record
+      const { type, amount, categoryId, categoryName, date } = record
 
       switch (type) {
-        case 'income':
-          totalIncome += amount
-          break
-        case 'expense':
-          totalExpense += amount
-          break
-        case 'receivable':
-          totalReceivable += amount
-          break
-        case 'payable':
-          totalPayable += amount
-          break
+        case 'income': totalIncome += amount; break
+        case 'expense': totalExpense += amount; break
+        case 'receivable': totalReceivable += amount; break
+        case 'payable': totalPayable += amount; break
       }
 
-      // 按分类汇总
       if (!categorySummary[categoryId]) {
-        categorySummary[categoryId] = { categoryId, expense: 0, income: 0, count: 0 }
+        categorySummary[categoryId] = { categoryId, categoryName: categoryName || '', expense: 0, income: 0, count: 0 }
       }
       categorySummary[categoryId].count++
-      if (type === 'expense') {
-        categorySummary[categoryId].expense += amount
-      } else if (type === 'income') {
-        categorySummary[categoryId].income += amount
-      }
+      if (type === 'expense') categorySummary[categoryId].expense += amount
+      else if (type === 'income') categorySummary[categoryId].income += amount
 
-      // 按日汇总
       if (!dailySummary[date]) {
         dailySummary[date] = { date, expense: 0, income: 0, count: 0 }
       }
       dailySummary[date].count++
-      if (type === 'expense') {
-        dailySummary[date].expense += amount
-      } else if (type === 'income') {
-        dailySummary[date].income += amount
-      }
+      if (type === 'expense') dailySummary[date].expense += amount
+      else if (type === 'income') dailySummary[date].income += amount
     })
 
-    // 四舍五入
     const round = v => Math.round(v * 100) / 100
 
     return {

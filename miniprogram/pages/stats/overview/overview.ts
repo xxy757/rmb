@@ -1,5 +1,6 @@
 import { formatDate } from '../../../utils/date'
 import { formatAmount } from '../../../utils/number'
+import { getDefaultShareMessage } from '../../../utils/share'
 
 Page({
   data: {
@@ -52,11 +53,13 @@ Page({
 
   nextMonth() {
     let { currentYear, currentMonth } = this.data
+    const now = new Date()
     currentMonth++
     if (currentMonth > 12) {
       currentMonth = 1
       currentYear++
     }
+    if (currentYear > now.getFullYear() || (currentYear === now.getFullYear() && currentMonth > now.getMonth() + 1)) return
     this.setData({ currentYear, currentMonth })
     this.updateDisplayMonth()
     this.loadStats()
@@ -209,6 +212,8 @@ Page({
         const radius = Math.min(centerX, centerY) - 10
         const total = categories.reduce((sum: number, c: any) => sum + c.amount, 0)
 
+        if (total <= 0) return
+
         ctx.clearRect(0, 0, width, height)
 
         let startAngle = -Math.PI / 2
@@ -251,5 +256,9 @@ Page({
 
   goCategory() {
     wx.navigateTo({ url: '/pages/stats/category/category' })
+  },
+
+  onShareAppMessage() {
+    return getDefaultShareMessage()
   },
 })

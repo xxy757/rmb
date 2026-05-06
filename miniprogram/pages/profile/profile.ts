@@ -1,3 +1,5 @@
+import { getDefaultShareMessage } from '../../utils/share'
+
 const app = getApp<IAppOption>()
 
 Page({
@@ -102,5 +104,9 @@ Page({
         }
       },
     })
+  },
+
+  onShareAppMessage() {
+    return getDefaultShareMessage()
   },
 })

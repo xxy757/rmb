@@ -73,6 +73,13 @@ export function resolveCategoryIcon(icon: string): string {
 }
 
 export const PROJECT_TYPE_TEMPLATES: Record<string, ICategoryConfig[]> = {
+  travel: [
+    { id: 'transport', name: '交通', icon: 'transport', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
+    { id: 'food', name: '餐饮', icon: 'food', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
+    { id: 'housing', name: '住宿', icon: 'housing', type: 'expense', scope: 'project', isDefault: true, sortOrder: 3 },
+    { id: 'shopping', name: '购物', icon: 'shopping', type: 'expense', scope: 'project', isDefault: true, sortOrder: 4 },
+    { id: 'travel_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
+  ],
   renovation: [
     { id: 'materials', name: '材料费', icon: 'materials', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
     { id: 'labor', name: '人工费', icon: 'labor', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
@@ -80,17 +87,20 @@ export const PROJECT_TYPE_TEMPLATES: Record<string, ICategoryConfig[]> = {
     { id: 'furniture', name: '家具家电', icon: 'furniture', type: 'expense', scope: 'project', isDefault: true, sortOrder: 4 },
     { id: 'renovation_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
   ],
-  wedding: [
+  event: [
     { id: 'venue', name: '场地', icon: 'venue', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
-    { id: 'photo', name: '婚纱摄影', icon: 'photo', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
-    { id: 'dress', name: '婚庆礼服', icon: 'dress', type: 'expense', scope: 'project', isDefault: true, sortOrder: 3 },
-    { id: 'banquet', name: '婚宴', icon: 'banquet', type: 'expense', scope: 'project', isDefault: true, sortOrder: 4 },
-    { id: 'wedding_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
+    { id: 'food', name: '餐饮', icon: 'food', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
+    { id: 'photo', name: '摄影', icon: 'photo', type: 'expense', scope: 'project', isDefault: true, sortOrder: 3 },
+    { id: 'event_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
   ],
-  outsourcing: [
-    { id: 'dev_cost', name: '开发成本', icon: 'dev', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
-    { id: 'server_cost', name: '服务器费用', icon: 'server', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
-    { id: 'outsource_income', name: '项目收入', icon: 'income', type: 'income', scope: 'project', isDefault: true, sortOrder: 1 },
-    { id: 'outsource_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
+  daily: [
+    { id: 'food', name: '餐饮', icon: 'food', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
+    { id: 'transport', name: '交通', icon: 'transport', type: 'expense', scope: 'project', isDefault: true, sortOrder: 2 },
+    { id: 'shopping', name: '购物', icon: 'shopping', type: 'expense', scope: 'project', isDefault: true, sortOrder: 3 },
+    { id: 'daily_other', name: '其他费用', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 99 },
+  ],
+  other: [
+    { id: 'other_expense', name: '支出', icon: 'other', type: 'expense', scope: 'project', isDefault: true, sortOrder: 1 },
+    { id: 'other_income', name: '收入', icon: 'income', type: 'income', scope: 'project', isDefault: true, sortOrder: 2 },
   ],
 }

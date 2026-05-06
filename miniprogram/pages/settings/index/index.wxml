@@ -1,9 +1,9 @@
 <view class="settings-index-page">
   <view class="user-card card" wx:if="{{userInfo}}">
     <view class="flex-row">
-      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <image class="user-avatar" src="{{userInfo.avatar || userInfo.avatarUrl}}" mode="aspectFill"></image>
       <view class="user-info flex-1">
-        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-name">{{userInfo.nickname || userInfo.nickName}}</text>
         <text class="text-hint">已登录</text>
       </view>
     </view>

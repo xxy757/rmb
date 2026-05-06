@@ -32,10 +32,20 @@ async function listBudgets(userId) {
   const now = new Date()
   const yearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 
-  // 获取用户预算设置
-  const { data: budgets } = await db.collection('budgets')
-    .where({ userId })
-    .get()
+  const MAX_LIMIT = 100
+  let allBudgets = []
+  let offset = 0
+
+  while (true) {
+    const { data } = await db.collection('budgets')
+      .where({ userId })
+      .skip(offset)
+      .limit(MAX_LIMIT)
+      .get()
+    allBudgets = allBudgets.concat(data)
+    if (data.length < MAX_LIMIT) break
+    offset += MAX_LIMIT
+  }
 
   // 获取本月实际支出（按分类汇总）
   const startDate = `${yearMonth}-01`
@@ -45,7 +55,7 @@ async function listBudgets(userId) {
   const allRecords = []
   let batch = 0
   let hasMore = true
-  const MAX_LIMIT = 100
+  const RECORD_LIMIT = 100
 
   while (hasMore) {
     const { data } = await db.collection('personal_records')
@@ -71,7 +81,7 @@ async function listBudgets(userId) {
   }
 
   // 合并预算和实际支出
-  const result = budgets.map(b => ({
+  const result = allBudgets.map(b => ({
     categoryId: b.categoryId,
     categoryName: b.categoryName,
     categoryIcon: b.categoryIcon,
@@ -80,21 +90,23 @@ async function listBudgets(userId) {
     yearMonth,
   }))
 
-  // 添加有支出但无预算的分类
-  for (const [catId, spent] of Object.entries(spentMap)) {
-    if (!budgets.find(b => b.categoryId === catId)) {
-      // 获取分类信息
-      const { data: catData } = await db.collection('categories')
-        .where({ _id: catId })
-        .limit(1)
-        .get()
-      const cat = catData[0] || {}
+  // 添加有支出但无预算的分类（批量查询避免 N+1）
+  const missingCatIds = Object.keys(spentMap).filter(catId => !allBudgets.find(b => b.categoryId === catId))
+  if (missingCatIds.length > 0) {
+    const { data: catData } = await db.collection('categories')
+      .where({ _id: _.in(missingCatIds) })
+      .limit(100)
+      .get()
+    const catMap = {}
+    catData.forEach(c => { catMap[c._id] = c })
+    for (const catId of missingCatIds) {
+      const cat = catMap[catId] || {}
       result.push({
         categoryId: catId,
         categoryName: cat.name || cat.categoryName || '未知分类',
         categoryIcon: cat.icon || '',
         budget: 0,
-        spent: spent,
+        spent: spentMap[catId] || 0,
         yearMonth,
       })
     }

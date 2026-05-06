@@ -1,6 +1,7 @@
 import { formatDate } from '../../utils/date'
 import { formatAmount } from '../../utils/number'
 import { resolveCategoryIcon } from '../../constants/category'
+import { getDefaultShareMessage } from '../../utils/share'
 
 const app = getApp<IAppOption>()
 
@@ -199,5 +200,9 @@ Page({
   goToDetail(e: any) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({ url: `/pages/record/detail/detail?id=${id}` })
+  },
+
+  onShareAppMessage() {
+    return getDefaultShareMessage()
   },
 })

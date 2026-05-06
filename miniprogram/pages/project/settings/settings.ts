@@ -18,14 +18,19 @@ Page({
     this.setData({ loading: true })
     try {
       const result = await wx.cloud.callFunction({
-        name: 'project_generateInvoice',
-        data: { projectId: this.data.projectId, action: 'info' },
+        name: 'project_getInfo',
+        data: { projectId: this.data.projectId },
       })
       const res = result.result as any
       if (res.code === 0 && res.data.project) {
+        const project = res.data.project
+        const typeLabels: Record<string, string> = {
+          travel: '旅行', renovation: '装修', event: '活动', daily: '日常', other: '其他',
+        }
         this.setData({
-          project: res.data.project,
-          projectName: res.data.project.name,
+          project,
+          projectName: project.name,
+          projectTypeLabel: typeLabels[project.type] || project.type,
         })
       }
     } catch (e) {
@@ -43,9 +48,8 @@ Page({
     this.setData({ saving: true })
     try {
       const result = await wx.cloud.callFunction({
-        name: 'project_updateRecord',
+        name: 'project_updateName',
         data: {
-          action: 'updateProject',
           projectId: this.data.projectId,
           name: this.data.projectName,
         },
