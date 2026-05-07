@@ -2,9 +2,9 @@ page {
   --primary-color: #007aff;
   --primary-light: #4D9FFF;
   --primary-dark: #0062CC;
-  --success-color: #52C41A;
+  --success-color: #34c759;
   --warning-color: #FAAD14;
-  --danger-color: #FF4D4F;
+  --danger-color: #ff3b30;
   --text-primary: #333333;
   --text-secondary: #666666;
   --text-hint: #999999;
@@ -31,8 +31,8 @@ page {
   --spacing-md: 24rpx;
   --spacing-lg: 32rpx;
   --spacing-xl: 48rpx;
-  --income-color: #52C41A;
-  --expense-color: #FF4D4F;
+  --income-color: #34c759;
+  --expense-color: #ff3b30;
   --tabbar-height: 100rpx;
   --navbar-height: 88rpx;
   --statusbar-height: env(safe-area-inset-top);

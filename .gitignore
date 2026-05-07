@@ -1,1 +1,5 @@
 node_modules
+.claude/
+.trae/
+coverage/
+debug.log

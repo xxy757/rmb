@@ -38,7 +38,7 @@ Page({
           // 已有完整信息，直接登录
           app.globalData.userInfo = userData
           wx.setStorageSync('userInfo', userData)
-          wx.switchTab({ url: '/pages/index/index' })
+          wx.switchTab({ url: '/pages/record/add/add' })
         }
       } else {
         wx.showToast({ title: res.message || '登录失败', icon: 'none' })
@@ -99,7 +99,7 @@ Page({
         const userData = { ...tempUserData, nickname: nickname.trim(), avatar: finalAvatarUrl }
         app.globalData.userInfo = userData
         wx.setStorageSync('userInfo', userData)
-        wx.switchTab({ url: '/pages/index/index' })
+        wx.switchTab({ url: '/pages/record/add/add' })
       } else {
         wx.showToast({ title: res.message || '保存失败', icon: 'none' })
         this.setData({ loading: false })
@@ -116,6 +116,6 @@ Page({
     const { tempUserData } = this.data
     app.globalData.userInfo = tempUserData
     wx.setStorageSync('userInfo', tempUserData)
-    wx.switchTab({ url: '/pages/index/index' })
+    wx.switchTab({ url: '/pages/record/add/add' })
   },
 })

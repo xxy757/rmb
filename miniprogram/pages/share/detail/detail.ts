@@ -112,11 +112,13 @@ Page({
       return {
         title: '邀请你一起记账',
         path: '/pages/share/list/list',
+        imageUrl: '/assets/share-cover.png',
       }
     }
     return {
       title: `邀请你加入「${book.name}」一起记账`,
       path: `/pages/share/list/list?inviteCode=${book.inviteCode}`,
+      imageUrl: '/assets/share-cover.png',
     }
   },
 })

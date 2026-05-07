@@ -45,6 +45,15 @@ exports.main = async (event, context) => {
     let totalExpense = 0
     const categoryMap = {}
     const dailyMap = {}
+    const accountMap = {}
+
+    const ACCOUNT_LABELS = {
+      wechat: '微信',
+      alipay: '支付宝',
+      cash: '现金',
+      bank_card: '银行卡',
+      other: '其他',
+    }
 
     for (const record of allRecords) {
       const amt = record.amount || 0
@@ -69,6 +78,19 @@ exports.main = async (event, context) => {
       }
       if (record.type === 'income') dailyMap[record.date].income += amt
       else dailyMap[record.date].expense += amt
+
+      // 按支付方式聚合
+      const accountKey = record.account || 'cash'
+      if (!accountMap[accountKey]) {
+        accountMap[accountKey] = {
+          account: accountKey,
+          accountLabel: ACCOUNT_LABELS[accountKey] || accountKey,
+          amount: 0,
+          count: 0,
+        }
+      }
+      accountMap[accountKey].amount += amt
+      accountMap[accountKey].count += 1
     }
 
     const categoryBreakdown = Object.values(categoryMap).sort((a, b) => b.amount - a.amount)
@@ -87,6 +109,13 @@ exports.main = async (event, context) => {
 
     const dailyBreakdown = Object.values(dailyMap).sort((a, b) => a.date.localeCompare(b.date))
 
+    const accountBreakdown = Object.values(accountMap).sort((a, b) => b.amount - a.amount)
+    const totalAll = totalIncome + totalExpense
+    accountBreakdown.forEach(acc => {
+      acc.amount = Math.round(acc.amount * 100) / 100
+      acc.percentage = totalAll > 0 ? Math.round((acc.amount / totalAll) * 10000) / 100 : 0
+    })
+
     return {
       code: 0,
       message: 'success',
@@ -97,6 +126,7 @@ exports.main = async (event, context) => {
         recordCount: allRecords.length,
         categoryBreakdown,
         dailyBreakdown,
+        accountBreakdown,
       },
       timestamp: Date.now(),
     }

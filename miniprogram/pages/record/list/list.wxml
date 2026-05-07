@@ -1,4 +1,13 @@
 <view class="bill-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-header">
+    <text class="page-title">家庭账本</text>
+    <view class="family-badge">
+      <text class="badge-icon">{{badgeIcon}}</text>
+      <text class="family-badge-text">{{familyBadgeText}}</text>
+    </view>
+  </view>
+
   <view class="card bill-main-card">
     <view class="section-header">
       <text class="section-title">📋 全部流水账单</text>

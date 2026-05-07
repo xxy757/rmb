@@ -1,8 +1,8 @@
 {
   "pages": [
+    "pages/record/add/add",
     "pages/index/index",
     "pages/login/login",
-    "pages/record/add/add",
     "pages/record/edit/edit",
     "pages/record/list/list",
     "pages/record/detail/detail",
@@ -35,22 +35,16 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarBackgroundColor": "#007aff",
     "navigationBarTitleText": "记账本",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
     "color": "#8e8e93",
-    "selectedColor": "#4A90D9",
+    "selectedColor": "#007aff",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
     "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "首页",
-        "iconPath": "assets/icons/home.png",
-        "selectedIconPath": "assets/icons/home-active.png"
-      },
       {
         "pagePath": "pages/record/add/add",
         "text": "记账",

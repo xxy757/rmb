@@ -1,4 +1,7 @@
 {
-  "usingComponents": {},
-  "navigationBarTitleText": "记一笔"
+  "usingComponents": {
+    "loading": "/components/loading/loading"
+  },
+  "navigationStyle": "custom",
+  "disableScroll": true
 }

@@ -2,5 +2,5 @@
   "usingComponents": {
     "loading": "/components/loading/loading"
   },
-  "navigationBarTitleText": "统计"
+  "navigationStyle": "custom"
 }

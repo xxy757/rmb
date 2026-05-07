@@ -5,12 +5,15 @@ const app = getApp<IAppOption>()
 Page({
   data: {
     userInfo: null as any,
+    familyBadgeText: '个人账本',
+    badgeIcon: '🙋',
     currentMode: 'single',
     members: [] as { name: string; role: string }[],
     shareBooks: [] as any[],
   },
 
   onShow() {
+    this.updateBadge()
     let info = app.globalData.userInfo
     if (!info) {
       try {
@@ -64,6 +67,35 @@ Page({
     return [
       { name: nickname, role: '个人模式' },
     ]
+  },
+
+  async updateBadge() {
+    const mode = wx.getStorageSync('bookMode') || 'single'
+    let badgeText = '个人账本'
+    let badgeIcon = '🙋'
+
+    if (mode !== 'single') {
+      try {
+        const result = await wx.cloud.callFunction({
+          name: 'share_getStatistics',
+          data: { action: 'listBooks' },
+        })
+        const res = result.result as any
+        if (res.code === 0 && res.data && res.data.length > 0) {
+          const firstBook = res.data[0]
+          if (firstBook && firstBook.members) {
+            const memberCount = firstBook.members.length
+            badgeText = `${memberCount}人${mode === 'family' ? '家庭' : '共享'}`
+            badgeIcon = mode === 'family' ? '👨‍👩‍👧' : '💑'
+          }
+        }
+      } catch (e) {
+        badgeText = mode === 'family' ? '家庭模式' : '情侣模式'
+        badgeIcon = mode === 'family' ? '👨‍👩‍👧' : '💑'
+      }
+    }
+
+    this.setData({ familyBadgeText: badgeText, badgeIcon })
   },
 
   goLogin() {

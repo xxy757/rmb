@@ -41,11 +41,11 @@
       <canvas type="2d" id="trendCanvas" class="trend-canvas" bindtouchstart="onChartTouch"></canvas>
       <view class="chart-legend">
         <view class="legend-item">
-          <view class="legend-dot" style="background: #4A90D9"></view>
+          <view class="legend-dot" style="background: #007aff"></view>
           <text class="legend-text">{{activeType === 'expense' ? '支出' : '收入'}}</text>
         </view>
         <view class="legend-item">
-          <view class="legend-dot legend-dot-line" style="background: #FF4D4F"></view>
+          <view class="legend-dot legend-dot-line" style="background: #ff3b30"></view>
           <text class="legend-text">均线</text>
         </view>
       </view>
@@ -64,7 +64,7 @@
       <text class="detail-col detail-col-amount {{activeType === 'expense' ? 'text-expense' : 'text-income'}}">¥{{item.amount}}</text>
       <view class="detail-col detail-col-bar">
         <view class="bar-bg">
-          <view class="bar-fill" style="width: {{item.percent}}%; background: {{activeType === 'expense' ? '#FF4D4F' : '#52C41A'}}"></view>
+          <view class="bar-fill" style="width: {{item.percent}}%; background: {{activeType === 'expense' ? '#ff3b30' : '#34c759'}}"></view>
         </view>
       </view>
     </view>

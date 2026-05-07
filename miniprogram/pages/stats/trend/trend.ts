@@ -286,7 +286,7 @@ Page({
           const y = padding.top + chartH - barH
 
           const gradient = ctx.createLinearGradient(x, y, x, padding.top + chartH)
-          gradient.addColorStop(0, this.data.activeType === 'expense' ? '#FF4D4F' : '#52C41A')
+          gradient.addColorStop(0, this.data.activeType === 'expense' ? '#ff3b30' : '#34c759')
           gradient.addColorStop(1, this.data.activeType === 'expense' ? 'rgba(255,77,79,0.2)' : 'rgba(82,196,26,0.2)')
           ctx.fillStyle = gradient
           ctx.beginPath()
@@ -302,7 +302,7 @@ Page({
         const avg = values.reduce((s, v) => s + v, 0) / values.length
         const avgY = padding.top + chartH - (avg / maxVal) * chartH
 
-        ctx.strokeStyle = this.data.activeType === 'expense' ? '#FF4D4F' : '#52C41A'
+        ctx.strokeStyle = this.data.activeType === 'expense' ? '#ff3b30' : '#34c759'
         ctx.lineWidth = 1.5
         ctx.setLineDash([6, 3])
         ctx.beginPath()

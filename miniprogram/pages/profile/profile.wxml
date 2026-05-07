@@ -1,4 +1,13 @@
 <view class="profile-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-header">
+    <text class="page-title">家庭账本</text>
+    <view class="family-badge">
+      <text class="badge-icon">{{badgeIcon}}</text>
+      <text class="family-badge-text">{{familyBadgeText}}</text>
+    </view>
+  </view>
+
   <view class="card" wx:if="{{userInfo}}">
     <view class="profile-header">
       <image class="avatar" src="{{userInfo.avatar || '/assets/icons/user.png'}}" mode="aspectFill"></image>

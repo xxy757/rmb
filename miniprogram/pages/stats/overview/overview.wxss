@@ -5,11 +5,45 @@
   padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 40rpx);
 }
 
+/* 自定义导航栏 */
+.nav-header {
+  padding: calc(env(safe-area-inset-top) + 20rpx) 0 12rpx;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.page-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1c1c1e;
+  letter-spacing: -0.6rpx;
+}
+
+.family-badge {
+  background-color: #e9e9ef;
+  padding: 12rpx 24rpx;
+  border-radius: 60rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.badge-icon {
+  font-size: 22rpx;
+}
+
+.family-badge-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #3a3a44;
+}
+
 .card {
   background-color: #ffffff;
   border-radius: 32rpx;
   box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04), 0 0 0 1rpx rgba(0, 0, 0, 0.02);
-  margin-bottom: 32rpx;
   overflow: hidden;
 }
 
@@ -29,11 +63,6 @@
   font-size: 34rpx;
   font-weight: 600;
   color: #1c1c1e;
-}
-
-.section-month {
-  font-size: 26rpx;
-  color: #8e8e93;
 }
 
 .stats-logo-badge {
@@ -87,14 +116,6 @@
   padding: 16rpx 32rpx;
 }
 
-.chart-title {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #1c1c1e;
-  margin-bottom: 12rpx;
-  display: block;
-}
-
 .chart-empty {
   display: flex;
   align-items: center;
@@ -109,7 +130,7 @@
 
 .chart-canvas {
   width: 100%;
-  height: 400rpx;
+  height: 350rpx;
 }
 
 .pie-canvas {
@@ -177,146 +198,85 @@
   color: #007aff;
 }
 
-.month-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8rpx 32rpx 0;
-  gap: 48rpx;
+/* 支付方式统计 */
+.account-section {
+  margin-top: 8rpx;
+  padding-bottom: 8rpx;
 }
 
-.nav-arrow {
-  width: 64rpx;
-  height: 64rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40rpx;
-  color: #007aff;
-  background-color: #f2f2f6;
-  border-radius: 50%;
+.account-header {
+  border-top: 1rpx solid #f0f0f0;
 }
 
-.nav-links {
-  padding: 0;
+.account-bars {
+  padding: 0 32rpx 16rpx;
 }
 
-.nav-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 28rpx 32rpx;
-  margin-bottom: 16rpx;
+.account-bar-item {
+  margin-bottom: 20rpx;
 }
 
-.nav-link-text {
-  font-size: 30rpx;
-  color: #1c1c1e;
-  font-weight: 500;
+.account-bar-item:last-child {
+  margin-bottom: 0;
 }
 
-.nav-arrow-text {
-  font-size: 36rpx;
-  color: #c7c7cc;
-}
-
-.ranking-card {
-  padding-bottom: 16rpx;
-}
-
-.ranking-month {
-  font-size: 24rpx;
-}
-
-.ranking-list {
-  padding: 8rpx 32rpx 0;
-}
-
-.ranking-item {
+.account-bar-label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
-}
-
-.ranking-item:last-child {
-  border-bottom: none;
-}
-
-.ranking-left {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  min-width: 0;
-}
-
-.ranking-rank {
-  width: 44rpx;
-  height: 44rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24rpx;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.rank-1 {
-  background: linear-gradient(135deg, #FFD700, #FFA500);
-  color: #ffffff;
-}
-
-.rank-2 {
-  background: linear-gradient(135deg, #C0C0C0, #A0A0A0);
-  color: #ffffff;
-}
-
-.rank-3 {
-  background: linear-gradient(135deg, #CD7F32, #B8860B);
-  color: #ffffff;
-}
-
-.rank-other {
-  background: #f2f2f6;
-  color: #8e8e93;
-}
-
-.ranking-name {
-  font-size: 28rpx;
-  color: #1c1c1e;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ranking-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-  margin-left: 16rpx;
-}
-
-.ranking-amount {
-  font-size: 28rpx;
-  font-weight: 700;
-  color: #1c1c1e;
   margin-bottom: 8rpx;
 }
 
-.ranking-bar-bg {
-  width: 120rpx;
-  height: 12rpx;
-  background: #f2f2f6;
-  border-radius: 6rpx;
+.account-name {
+  font-size: 28rpx;
+  color: #1c1c1e;
+  font-weight: 500;
+}
+
+.account-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+}
+
+.account-bar-track {
+  height: 16rpx;
+  background: #f0f0f0;
+  border-radius: 8rpx;
   overflow: hidden;
 }
 
-.ranking-bar-fill {
+.account-bar-fill {
   height: 100%;
-  border-radius: 6rpx;
-  transition: width 0.3s ease;
+  border-radius: 8rpx;
+  transition: width 0.4s ease;
+  min-width: 8rpx;
+}
+
+.account-bar-color-0 {
+  background: linear-gradient(90deg, #07C160, #2CD88A);
+}
+
+.account-bar-color-1 {
+  background: linear-gradient(90deg, #1677FF, #4096FF);
+}
+
+.account-bar-color-2 {
+  background: linear-gradient(90deg, #FAAD14, #FFC53D);
+}
+
+.account-bar-color-3 {
+  background: linear-gradient(90deg, #FF4D4F, #FF7875);
+}
+
+.account-bar-color-4 {
+  background: linear-gradient(90deg, #722ED1, #B37FEB);
+}
+
+.account-bar-percent {
+  font-size: 22rpx;
+  color: #8e8e93;
+  margin-top: 4rpx;
+  display: block;
+  text-align: right;
 }

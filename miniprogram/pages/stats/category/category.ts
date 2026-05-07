@@ -10,7 +10,7 @@ Page({
     totalAmount: '0.00',
     totalCount: 0,
     categoryList: [] as any[],
-    colors: ['#4A90D9', '#52C41A', '#FF4D4F', '#FAAD14', '#722ED1', '#13C2C2', '#EB2F96', '#FA8C16', '#2F54EB', '#A0D911'],
+    colors: ['#007aff', '#34c759', '#ff3b30', '#FAAD14', '#722ED1', '#13C2C2', '#EB2F96', '#FA8C16', '#2F54EB', '#A0D911'],
     loading: false,
   },
 

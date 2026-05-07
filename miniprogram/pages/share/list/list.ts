@@ -1,5 +1,6 @@
 const app = getApp<IAppOption>()
 import { formatDate } from '../../../utils/date'
+import { getShareCoverImage } from '../../../utils/share'
 
 Page({
   data: {
@@ -154,10 +155,12 @@ Page({
   onShareAppMessage() {
     const code = this.data.sharedInviteCode
     const name = this.data.sharedBookName
+    const imageUrl = getShareCoverImage()
     if (code) {
       return {
         title: `邀请你加入「${name}」一起记账`,
         path: `/pages/share/list/list?inviteCode=${code}`,
+        imageUrl,
       }
     }
     const books = this.data.books
@@ -165,11 +168,13 @@ Page({
       return {
         title: '邀请你一起记账',
         path: '/pages/share/list/list',
+        imageUrl,
       }
     }
     return {
       title: '家庭记账本',
       path: '/pages/index/index',
+      imageUrl,
     }
   },
 })

@@ -1,60 +1,187 @@
-<view class="add-record">
-  <view class="card">
-    <view class="type-tabs">
-      <view class="type-tab {{recordType === 'expense' ? 'type-tab-active' : ''}} type-tab-expense" bindtap="onTypeChange" data-type="expense">支出</view>
-      <view class="type-tab {{recordType === 'income' ? 'type-tab-active' : ''}} type-tab-income" bindtap="onTypeChange" data-type="income">收入</view>
+<view class="record-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-header">
+    <text class="page-title">家庭账本</text>
+    <view class="family-badge" bindtap="onBadgeTap">
+      <text class="badge-icon">{{badgeIcon}}</text>
+      <text class="family-badge-text">{{familyBadgeText}}</text>
     </view>
+  </view>
 
-    <view class="form-group">
-      <text class="form-label">金额</text>
-      <input type="digit" class="form-input" placeholder="¥ 0.00" value="{{amount > 0 ? amount : ''}}" bindinput="onAmountInput" focus="{{autoFocus}}" />
-    </view>
-
-    <view class="form-group">
-      <text class="form-label">分类</text>
-      <picker range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryPickerChange">
-        <view class="form-select">
-          <text>{{selectedCategoryName ? categoryNames[categoryIndex] : '请选择分类'}}</text>
-        </view>
-      </picker>
-    </view>
-
-    <view class="form-group">
-      <text class="form-label">支付方式</text>
-      <view class="radio-group">
-        <view class="radio-item {{payment === 'wechat' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="wechat">
-          <text class="radio-dot {{payment === 'wechat' ? 'dot-active' : ''}}"></text>
-          <text>微信</text>
-        </view>
-        <view class="radio-item {{payment === 'alipay' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="alipay">
-          <text class="radio-dot {{payment === 'alipay' ? 'dot-active' : ''}}"></text>
-          <text>支付宝</text>
-        </view>
-        <view class="radio-item {{payment === 'bank_card' ? 'radio-active' : ''}}" bindtap="onPaymentChange" data-value="bank_card">
-          <text class="radio-dot {{payment === 'bank_card' ? 'dot-active' : ''}}"></text>
-          <text>银行卡</text>
-        </view>
+  <!-- 顶部可滚动区域 -->
+  <scroll-view class="calc-top-area" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 类型切换 -->
+    <view class="type-bar">
+      <view class="type-segment">
+        <view class="type-btn {{recordType === 'expense' ? 'type-btn-active type-btn-expense' : ''}}" bindtap="onTypeChange" data-type="expense">支出</view>
+        <view class="type-btn {{recordType === 'income' ? 'type-btn-active type-btn-income' : ''}}" bindtap="onTypeChange" data-type="income">收入</view>
+      </view>
+      <view class="more-toggle" bindtap="toggleMore">
+        <text>更多</text>
+        <text class="more-arrow {{showMore ? 'more-arrow-up' : ''}}">›</text>
       </view>
     </view>
 
-    <view class="form-group" wx:if="{{payerOptions.length > 1}}">
-      <text class="form-label">消费人</text>
-      <picker range="{{payerOptions}}" value="{{payerIndex}}" bindchange="onPayerChange">
-        <view class="form-select">
-          <text>{{payerOptions[payerIndex]}}</text>
+    <!-- 金额显示 -->
+    <view class="amount-display">
+      <text class="amount-label">金额</text>
+      <view class="amount-value-wrap">
+        <text class="amount-currency">¥ </text>
+        <text class="amount-value">{{amountDisplay}}</text>
+        <view class="amount-cursor"></view>
+      </view>
+    </view>
+
+    <!-- 更多选项面板 -->
+    <view class="more-options {{showMore ? 'more-options-show' : ''}}">
+      <!-- 支付方式 -->
+      <view class="option-row">
+        <text class="option-label">支付</text>
+        <view class="chip-group">
+          <view class="chip {{payment === 'wechat' ? 'chip-active' : ''}}" bindtap="onPaymentChange" data-value="wechat">微信</view>
+          <view class="chip {{payment === 'alipay' ? 'chip-active' : ''}}" bindtap="onPaymentChange" data-value="alipay">支付宝</view>
+          <view class="chip {{payment === 'bank_card' ? 'chip-active' : ''}}" bindtap="onPaymentChange" data-value="bank_card">银行卡</view>
+          <view class="chip {{payment === 'cash' ? 'chip-active' : ''}}" bindtap="onPaymentChange" data-value="cash">现金</view>
+          <view class="chip {{payment === 'other' ? 'chip-active' : ''}}" bindtap="onPaymentChange" data-value="other">其他</view>
         </view>
-      </picker>
+      </view>
+
+      <!-- 消费人（多人模式显示） -->
+      <view class="option-row" wx:if="{{payerOptions.length > 1}}">
+        <text class="option-label">消费人</text>
+        <view class="chip-group">
+          <view class="chip {{payerIndex === index ? 'chip-active' : ''}}" wx:for="{{payerOptions}}" wx:key="*this" bindtap="onPayerTap" data-index="{{index}}">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="option-row">
+        <text class="option-label">备注</text>
+        <input class="remark-input" placeholder="添加备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+      </view>
+
+      <!-- 日期 -->
+      <view class="option-row">
+        <text class="option-label">日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="date-picker">{{date}}</view>
+        </picker>
+      </view>
     </view>
 
-    <view class="form-group">
-      <text class="form-label">备注</text>
-      <input class="form-input" placeholder="备注" value="{{note}}" bindinput="onNoteInput" maxlength="200" />
+    <!-- 快捷分类 -->
+    <view class="category-quick">
+      <view class="category-chip {{selectedCategory === item.id ? 'category-chip-active' : ''}}" wx:for="{{quickCategories}}" wx:key="id" bindtap="onCategoryTap" data-index="{{index}}">
+        <text class="category-chip-icon">{{item.iconEmoji}}</text>
+        <text class="category-chip-name">{{item.name}}</text>
+      </view>
+      <view class="category-chip category-chip-more" bindtap="showAllCategories">
+        <text class="category-chip-icon">⋯</text>
+        <text class="category-chip-name">更多</text>
+      </view>
     </view>
 
-    <view class="save-btn-wrap">
-      <button class="save-btn" bindtap="onSubmit" disabled="{{submitting}}">
-        {{submitting ? '保存中...' : '保存记账'}}
-      </button>
+    <!-- 上拉提示 -->
+    <view class="pull-up-hint" bindtap="toggleBottomSheet">
+      <text class="pull-up-text">上拉查看概览</text>
+      <text class="pull-up-arrow">^</text>
+    </view>
+  </scroll-view>
+
+  <!-- 计算器键盘 -->
+  <view class="calc-keyboard">
+    <view class="key-row">
+      <view class="key-btn" bindtap="onKeyTap" data-key="7"><text>7</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="8"><text>8</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="9"><text>9</text></view>
+      <view class="key-btn key-btn-func" bindtap="onKeyTap" data-key="backspace"><text>⌫</text></view>
+    </view>
+    <view class="key-row">
+      <view class="key-btn" bindtap="onKeyTap" data-key="4"><text>4</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="5"><text>5</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="6"><text>6</text></view>
+      <view class="key-btn key-btn-func" bindtap="onKeyTap" data-key="clear"><text>清空</text></view>
+    </view>
+    <view class="key-row">
+      <view class="key-btn" bindtap="onKeyTap" data-key="1"><text>1</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="2"><text>2</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="3"><text>3</text></view>
+      <view class="key-btn key-btn-func" bindtap="onKeyTap" data-key="toggle"><text>切换</text></view>
+    </view>
+    <view class="key-row">
+      <view class="key-btn" bindtap="onKeyTap" data-key="."><text>.</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="0"><text>0</text></view>
+      <view class="key-btn" bindtap="onKeyTap" data-key="00"><text>00</text></view>
+      <view class="key-btn key-btn-confirm" bindtap="onKeyTap" data-key="confirm"><text>✓</text></view>
     </view>
   </view>
+
+  <!-- 底部弹窗遮罩 -->
+  <view class="bottom-sheet-overlay {{showBottomSheet ? 'bottom-sheet-overlay-show' : ''}}" bindtap="toggleBottomSheet"></view>
+
+  <!-- 底部弹窗 -->
+  <view class="bottom-sheet {{showBottomSheet ? 'bottom-sheet-show' : ''}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-pull-hint" bindtap="toggleBottomSheet">
+      <text>下拉关闭</text>
+    </view>
+    <scroll-view class="sheet-content" scroll-y enhanced show-scrollbar="{{false}}">
+      <!-- 概览卡片 -->
+      <view class="overview-card">
+        <view class="overview-stats">
+          <view class="stat-item">
+            <text class="stat-label">本月总支出</text>
+            <text class="stat-amount">¥ {{totalExpense}}</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-label">人均应付</text>
+            <text class="stat-amount">¥ {{avgPerPerson}}</text>
+          </view>
+        </view>
+        <view class="overview-footer">
+          <text class="overview-date">{{currentMonth}} · {{balanceText}}</text>
+        </view>
+      </view>
+
+      <!-- 待确认记录 -->
+      <view class="sheet-section" wx:if="{{pendingRecords.length > 0}}">
+        <view class="sheet-section-header">
+          <text class="sheet-section-title">⏰ 待确认</text>
+          <text class="sheet-section-badge">{{pendingRecords.length}}</text>
+        </view>
+        <view class="pending-item" wx:for="{{pendingRecords}}" wx:key="_id">
+          <view class="pending-info">
+            <text class="pending-name">{{item.categoryName || item.note || '待确认'}}</text>
+            <text class="pending-amount">-¥{{item.amount}}</text>
+          </view>
+          <view class="confirm-btn" bindtap="confirmPending" data-id="{{item._id}}" data-book-id="{{item.bookId}}">确认</view>
+        </view>
+      </view>
+
+      <!-- 最近记录 -->
+      <view class="sheet-section">
+        <view class="sheet-section-header">
+          <text class="sheet-section-title">📋 最近记录</text>
+        </view>
+        <view wx:if="{{recentRecords.length === 0}}" class="empty-hint">
+          <text>暂无记录</text>
+        </view>
+        <view wx:for="{{recentRecords}}" wx:key="_id" class="recent-item" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="recent-icon-wrap">
+            <text class="recent-icon">{{item.categoryIcon || '📋'}}</text>
+          </view>
+          <view class="recent-info">
+            <text class="recent-name">{{item.categoryName || '未分类'}}</text>
+            <text class="recent-date">{{item.date}}</text>
+          </view>
+          <text class="recent-amount {{item.type === 'expense' ? 'text-expense' : 'text-income'}}">
+            {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+          </text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
 </view>
+
+<loading visible="{{loading}}"></loading>
