@@ -19,12 +19,14 @@ export function chineseToNumber(text: string): number {
   let current = 0
   let section = 0
   let lastUnit = 0
+  let zeroAfterUnit = false
 
   for (let i = 0; i < text.length; i++) {
     const char = text[i]
 
     if (CHINESE_DIGITS[char] !== undefined) {
       current = CHINESE_DIGITS[char]
+      if (char === '零') zeroAfterUnit = true
     } else if (CHINESE_UNITS[char] !== undefined) {
       const unit = CHINESE_UNITS[char]
       if (unit === 10000) {
@@ -38,10 +40,11 @@ export function chineseToNumber(text: string): number {
         current = 0
       }
       lastUnit = unit
+      zeroAfterUnit = false
     }
   }
 
-  if (current > 0 && lastUnit >= 100) {
+  if (current > 0 && lastUnit >= 100 && !zeroAfterUnit) {
     section += current * (lastUnit / 10)
     current = 0
   }

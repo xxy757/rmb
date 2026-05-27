@@ -121,7 +121,7 @@ Page({
     const escapeXml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
     const header = '<?xml version="1.0" encoding="UTF-8"?>' +
-      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet">' +
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
       '<Worksheet ss:Name="Sheet1"><Table>'
 
     const headerRow = '<Row>' +

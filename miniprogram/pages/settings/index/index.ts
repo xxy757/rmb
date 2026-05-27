@@ -30,7 +30,7 @@ Page({
     })
     if (!res.confirm) return
     try {
-      const protectedKeys = ['userInfo', 'bookMode', 'budget_settings', 'budget_alert_enabled']
+      const protectedKeys = ['userInfo', 'bookMode', 'budget_settings', 'budget_alert_enabled', 'rmb_current_user', 'app_settings', 'categories']
       const protectedValues: Record<string, any> = {}
       protectedKeys.forEach(key => {
         try {

@@ -35,7 +35,7 @@
         <text class="pending-amount">-¥{{item.amount}}</text>
         <text class="record-payer">👤 {{item.payer || '我'}} · {{item.payment || '现金'}}</text>
       </view>
-      <view class="confirm-btn" bindtap="confirmPending" data-id="{{item._id}}">确认 ✓</view>
+      <view class="confirm-btn" bindtap="confirmPending" data-id="{{item._id}}" data-book-id="{{item.bookId}}">确认 ✓</view>
     </view>
   </view>
 

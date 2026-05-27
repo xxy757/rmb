@@ -99,8 +99,8 @@ App({
 
   async getOpenId(): Promise<string> {
     try {
-      const res = await wx.cloud.callFunction({ name: 'getOpenId' })
-      const openid = (res.result as any)?.openid || (res.result as any)?.data?.openid || ''
+      const loginRes = await wx.cloud.callFunction({ name: 'user_login' })
+      const openid = (loginRes.result as any)?.data?.openid || ''
       if (openid && this.globalData.userInfo) {
         this.globalData.userInfo.openid = openid
       }

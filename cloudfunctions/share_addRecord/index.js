@@ -38,7 +38,7 @@ exports.main = async (event, context) => {
       amount: Math.round(amount * 100) / 100,
       categoryId,
       isCommon: isCommon !== false, // 默认为公共费用
-      shareMode: shareMode || 'equal', // equal | custom | ratio
+      shareMode: shareMode || 'average',
       shareDetails: shareDetails || [],
       date: date || now.toISOString().split('T')[0],
       note: (note || '').trim().substring(0, 500),
